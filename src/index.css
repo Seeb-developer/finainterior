@@ -1,3 +1,19 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@media (min-width: 380px) and (max-width: 550px) {
+  .navName {
+    letter-spacing: 10px;
+  }
+}
+@media (min-width: 550px) and (max-width: 770px) {
+  .navName {
+    letter-spacing:20px;
+  }
+}
+@media (min-width: 770px) and (max-width: 2000px) {
+  .navName {
+    letter-spacing:30px;
+  }
+}

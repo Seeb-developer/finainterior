@@ -1,9 +1,14 @@
-import React from 'react'
+import React from "react";
+import NavbarTop from "./Navbar/NavbarTop";
+import CategoryBar from "../../Components/Category/CategoryBar";
 
 const Layout = () => {
   return (
-    <div>Layout</div>
-  )
-}
+    <div>
+      <NavbarTop />
+      <CategoryBar />
+    </div>
+  );
+};
 
-export default Layout
+export default Layout;

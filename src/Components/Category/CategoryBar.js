@@ -1,9 +1,75 @@
-import React from 'react'
+import React, { useState } from "react";
+import { Dropdown, Space } from "antd";
+import { DownOutlined, SmileOutlined } from "@ant-design/icons";
+import { Link } from "react-router-dom";
 
 const CategoryBar = () => {
-  return (
-    <div>CategoryBar</div>
-  )
-}
+  const [activeMenu, setActiveMenu] = useState(null);
 
-export default CategoryBar
+  const handleMenuEnter = (index) => {
+    setActiveMenu(index);
+  };
+
+  const handleMenuLeave = () => {
+    setActiveMenu(null);
+  };
+
+  const menuItems = [
+    "Sofas",
+    "Living",
+    "Bedroom",
+    "Dining & Kitchen",
+    "Storage",
+    "Study & Office",
+    "Kids Room",
+    "Mattresses",
+    "Decor",
+    "Lamp & Lighting",
+    "Furnishing",
+    "Outdoor",
+    "Sale",
+  ];
+
+  return (
+    <>
+      <div className="flex flex-wrap justify-center gap-8">
+        {menuItems.map((item, index) => (
+          <div
+            key={index}
+            className="relative group"
+            onMouseEnter={() => handleMenuEnter(index)}
+            onMouseLeave={handleMenuLeave}
+          >
+            <button className="px-4 py-2 text-gray-800 font-semibold text-sm hover:border-black hover:border-b-2">{item}</button>
+            {activeMenu === index && (
+              <div className="absolute transition-all duration-300 left-0 mt-0 py-2 bg-black border border-white shadow-lg rounded">
+                {/* Render submenu items here */}
+                {/* Example submenu items */}
+                <a
+                  className="block px-4 py-2 text-gray-800 hover:bg-white"
+                  href="#"
+                >
+                  Submenu Option 1
+                </a>
+                <a
+                  className="block px-4 py-2 text-gray-800 hover:bg-white"
+                  href="#"
+                >
+                  Submenu Option 2
+                </a>
+                <a
+                  className="block px-4 py-2 text-gray-800 hover:bg-white"
+                  href="#"
+                >
+                  Submenu Option 3
+                </a>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+};
+
+export default CategoryBar;
