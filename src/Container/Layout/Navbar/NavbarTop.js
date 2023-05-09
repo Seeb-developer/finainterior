@@ -1,9 +1,27 @@
-import React from 'react'
+import React from "react";
+import { Link } from "react-router-dom";
 
 const NavbarTop = () => {
   return (
-    <div>NavbarTop</div>
-  )
-}
+    <nav>
+      <div className="bg-black p-2 flex justify-center md:justify-end lg:justify-end xl:justify-end px-10">
+        <div className="flex gap-3 md:gap-8 lg:gap-10 xl:gap-10 text-white list-none text-sm font-semibold">
+          <Link to="">+91 00000 00000</Link>
+          <div>|</div>
+          <Link to="">Track Order</Link>
+          <div>|</div>
+          <Link to="">Help Center</Link>
+        </div>
+      </div>
+      <div>
+        <Link to="" className="flex justify-center py-2 mt-5">
+          <span className="navName text-3xl font-bold">
+          arrange free
+          </span>
+        </Link>
+      </div>
+    </nav>
+  );
+};
 
-export default NavbarTop
+export default NavbarTop;
