@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Dropdown, Space } from "antd";
-import { DownOutlined, SmileOutlined } from "@ant-design/icons";
 import { Link } from "react-router-dom";
+// import { Dropdown, Space } from "antd";
+// import { DownOutlined, SmileOutlined } from "@ant-design/icons";
+// import { Link } from "react-router-dom";
 
 const CategoryBar = () => {
   const [activeMenu, setActiveMenu] = useState(null);
@@ -15,7 +16,6 @@ const CategoryBar = () => {
   };
 
   const menuItems = [
-    "Sofas",
     "Living",
     "Bedroom",
     "Dining & Kitchen",
@@ -45,24 +45,24 @@ const CategoryBar = () => {
               <div className="absolute transition-all duration-300 left-0 mt-0 py-2 bg-black border border-white shadow-lg rounded">
                 {/* Render submenu items here */}
                 {/* Example submenu items */}
-                <a
-                  className="block px-4 py-2 text-gray-800 hover:bg-white"
-                  href="#"
+                <Link
+                  className="block px-4 py-2 text-white hover:bg-white hover:text-black"
+                  to="/"
                 >
                   Submenu Option 1
-                </a>
-                <a
-                  className="block px-4 py-2 text-gray-800 hover:bg-white"
-                  href="#"
+                </Link>
+                <Link
+                  className="block px-4 py-2 text-white hover:bg-white hover:text-black"
+                  to="/"
                 >
                   Submenu Option 2
-                </a>
-                <a
-                  className="block px-4 py-2 text-gray-800 hover:bg-white"
-                  href="#"
+                </Link>
+                <Link
+                  className="block px-4 py-2 text-white hover:bg-white hover:text-black"
+                  to="/"
                 >
                   Submenu Option 3
-                </a>
+                </Link>
               </div>
             )}
           </div>
