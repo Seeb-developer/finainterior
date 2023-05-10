@@ -44,8 +44,8 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-      <div className="hidden md:block lg:block xl:block">
-      <div className="flex gap-5">
+      {/* <div className="hidden md:block lg:block xl:block">
+      <div className="flex gap-5 ml-2">
         <Link className="bg-black rounded-full p-2">
           <FaShoppingCart className="text-white" size={20} />
         </Link>
@@ -59,7 +59,7 @@ const Navbar = () => {
           <FaUser className="text-white" size={20} />
         </Link>
       </div>
-      </div>
+      </div> */}
     </div>
   );
 };
