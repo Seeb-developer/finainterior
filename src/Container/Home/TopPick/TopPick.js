@@ -2,9 +2,10 @@ import React from "react";
 import Heading from "../../../Components/Heading/Heading";
 import SectDescription from "../../../Components/Heading/SectDescription";
 import Container from "../../Container";
+import Card from "../Card/Card";
 
 const images = [
-  { img: "1.png", name: "Sofa Setssss" },
+  { img: "1.png", name: "Sofa Sets" },
   { img: "2.png", name: "Beds" },
   { img: "3.png", name: "Dining Table Sets" },
   { img: "2.png", name: "Sofa Cum Beds" },
@@ -26,18 +27,14 @@ const TopPick = ({ className }) => {
           {images.map((el, i) => {
             return (
               <div key={i}>
-                <img
-                  src={el.img}
-                  alt="Image Not Avialable"
-                  className="rounded-md w-60"
-                />
-                <figcaption className="font-semibold text-center">
-                  {el.name}
-                </figcaption>
+                <Card data={el} ImageClassName="w-60 h-60 object-cover" />
               </div>
             );
           })}
         </div>
+      </div>
+      <div>
+        
       </div>
     </Container>
   );

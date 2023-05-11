@@ -17,7 +17,17 @@
     letter-spacing: 30px;
   }
 }
+.swiper-button-next,
+.swiper-button-prev {
+  color: #fff !important; /* Replace with your desired color */
+}
 
-.szh-menu-container {
-  background-color: black;
+.swiper-pagination-bullet {
+  background-color: #fff !important; /* Replace with your desired color */
+}
+
+@media (min-width: 420px) and (max-width: 2000px) {
+  .form-input {
+    width: 240px;
+  }
 }
