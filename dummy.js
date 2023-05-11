@@ -1,76 +1,132 @@
-<div className="flex flex-wrap gap-10 justify-center list-none font-sans text-gray-700 font-semibold py-2 text-[13px]">
-        <li className="cursor-pointer">Sofas</li>
-        <li className="cursor-pointer">Living</li>
-        <li className="cursor-pointer">Bedroom</li>
-        <li className="cursor-pointer">Dining & Kitchen</li>
-        <li className="cursor-pointer">Storage</li>
-        <li className="cursor-pointer">Study & Office</li>
-        <li className="cursor-pointer">Kids Room</li>
-        <li className="cursor-pointer">Mattresses</li>
-        <li className="cursor-pointer">Decor</li>
-        <li className="cursor-pointer">Lamp & Lighting</li>
-        <li className="cursor-pointer">Furninshing</li>
-        <li className="cursor-pointer">Outdoor</li>
-        <li className="cursor-pointer">Sale</li>
-        <Dropdown
-          menu={{
-            items,
-          }}
-        >
-          <Link onClick={(e) => e.preventDefault()}>
-            <Space>
-              Hover me
-              <DownOutlined />
-            </Space>
-          </Link>
-        </Dropdown>
-      </div>
-
-
-
-      const items = [
-    {
-      key: "1",
-      label: (
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://www.antgroup.com"
-        >
-          1st menu item
-        </a>
-      ),
-    },
-    {
-      key: "2",
-      label: (
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://www.aliyun.com"
-        >
-          2nd menu item (disabled)
-        </a>
-      ),
-      icon: <SmileOutlined />,
-      disabled: true,
-    },
-    {
-      key: "3",
-      label: (
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://www.luohanacademy.com"
-        >
-          3rd menu item (disabled)
-        </a>
-      ),
-      disabled: true,
-    },
-    {
-      key: "4",
-      danger: true,
-      label: "a danger item",
-    },
-  ];
+ {/* {menuItems.map((item, index) => (
+          <div
+            key={index}
+            className="relative group"
+            onMouseEnter={() => handleMenuEnter(index)}
+            onMouseLeave={handleMenuLeave}
+          >
+            <button className="px-4 py-2 text-gray-800 font-semibold text-sm hover:border-black hover:border-b-2">
+              {item}
+            </button>
+            {activeMenu === index && (
+              <div className="absolute transition-all duration-300 left-0 mt-0 py-2 bg-black border border-white shadow-lg rounded">
+                <div className="flex gap-10">
+                  <div>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 1
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 2
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                  </div>
+                  <div>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 1
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 2
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                  </div>
+                  <div>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 1
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 2
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                    <Link
+                      className="block px-4 py-2 font-semibold text-xs text-white hover:bg-white hover:text-black"
+                      to="/"
+                    >
+                      Submenu Option 3
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        ))} */}

@@ -27,7 +27,7 @@ const Navbar = () => {
                 <input
                   type="search"
                   // onChange={(e) => setSearchText(e.target.value)}
-                  className="form-input w-full pl-5 appearance-none transition ease-in-out border text-input text-sm font-sans rounded-md min-h-10 h-10 duration-200 bg-white focus:ring-0 outline-none border-none focus:outline-none placeholder-gray-500 placeholder-opacity-75"
+                  className="form-input w-[240px] xl:w-[730px] appearance-none transition ease-in-out border text-input text-sm font-sans rounded-md min-h-10 h-10 duration-200 bg-white focus:ring-0 outline-none border-none focus:outline-none placeholder-gray-500 placeholder-opacity-75"
                   placeholder="Search for products..."
                 />
                 </div>
@@ -45,7 +45,7 @@ const Navbar = () => {
         </div>
       </div>
       <div className="hidden md:block lg:block xl:block">
-      <div className="flex gap-5">
+      <div className="flex gap-5 ml-2">
         <Link className="bg-black rounded-full p-2">
           <FaShoppingCart className="text-white" size={20} />
         </Link>

@@ -11,7 +11,7 @@ import {
 
 const Footer = () => {
     return (
-        <div className='fixed bottom-0 w-full'>
+        <div className='w-full'>
             <div className="bg-black text-white pb-16 lg:pb-0 xl:pb-0">
                 <div className="text-white mx-auto max-w-screen-2xl px-4 sm:px-10">
                     <div className="grid grid-cols-2 md:grid-cols-7 xl:grid-cols-12 gap-5 sm:gap-9 lg:gap-11 xl:gap-7 py-10 lg:py-16 justify-between">

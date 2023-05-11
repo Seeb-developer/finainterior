@@ -15,7 +15,7 @@ const NavbarTop = () => {
       </div>
       <div>
         <div className="flex justify-center py-2 mt-5">
-          <Link to="" className="navName text-3xl font-bold">
+          <Link to="" className="navName text-3xl font-bold uppercase">
           arrange free
           </Link>
         </div>

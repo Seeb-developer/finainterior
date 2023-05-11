@@ -11,10 +11,10 @@ const Layout = ({ children }) => {
       <NavbarTop />
       <Navbar />
       <div className="hidden md:hidden lg:block xl:block">
-      <CategoryBar />
+        <CategoryBar />
       </div>
       {children}
-<Footer />
+      <Footer />
       {/* <div className="sticky bottom-0"> */}
       <MobileFooter />
       {/* </div> */}
