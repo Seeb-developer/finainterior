@@ -29,3 +29,35 @@
 ::-webkit-scrollbar {
   display: none;
 }
+
+/* ParentComponent.css */
+.parent-container {
+  position: relative;
+  
+  overflow: hidden;
+}
+
+.login-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.5s ease;
+  transform: translateX(0%);
+}
+
+.register-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transition: transform 0.5s ease;
+  transform: translateX(100%);
+}
+
+.parent-container .register-container {
+  transform: translateX(0%);
+}
+
+.parent-container .login-container {
+  transform: translateX(-100%);
+}
+

@@ -1,5 +1,5 @@
 import React from "react";
-import Carousal from "./Carousal";
+// import Carousal from "./Carousal";
 import MobileCarousal from "./MobileCarousal";
 import CarousalCard from "../../Container/Home/Card/CarousalCard";
 import GIF from "../GIF/GIF";

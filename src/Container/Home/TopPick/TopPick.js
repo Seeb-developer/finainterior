@@ -5,16 +5,16 @@ import Container from "../../Container";
 import Card from "../Card/Card";
 
 const images = [
-  { img: "8.png", name: "Sofa Sets" },
-  { img: "2.png", name: "Beds" },
-  { img: "3.png", name: "Dining Table Sets" },
-  { img: "2.png", name: "Sofa Cum Beds" },
-  { img: "5.png", name: "TV Units" },
-  { img: "8.png", name: "Book Shelves" },
-  { img: "2.png", name: "Coffee Tables" },
-  { img: "8.png", name: "Study Tables" },
-  { img: "2.png", name: "Home Decor" },
-  { img: "3.png", name: "Home Furninshing" },
+  { img: "8.png", name: "Sofa Sets", slug: "gfjshdfgsdfyg" },
+  { img: "2.png", name: "Beds", slug: "hjkfsduisdbnbas" },
+  { img: "3.png", name: "Dining Table Sets", slug: "45fg546redger" },
+  { img: "2.png", name: "Sofa Cum Beds", slug: "0897sdfkjsf" },
+  { img: "5.png", name: "TV Units", slug: "230948ljknsfsd" },
+  { img: "8.png", name: "Book Shelves", slug: "sdkjf873er" },
+  { img: "2.png", name: "Coffee Tables", slug: "345fdsf/dfdf" },
+  { img: "8.png", name: "Study Tables", slug: "dkfjs987689" },
+  { img: "2.png", name: "Home Decor", slug: "^%$khjkjhsdfs" },
+  { img: "3.png", name: "Home Furninshing", slug: "(*7jhgvxndc/)" },
 ];
 
 const TopPick = ({ className }) => {
@@ -33,9 +33,7 @@ const TopPick = ({ className }) => {
           })}
         </div>
       </div>
-      <div>
-        
-      </div>
+      <div></div>
     </Container>
   );
 };

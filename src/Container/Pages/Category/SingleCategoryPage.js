@@ -5,9 +5,14 @@ import SingleCategoryPageCard from "../../Home/Card/SingleCategoryPageCard";
 import { FreeMode, Pagination } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import TopSellingCard from "../../../Components/Product/TopSellingCard";
+import { Breadcrumb } from "antd";
+import Container from "../../Container";
+// import { Link } from "react-router-dom";
 
-const SingleCategoryPage = () => {
+const SingleCategoryPage = ({ location }) => {
   // const { slug } = useParams();
+
+  // const { userData } = location.state;
 
   const CategoryCardName = [
     "Wooden Sofa",
@@ -28,6 +33,18 @@ const SingleCategoryPage = () => {
 
   return (
     <div>
+      <Container className="mx-20">
+        <Breadcrumb
+          items={[
+            {
+              title: "Home",
+            },
+            {
+              title: "Sofa Set",
+            },
+          ]}
+        />
+      </Container>
       <CategoryPageCarousal />
       <div className="hidden md:block lg:block xl:block">
         <SingleCategoryPageCard CategoryCardName={CategoryCardName} />
@@ -58,7 +75,7 @@ const SingleCategoryPage = () => {
           })}
         </Swiper>
       </div>
-      <TopSellingCard />
+      <TopSellingCard BreadcrumbTitle="Sofa Set" />
     </div>
   );
 };

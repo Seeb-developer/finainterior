@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaShoppingCart, FaHeart, FaShoppingBag, FaUser } from "react-icons/fa";
 // import { BiSearch } from "react-icons/bi";
 import { Link } from "react-router-dom";
-import { Dropdown } from "antd";
+import { Dropdown, Modal } from "antd";
+import Login from "../../Pages/Auth/Login";
+import Register from "../../Pages/Auth/Register";
 
 const items = [
   {
@@ -20,6 +22,16 @@ const items = [
 ];
 
 const Navbar = () => {
+  const [loginModal, setLoginModal] = useState(false);
+  const [showLogin, setShowLogin] = useState(true);
+
+  const handleRegister = () => {
+    setShowLogin(false);
+  };
+
+  const handleLogin = () => {
+    setShowLogin(true);
+  };
   return (
     <div className="flex justify-between items-center mx-2 md:px-20 lg:px-[100px] xl:px-[140px] 2xl:px-[278px] py-3">
       {/* Search Bar */}
@@ -103,11 +115,35 @@ const Navbar = () => {
           <Link className="bg-black rounded-full p-2">
             <FaShoppingBag className="text-white" size={20} />
           </Link>
-          <Link className="bg-black rounded-full p-2">
+          <button
+            onClick={() => setLoginModal(true)}
+            className="bg-black rounded-full p-2"
+          >
             <FaUser className="text-white" size={20} />
-          </Link>
+          </button>
         </div>
       </div>
+      <Modal
+        open={loginModal}
+        onCancel={() => setLoginModal(false)}
+        footer={null}
+        maskStyle={
+          {
+            // backgroundColor: "rgba(255, 255, 255, 0.8)",
+          }
+        }
+        wrapClassName="reservation_modal"
+        closable={false}
+        width={800}
+      >
+        <div className="parent-container">
+          {showLogin ? (
+            <Login onRegister={handleRegister} />
+          ) : (
+            <Register onLogin={handleLogin} />
+          )}
+        </div>
+      </Modal>
     </div>
   );
 };

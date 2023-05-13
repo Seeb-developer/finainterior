@@ -5,7 +5,8 @@ import { Route, Routes } from "react-router-dom";
 // import { CATEGORY_PAGE, HOME_PAGE } from "./Container/Settings/Constant";
 import Home from "./Container/Home/Home";
 import SingleCategoryPage from "./Container/Pages/Category/SingleCategoryPage";
-import SingleProductPage from "./Components/Product/SingleProductPage";
+import SingleProductPage from "./Container/Pages/Products/SingleProductPage";
+import ProductListing from "./Container/Pages/Products/ProductListing";
 // import { Alert, Button } from "antd";
 
 function AppRoutes() {
@@ -28,6 +29,14 @@ function AppRoutes() {
             element={
               <React.Suspense>
                 <SingleCategoryPage />
+              </React.Suspense>
+            }
+          />
+          <Route
+            path="product-list/:slug"
+            element={
+              <React.Suspense>
+                <ProductListing />
               </React.Suspense>
             }
           />
