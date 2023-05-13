@@ -1,9 +1,9 @@
 import React from "react";
 
-const GIF = ({ GIFData }) => {
+const GIF = ({ GIFData, GIFclassName }) => {
   return (
     <div
-      className="h-1/2 w-full hidden md:block lg:block xl:block"
+      className={`w-full hidden md:block lg:block xl:block ${GIFclassName}`}
       style={{
         backgroundImage: `url('${GIFData.img}')`,
         backgroundRepeat: "no-repeat",

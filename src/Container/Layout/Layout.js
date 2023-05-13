@@ -8,10 +8,12 @@ import MobileFooter from "./Footer/MobileFooter";
 const Layout = ({ children }) => {
   return (
     <div>
-      <NavbarTop />
-      <Navbar />
-      <div className="hidden md:hidden lg:block xl:block">
-        <CategoryBar />
+      <div className="sticky top-0 z-[100] bg-white">
+        <NavbarTop />
+        <Navbar />
+        <div className="hidden md:hidden lg:block xl:block">
+          <CategoryBar />
+        </div>
       </div>
       {children}
       <Footer />

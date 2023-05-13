@@ -26,8 +26,6 @@
   background-color: #fff !important; /* Replace with your desired color */
 }
 
-@media (min-width: 420px) and (max-width: 2000px) {
-  .form-input {
-    width: 240px;
-  }
+::-webkit-scrollbar {
+  display: none;
 }

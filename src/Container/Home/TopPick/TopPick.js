@@ -5,7 +5,7 @@ import Container from "../../Container";
 import Card from "../Card/Card";
 
 const images = [
-  { img: "1.png", name: "Sofa Sets" },
+  { img: "8.png", name: "Sofa Sets" },
   { img: "2.png", name: "Beds" },
   { img: "3.png", name: "Dining Table Sets" },
   { img: "2.png", name: "Sofa Cum Beds" },
