@@ -52,7 +52,7 @@ const TopSellingCard = ({ BreadcrumbTitle }) => {
         <ProductCard
           CardData={CardData}
           BreadcrumbTitle={BreadcrumbTitle}
-          ImageClassName="w-full object-cover h-[250px] md:h-auto lg:h-auto xl:h-auto"
+          ImageClassName="w-full object-cover h-[250px] md:h-auto lg:h-auto xl:h-auto transition-transform duration-700 transform-gpu hover:scale-105"
           ComponentClassName="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 gap-2 md:gap-5 lg:gap-5 xl:gap-5"
         />
       </div>

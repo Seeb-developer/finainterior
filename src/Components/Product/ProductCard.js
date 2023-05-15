@@ -12,7 +12,7 @@ const ProductCard = ({
       {CardData.map((el, i) => {
         return (
           <Link
-            to={{ pathname: `product/${el.slug}`, state: "Sofa Set" }}
+            to={{ pathname: `single-product/${el.slug}`, state: "Sofa Set" }}
             className="flex flex-col"
             key={i}
           >
@@ -20,10 +20,10 @@ const ProductCard = ({
               <img
                 src={el.img}
                 alt="Not Avialable"
-                className={`rounded-2xl ${ImageClassName} transition-transform duration-700 transform-gpu hover:scale-105`}
+                className={`rounded-2xl ${ImageClassName}`}
               />
               <div className="absolute top-0">
-                <p className="bg-orange-500 text-white px-1 rounded-md font-semibold">Best Seller</p>
+                <p className="bg-orange-500 text-white text-xs px-1 rounded-md font-semibold">Best Seller</p>
               </div>
             </div>
             <figcaption className="font-bold text-center pt-1 text-xs md:text-md lg:text-md xl:text-md">

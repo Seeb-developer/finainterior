@@ -67,7 +67,7 @@ const Login = ({ onRegister }) => {
                   </p>
                 </form>
               </div>
-              <div className="flex flex-col justify-center mt-44">
+              <div className="flex flex-col justify-center mt-36">
                 <div className="border-b mx-5 border-gray-900" />
 
                 <div className="flex justify-center gap-3 items-center mt-2">

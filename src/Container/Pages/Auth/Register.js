@@ -76,7 +76,7 @@ const Register = ({ onLogin }) => {
                       Password
                     </label>
                     <input
-                      type="number"
+                      type="password"
                       name="Password"
                       id="Password"
                       placeholder="Enter Your 6 Digits Password"
@@ -103,7 +103,7 @@ const Register = ({ onLogin }) => {
                     </button>
                   </p>
                 </div>
-              <div className="flex flex-col justify-center mt-[55px]">
+              <div className="flex flex-col justify-center mt-[65px]">
                 <div className="border-b mx-5 border-gray-900" />
 
                 <div className="flex justify-center gap-3 items-center mt-2">

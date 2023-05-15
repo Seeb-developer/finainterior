@@ -5,7 +5,7 @@ import { Route, Routes } from "react-router-dom";
 // import { CATEGORY_PAGE, HOME_PAGE } from "./Container/Settings/Constant";
 import Home from "./Container/Home/Home";
 import SingleCategoryPage from "./Container/Pages/Category/SingleCategoryPage";
-import SingleProductPage from "./Container/Pages/Products/SingleProductPage";
+import SingleProductPage from "./Container/Pages/SingleProductPage/SingleProductPage";
 import ProductListing from "./Container/Pages/Products/ProductListing";
 // import { Alert, Button } from "antd";
 
@@ -25,7 +25,7 @@ function AppRoutes() {
             }
           />
           <Route
-            path="category/:slug"
+            path="/category/:slug"
             element={
               <React.Suspense>
                 <SingleCategoryPage />
@@ -33,7 +33,7 @@ function AppRoutes() {
             }
           />
           <Route
-            path="product-list/:slug"
+            path="/product-list/:slug"
             element={
               <React.Suspense>
                 <ProductListing />
@@ -41,7 +41,7 @@ function AppRoutes() {
             }
           />
           <Route
-            path="product/:slug"
+            path="/single-product/:slug"
             element={
               <React.Suspense>
                 <SingleProductPage />

@@ -5,8 +5,8 @@ import SingleCategoryPageCard from "../../Home/Card/SingleCategoryPageCard";
 import { FreeMode, Pagination } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import TopSellingCard from "../../../Components/Product/TopSellingCard";
-import { Breadcrumb } from "antd";
-import Container from "../../Container";
+// import { Breadcrumb } from "antd";
+// import Container from "../../Container";
 // import { Link } from "react-router-dom";
 
 const SingleCategoryPage = ({ location }) => {
@@ -33,18 +33,6 @@ const SingleCategoryPage = ({ location }) => {
 
   return (
     <div>
-      <Container className="mx-20">
-        <Breadcrumb
-          items={[
-            {
-              title: "Home",
-            },
-            {
-              title: "Sofa Set",
-            },
-          ]}
-        />
-      </Container>
       <CategoryPageCarousal />
       <div className="hidden md:block lg:block xl:block">
         <SingleCategoryPageCard CategoryCardName={CategoryCardName} />

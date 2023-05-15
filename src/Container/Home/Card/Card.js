@@ -10,7 +10,7 @@ const Card = ({ data, ImageClassName }) => {
 
   return (
     <Link
-      to={{ pathname: `category/${data.slug}`, state: { userData } }}
+      to={{ pathname: `/category/${data.slug}`, state: { userData } }}
       className=""
     >
       <img
