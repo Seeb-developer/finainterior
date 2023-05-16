@@ -18,16 +18,36 @@ const CategoryBar = () => {
   const [menuState, toggle] = useMenuState({ transition: true });
   const { anchorProps, hoverProps } = useHover(menuState.state, toggle);
 
+  const MenuItems = [
+    "Sofa",
+    "Living",
+    "bedroom",
+    "Kitchen",
+    "Storage",
+    "Study & Office",
+    "Kids Room",
+    "Mattresses",
+    "Decor",
+    "Lamps",
+    "Furnishing",
+    "Outdoor",
+  ];
+
   return (
     <>
-      <div className="flex flex-wrap justify-center gap-8">
-        <div
-          ref={ref}
-          {...anchorProps}
-          className="px-4 py-2 text-gray-800 font-semibold text-sm cursor-pointer"
-        >
-          Sofa
-        </div>
+      <div className="flex flex-wrap justify-center gap-8 border-b">
+        {MenuItems.map((el, i) => {
+          return (
+            <div
+              ref={ref}
+              {...anchorProps}
+              className="px-4 py-2 text-gray-800 font-semibold text-sm cursor-pointer"
+              key={i}
+            >
+              {el}
+            </div>
+          );
+        })}
 
         <ControlledMenu
           {...hoverProps}

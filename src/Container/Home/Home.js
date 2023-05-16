@@ -2,14 +2,17 @@ import React from "react";
 import TopPick from "./TopPick/TopPick";
 import NewLaunches from "./NewLaunches/NewLaunches";
 import LandingCarousal from "../../Components/Carousal/LandingCarousal";
+import SwipeCategoryCard from "../../Components/Category/SwipeCategoryCard";
+import Divider from "../../Components/Divider/Divider";
 
 const Home = () => {
   return (
-    <div>
+    <div className="mt-5">
       <LandingCarousal />
-      <div className="border-b border-gray-700 mx-10 md:mx-20 lg:mx-28 xl:mx-40 mt-5 md:mt-8 lg:mt-10 xl:mt-10" />
+      <SwipeCategoryCard />
+      {/* <Divider /> */}
       <TopPick className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-5 xl:grid-cols-5 gap-3 cursor-pointer" />
-      <div className="border-b border-gray-700 mx-10 md:mx-20 lg:mx-28 xl:mx-40 mt-5 md:mt-8 lg:mt-10 xl:mt-10" />
+      <Divider />
       <NewLaunches className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-5 xl:grid-cols-5 gap-3 cursor-pointer" />
     </div>
   );

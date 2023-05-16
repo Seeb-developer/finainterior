@@ -122,7 +122,7 @@ const Footer = () => {
                             </ul>
                         </div>
                         <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
-                            <img src={"logo.png"} alt='logo' className='h-12'/>
+                            <img src={"/logo.png"} alt='logo' className='h-12'/>
                             <p className="leading-7 font-sans text-sm text-gray-100 mt-3">
                                 <span>
                                     987 Andre Plain Suite High Street 838, <br /> Lake Hestertown,
