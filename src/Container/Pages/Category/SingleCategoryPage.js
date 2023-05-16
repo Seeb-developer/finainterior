@@ -5,6 +5,7 @@ import SingleCategoryPageCard from "../../Home/Card/SingleCategoryPageCard";
 import { FreeMode, Pagination } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import TopSellingCard from "../../../Components/Product/TopSellingCard";
+import { Link } from "react-router-dom";
 // import { Breadcrumb } from "antd";
 // import Container from "../../Container";
 // import { Link } from "react-router-dom";
@@ -53,11 +54,14 @@ const SingleCategoryPage = ({ location }) => {
               <SwiperSlide
                 style={{ width: 100 }}
                 key={i}
-                className="border-black border md:border-2 lg:border-2 xl:border-2 rounded-lg"
+                className="border-black border rounded-lg"
               >
-                <p className="p-1 md:p-2 lg:p-2 xl:p-2 text-sm md:text-md lg:text-md xl:text-md font-bold text-center">
+                <Link
+                  to="/product-list/:slug"
+                  className="p-2 text-sm font-bold text-center ml- cursor-pointer"
+                >
                   {el}
-                </p>
+                </Link>
               </SwiperSlide>
             );
           })}
