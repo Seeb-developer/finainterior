@@ -30,7 +30,7 @@ const CategoryBar = () => {
     "Decor",
     "Lamps",
     "Furnishing",
-    "Outdoor",
+    // "Outdoor",
   ];
 
   return (
