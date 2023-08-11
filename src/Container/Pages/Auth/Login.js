@@ -199,14 +199,14 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
                         type="submit"
                         btnText={
                           isLoading ? (
-                            <Spin indicator={antIcon} className="text-white" /> // Display the spinner when isLoading is true
+                            <Spin indicator={antIcon} className="text-black" /> // Display the spinner when isLoading is true
                           ) : (
                             <span className="flex justify-center text-center tracking-wider">
-                              Send OTP
+                              Get OTP
                             </span>
                           )
                         }
-                        className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                        className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300  border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
                         onClick={handleSendOTP}
                       />
                     </div>
@@ -263,12 +263,12 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
                         type="submit"
                         btnText={
                           isLoading ? (
-                            <Spin indicator={antIcon} className="text-white" />
+                            <Spin indicator={antIcon} className="text-black" />
                           ) : (
                             "Login"
                           )
                         }
-                        className="w-full p-2 bg-[#FFE342] text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                        className="w-full p-2 bg-[#FFE342] text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300  border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
                         onClick={handleLogin}
                       />
                     </div>

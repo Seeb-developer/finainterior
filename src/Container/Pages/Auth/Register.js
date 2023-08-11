@@ -238,7 +238,7 @@ const Register = ({ setIsLogin, onLogin, closeModal }) => {
                     )
                   }
                   disabled={isLoading}
-                  className="w-full rounded-sm"
+                  className="w-full p-2 bg-[#FFE342] text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300  border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
                   onClick={handleRegister}
                 />
                 <p className="text-sm font-light text-gray-500">
