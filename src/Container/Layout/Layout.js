@@ -1,25 +1,164 @@
-import React from "react";
+import React, { useContext } from "react";
 import NavbarTop from "./Navbar/NavbarTop";
 import CategoryBar from "../../Components/Category/CategoryBar";
 import Footer from "./Footer/Footer";
-import Navbar from "./Navbar/Navbar";
 import MobileFooter from "./Footer/MobileFooter";
+import RoundedCategoryCard from "../../Components/Category/RoundedCategoryCard";
+import { UserContext } from "../../Context/UserContext";
+import { MdCall } from "react-icons/md";
+import { TfiArrowTopRight } from "react-icons/tfi";
+import { WhatsappIcon } from "react-share";
+import { Link } from "react-router-dom";
+import { CartContext } from "../../Context/CartContext";
+import Navbar from "./Navbar/Navbar";
+import "./Layout.css";
+import { useState } from "react";
+import { useEffect } from "react";
 
 const Layout = ({ children }) => {
+  const { isLogin, setIsLogin } = useContext(UserContext);
+  const { cartCount, wishlistCount } = useContext(CartContext);
+
+  const [goToTopButton, setgoToTopButton] = useState(false);
+  const [categoryAppear, setcategoryAppear] = useState(false);
+
+  const [data, setData] = useState([]);
+  const [loading, setloading] = useState(true);
+
+  useEffect(() => {
+    const getData = async () => {
+      var requestOptions = {
+        method: "GET",
+        redirect: "follow",
+      };
+
+      await fetch(
+        process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+          `admin/getHomeZoneAppliances`,
+        requestOptions
+      )
+        .then((response) => response.json())
+        .then((result) => {
+          // console.warn(result);
+          if (result.status === 200) {
+            setloading(true);
+            setData(result.data);
+          }
+        })
+        .catch((error) => console.log("error", error));
+    };
+
+    getData();
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.pageYOffset > 100) {
+        setgoToTopButton(true);
+      } else {
+        setgoToTopButton(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.pageYOffset > 130) {
+        setcategoryAppear(true);
+      } else {
+        setcategoryAppear(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <div>
-      <div className="sticky top-0 z-[100] bg-white">
-        <NavbarTop />
-        <Navbar />
-        <div className="hidden md:hidden lg:block xl:block">
-          <CategoryBar />
+      <div className="absolute bottom-[30%] right-12 z-10">
+        <div className="fixed flex flex-col gap-4 w-full">
+          <div className="bg-white p-2 shadow-xl rounded-xl border">
+            <Link
+              to="https://wa.me/+919834009243"
+              target="_blank"
+              className="block text-center mx-auto text-gray-500 hover:text-white"
+            >
+              <div className="cursor-pointer flex gap-1 items-center">
+                <WhatsappIcon
+                  size={34}
+                  round
+                  className="transition-all ease-in-out duration-500 hover:scale-110"
+                />
+              </div>
+            </Link>
+          </div>
+          <div className="bg-white p-2 shadow-xl rounded-xl">
+            <div className="cursor-pointer">
+              <Link to="tel:+919834009243" className="flex gap-1 items-center">
+                <MdCall size={30} className="transition-all ease-in-out duration-500 hover:scale-110" />
+              </Link>
+            </div>
+          </div>
         </div>
+      </div>
+      {goToTopButton && (
+        <div className="fixed bottom-[70px] left-2 md:left-4 lg:bottom-4 lg:left-4 z-10 appearing-animate">
+          <button className="btn" onClick={scrollToTop}>
+            <span className="icon">
+              <TfiArrowTopRight
+                className="font-bold hover:-rotate-45"
+                size={17}
+              />
+            </span>
+            <span className="text">Top</span>
+          </button>
+        </div>
+      )}
+      <NavbarTop
+        isLogin={isLogin}
+        setIsLogin={setIsLogin}
+        cartCount={cartCount}
+        wishlistCount={wishlistCount}
+      />
+      <CategoryBar data={data} loading={loading} />
+      <div className="sticky top-0 z-[100]">
+        {categoryAppear && (
+          <div className="appearing-animate">
+            <CategoryBar data={data} loading={loading} />
+          </div>
+        )}
+        <div className="block md:block lg:hidden">
+          <Navbar />
+        </div>
+      </div>
+      <div className="shadow-md">
+        <RoundedCategoryCard />
       </div>
       {children}
       <Footer />
-      {/* <div className="sticky bottom-0"> */}
-      <MobileFooter />
-      {/* </div> */}
+      <MobileFooter
+        isLogin={isLogin}
+        setIsLogin={setIsLogin}
+        cartCount={cartCount}
+        wishlistCount={wishlistCount}
+      />
     </div>
   );
 };

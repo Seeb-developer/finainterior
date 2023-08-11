@@ -1,12 +1,12 @@
 import { Modal } from "antd";
-import React, { useState } from "react";
-import { FaHeart, FaShoppingBag, FaShoppingCart, FaUser } from "react-icons/fa";
-import { GoPrimitiveDot } from "react-icons/go";
+import React, { useEffect, useState } from "react";
+import { FaHeart, FaShoppingCart, FaUser } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import Login from "../../Pages/Auth/Login";
 import Register from "../../Pages/Auth/Register";
+import { GoPrimitiveDot } from "react-icons/go";
 
-const MobileFooter = () => {
+const MobileFooter = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
   const [loginModal, setLoginModal] = useState(false);
   const [showLogin, setShowLogin] = useState(true);
 
@@ -18,38 +18,75 @@ const MobileFooter = () => {
     setShowLogin(true);
   };
 
+  let customerName = localStorage.getItem("CN");
+
   return (
     <div>
       <div className="flex flex-col h-full justify-between align-middle bg-black rounded cursor-pointer overflow-y-scroll flex-grow scrollbar-hide w-full"></div>
-      <div className="lg:hidden md:hidden bg-black fixed z-30 bottom-0 flex items-center justify-between w-full h-16 px-5 sm:px-10">
-        <div
-          aria-label="Bar"
-          className="flex items-center justify-center flex-shrink-0 h-auto relative focus:outline-none"
-        >
-          <FaShoppingCart className="text-white w-6 h-6 drop-shadow-xl" />
-        </div>
-        <Link to="/">
+      <div className="lg:hidden bg-black fixed z-30 bottom-0 flex items-center justify-between w-full h-16 px-5 sm:px-10">
+        {isLogin ? (
+          <div className="relative">
+            <Link
+              to="/cart"
+              aria-label="Bar"
+              className="flex items-center justify-center flex-shrink-0 h-auto relative focus:outline-none"
+            >
+              <FaShoppingCart className="text-white w-6 h-6 drop-shadow-xl" />
+            </Link>
+            <GoPrimitiveDot
+              className="text-red-600 absolute left-2.5 -top-[7px]"
+              size={25}
+            />
+            <p className="text-[10px] font-semibold absolute text-white right-[0px] -top-0.5">
+              {cartCount}
+            </p>
+          </div>
+        ) : (
+          <button
+            onClick={() => setLoginModal(true)}
+            aria-label="Bar"
+            className="flex items-center justify-center flex-shrink-0 h-auto relative focus:outline-none"
+          >
+            <FaShoppingCart className="text-white w-6 h-6 drop-shadow-xl" />
+          </button>
+        )}
+        <Link to="/wishlist" className="relative">
           <p className="text-xl text-white" rel="noreferrer" aria-label="Home">
-            {" "}
-            <FaHeart className="text-white" />
+            <FaHeart className="text-white" size={23} />
+          </p>
+          <GoPrimitiveDot
+            className="text-red-600 absolute left-2.5 -top-[7px]"
+            size={25}
+          />
+          <p className="text-[10px] font-semibold absolute text-white -right-[2px] -top-0.5">
+            {wishlistCount}
           </p>
         </Link>
-        <button
-          onClick={() => setLoginModal(true)}
-          className="bg-black rounded-full p-2"
-        >
-          <FaUser className="text-white" size={20} />
-        </button>
 
-        <Link to="">
+        {/* <Link to="" className="relative">
           <FaShoppingBag className="text-white font-bold" size={30} />
-          <div className="absolute top-2 right-2 md:right-[3%] sm:right-[4%]">
-            <GoPrimitiveDot className="text-white font-bold" size={30} />
-            <p className="text-black absolute top-[6.9px] right-[12.9px] text-xs">
+          <div className="absolute bottom-1 left-2.5">
+            <GoPrimitiveDot className="text-red-600 font-bold" size={30} />
+            <p className="text-white absolute top-[6.5px] left-[11.8px] text-[11px]">
               1
             </p>
           </div>
-        </Link>
+        </Link> */}
+        {isLogin ? (
+          <Link
+            to="/dashboard"
+            className="text-white text-[35px] mb-2 font-bold uppercase"
+          >
+            {customerName.slice(0, 1)}
+          </Link>
+        ) : (
+          <button
+            onClick={() => setLoginModal(true)}
+            className="bg-black rounded-full p-2"
+          >
+            <FaUser className="text-white" size={20} />
+          </button>
+        )}
       </div>
       <Modal
         open={loginModal}
@@ -66,9 +103,17 @@ const MobileFooter = () => {
       >
         <div className="parent-container">
           {showLogin ? (
-            <Login onRegister={handleRegister} />
+            <Login
+              onRegister={handleRegister}
+              closeModal={() => setLoginModal(false)}
+              setIsLogin={setIsLogin}
+            />
           ) : (
-            <Register onLogin={handleLogin} />
+            <Register
+              onLogin={handleLogin}
+              closeModal={() => setLoginModal(false)}
+              setIsLogin={setIsLogin}
+            />
           )}
         </div>
       </Modal>

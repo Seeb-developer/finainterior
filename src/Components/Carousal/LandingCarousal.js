@@ -1,11 +1,10 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+// import MobileCarousal from "./MobileCarousal";
 // import Carousal from "./Carousal";
-import MobileCarousal from "./MobileCarousal";
-import CarousalCard from "../../Container/Home/Card/CarousalCard";
-import GIF from "../GIF/GIF";
+import MainPageCarousal from "./MainPageCarousal";
+import MainPageMobileCarousal from "./MainPageMobileCarousal";
 
-const GIFData = { img: "/c2.jpg", label: "Sofas" };
-const CarousalCardData = { img: "/c1.jpg", label: "Double Bed" };
+const CarousalCardData = { img: "/images/banner/5.jpg", label: "Double Bed" };
 
 const carousalData = [
   {
@@ -20,19 +19,41 @@ const carousalData = [
 ];
 
 const LandingCarousal = () => {
+  const [SkeletonLoad, setSkeletonLoad] = useState(true);
+  const [Banners, setBanners] = useState([]);
+  const getBanners = async () => {
+    setSkeletonLoad(true);
+    var requestOptions = {
+      method: "GET",
+      redirect: "follow",
+    };
+
+    await fetch(
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "banner/getMainBanner",
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        // console.log(result);
+        if (result.status === 200) {
+          setBanners(result.data);
+          setSkeletonLoad(false);
+        }
+      })
+      .catch((error) => console.log("error", error));
+  };
+
+  useEffect(() => {
+    getBanners();
+  }, []);
+
   return (
     <div>
-      <div className="hidden md:block lg:block xl:block">
-        <div className=" px-3 md:px-20 lg:px-20 xl:px-10">
-          {/* <Carousal carousalData={carousalData} SwiperClassName="w-1/2" /> */}
-        <div className="w-full flex h-[500px] gap-2">
-          <CarousalCard CarousalCardData={CarousalCardData} />
-          <GIF GIFData={GIFData} GIFclassName="" />
-        </div>
-        </div>
+      <div className="hidden md:hidden lg:block xl:block h-[50%]">
+        <MainPageCarousal MainBanners={Banners} SkeletonLoad={SkeletonLoad} />
       </div>
-      <div className="block md:hidden lg:hidden xl:hidden">
-        <MobileCarousal carousalData={carousalData} />
+      <div className="block md:block lg:hidden xl:hidden">
+        <MainPageMobileCarousal MainBanners={Banners} SkeletonLoad={SkeletonLoad} />
       </div>
     </div>
   );

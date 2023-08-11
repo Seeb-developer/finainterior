@@ -12,7 +12,7 @@ const ProductCard = ({
       {CardData.map((el, i) => {
         return (
           <Link
-            to={{ pathname: `single-product/${el.slug}`, state: "Sofa Set" }}
+            to={{ pathname: `/product-list/:slug`, state: "Sofa Set" }}
             className="flex flex-col"
             key={i}
           >

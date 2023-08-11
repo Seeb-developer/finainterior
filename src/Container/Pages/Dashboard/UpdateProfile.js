@@ -1,0 +1,168 @@
+import React, { useEffect, useState } from "react";
+import Dashboard from "./Dashboard";
+import { useNavigate } from "react-router-dom";
+import InputArea from "../CheckOut/InputArea";
+
+const UpdateProfile = () => {
+  let Navigate = useNavigate();
+
+  const [CustomerData, setCustomerData] = useState([]);
+
+  const getCustomerData = async () => {
+    var requestOptions = {
+      method: "GET",
+      redirect: "follow",
+    };
+
+    await fetch(
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+        `customer/getCustomerById/${localStorage.getItem("CID")}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        console.log(result);
+        setCustomerData(result.data);
+        setName(result.data[0]["name"]);
+        setEmail(result.data[0]["email"]);
+        setContact(result.data[0]["mobile_no"]);
+      })
+      .catch((error) => console.log("error", error));
+  };
+
+  useEffect(() => {
+    getCustomerData();
+  }, []);
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [contact, setContact] = useState("");
+
+  // Error Hooks
+  const [nameError, setNameError] = useState();
+  const [emailError, setEmailError] = useState();
+  const [contactError, setContactError] = useState();
+
+  const handleUpdateProfile = (e) => {
+    e.preventDefault();
+    setNameError("");
+    setEmailError("");
+    setContactError("");
+    if (name === "") {
+      setNameError("this feild is required");
+    } else if (contact === "") {
+      setContactError("this feild is required");
+    } else if (email === "") {
+      setEmailError("this feild is required");
+    } else {
+      var myHeaders = new Headers();
+      myHeaders.append("Content-Type", "application/json");
+
+      var raw = JSON.stringify({
+        name: name,
+        email: email,
+        mobile_no: contact,
+      });
+
+      var requestOptions = {
+        method: "PUT",
+        headers: myHeaders,
+        body: raw,
+        redirect: "follow",
+      };
+
+      fetch(
+        process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+          `customer/updateCustomer/${localStorage.getItem("CID")}`,
+        requestOptions
+      )
+        .then((response) => response.json())
+        .then((result) => {
+          console.log(result);
+          Navigate("/dashboard");
+        })
+        .catch((error) => console.log("error", error));
+    }
+  };
+
+  return (
+    <Dashboard>
+      <div className="max-w-screen-2xl">
+        <div className="">
+          <div className="">
+            <div className="px-4 sm:px-0">
+              <h2 className="text-xl font-sans font-bold mb-5">
+                Update Profile
+              </h2>
+            </div>
+          </div>
+        </div>
+        <hr className="border border-black" />
+        <form className="mx-2 md:mx-2 lg:mx-20 xl:mx-20 mt-10">
+          <div className="lg:mt-6 mt-4 bg-white">
+            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 gap-6">
+              <div className="">
+                <InputArea
+                  label="Full Name"
+                  name="name"
+                  type="text"
+                  placeholder="Full Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+                {nameError && (
+                  <div className="text-xs font-semibold text-red-500 ml-2">
+                    {nameError}
+                  </div>
+                )}
+              </div>
+
+              <div className="">
+                <InputArea
+                  label="Phone/Mobile"
+                  name="phone"
+                  type="tel"
+                  placeholder="Your Mobile Number"
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
+                />
+                {contactError && (
+                  <div className="text-xs font-semibold text-red-500 ml-2">
+                    {contactError}
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="w-full mt-2">
+              <InputArea
+                label="Email Address"
+                name="email"
+                type="email"
+                placeholder="Your Email"
+                className="w-full"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              {emailError && (
+                <div className="text-xs font-semibold text-red-500 ml-2">
+                  {emailError}
+                </div>
+              )}
+            </div>
+            <div className="mt-5 text-right">
+              <button
+                onClick={handleUpdateProfile}
+                type="submit"
+                className="md:text-sm leading-5 inline-flex items-center cursor-pointer transition ease-in-out duration-300 font-medium text-center justify-center border-0 border-transparent rounded-md placeholder-white focus-visible:outline-none focus:outline-none bg-black text-white px-5 md:px-6 lg:px-8 py-2 md:py-3 lg:py-3 hover:text-white h-12 mt-1 text-sm lg:text-sm w-full sm:w-auto"
+              >
+                Update Profile
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </Dashboard>
+  );
+};
+
+export default UpdateProfile;

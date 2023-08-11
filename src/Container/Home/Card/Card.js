@@ -3,23 +3,15 @@ import { Link } from "react-router-dom";
 // import { CATEGORY_PAGE } from "../../Settings/Constant";
 
 const Card = ({ data, ImageClassName }) => {
-  const userData = {
-    username: "John",
-    email: "john@example.com",
-  };
-
   return (
-    <Link
-      to={{ pathname: `/category/${data.slug}`, state: { userData } }}
-      className=""
-    >
+    <Link to={`/sub-category/${data.slug}`} className="">
       <img
-        src={data.img}
+        src={process.env.REACT_APP_HAPS_MEDIA_BASE_URL + data.image}
         alt="Not Avialable"
-        className={`rounded-2xl ${ImageClassName} transition-transform duration-700 transform-gpu hover:scale-105`}
+        className={`rounded-xl ${ImageClassName} transition-transform duration-700 hover:scale-105 w-[110px] h-[110px] md:w-[140px] md:h-[140px] object-contain bg-gray-200`}
       />
-      <figcaption className="font-bold text-center pt-1 text-xs md:text-md lg:text-md xl:text-md">
-        {data.name === null ? "" : data.name}
+      <figcaption className="font-bold text-center pt-0 md:pt-1 text-xs md:text-md lg:text-md xl:text-md">
+        {data.title === null ? "" : data.title}
       </figcaption>
     </Link>
   );

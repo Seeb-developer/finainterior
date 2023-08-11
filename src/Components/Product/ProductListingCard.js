@@ -1,87 +1,200 @@
-import React, { useEffect } from "react";
-import ReactStars from "react-stars";
+import { Skeleton } from "antd";
+import React, { useEffect, useMemo, useState } from "react";
+import Heart from "react-heart";
 import { AiFillStar } from "react-icons/ai";
+import { GiSofa } from "react-icons/gi";
 import { Link } from "react-router-dom";
+import Loader from "../Loader/Loader";
+import "./ProductListingCard.css";
 
-const ProductListingCard = ({ CardData }) => {
+const ProductListingCard = ({
+  ProductCardData,
+  handleDeleteWishlist,
+  handleHeartClick,
+  skeletonArray,
+  SkeletonLoad,
+}) => {
+  const [screenWidth, setScreenWidth] = useState(window.innerWidth);
+
   useEffect(() => {
-    window.scroll(0, 0);
+    const handleResize = () => {
+      setScreenWidth(window.innerWidth);
+    };
+
+    // Add event listener to update width on window resize
+    window.addEventListener("resize", handleResize);
+
+    // Clean up the event listener on component unmount
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
+  const [arrow, setArrow] = useState("Show");
+  const mergedArrow = useMemo(() => {
+    if (arrow === "Hide") {
+      return false;
+    }
+    if (arrow === "Show") {
+      return true;
+    }
+    return {
+      pointAtCenter: true,
+    };
+  }, [arrow]);
+
+  const [ImageLoader, setImageLoader] = useState(true);
+
+  const handleImageLoaded = () => {
+    setImageLoader(false);
+  };
+  const handleImageError = () => {
+    setImageLoader(false);
+  };
+
   return (
-    <div className="mx-0 md:mx-10 lg:mx-20 xl:mx-20 p-0 md:p-8 lg:p-10 xl:p-10 grid grid-cols-2 gap-1 md:gap-3 lg:gap-5 xl:gap-8 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3">
-      {CardData.map((el, i) => {
-        return (
-          <Link
-            to="/single-product/:slug"
-            className="bg-white shadow-none md:shadow-md lg:shadow-md xl:shadow-md rounded-md flex flex-col p-1 cursor-pointer"
-            key={i}
-          >
-            <div className="p-0 md:p-1 lg:p-1 xl:p-1">
-              <img
-                src={el.img}
-                alt=""
-                className="rounded h-40 md:h-auto lg:h-auto xl:h-auto object-cover"
+    <>
+      {SkeletonLoad ? (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-x-1 md:gap-x-1 gap-y-1 md:gap-y-8 mt-2">
+          {skeletonArray.map((index) => (
+            <div key={index} className="">
+              <Skeleton.Node
+                active={true}
+                style={{ height: "200px", width: "200px" }}
+              >
+                <GiSofa
+                  style={{ fontSize: 100, color: "#bfbfbf" }}
+                  className=""
+                />
+              </Skeleton.Node>
+              <Skeleton
+                active={true}
+                className="mt-2 dorfee-media-listing-card"
               />
             </div>
-            <div className="px-0 md:px-1 lg:px-1 xl:px-1 flex flex-col gap-0">
-              <p className="font-semibold whitespace-nowrap overflow-hidden overflow-ellipsis text-sm md:text-md lg:text-md xl:text-md">
-                Walken Sheesham Wood Bed with Full Drawer Storage (King Si)
-              </p>
-              <p className="text-gray-700 text-xs md:text-sm lg:text-sm xl:text-sm">
-                By Haps Pro Interior
-              </p>
-              <div className="hidden md:block lg:block xl:block">
-                <div className="flex justify-between items-center">
-                  <span className="flex items-center gap-2">
-                    <ReactStars
-                      count={5}
-                      size={24}
-                      color2={"#000"}
-                      value={4}
-                      edit={false}
-                    />
-                    <span className="text-xs mt-1">[619]</span>
-                  </span>
-                  <span className="flex gap-1 items-center">
-                    <img src={el.img} alt="" className="rounded-full w-5 h-5" />
-                    <img src={el.img} alt="" className="rounded-full w-5 h-5" />
-                  </span>
-                </div>
-                <div className="border-b mx-5" />
-                <div className="flex gap-4 items-center py-2 mx-1">
-                  <p className="font-semibold text-md">Rs 43, 898/-</p>
-                  <strike className="text-sm text-gray-700">
-                    Rs 71, 999/-
-                  </strike>
-                  <p className="font-bold">39% off</p>
-                </div>
-              </div>
-              <div className="block md:hidden lg:hidden xl:hidden mb-3">
-                <p className="text-md font-semibold mt-1">Rs 31, 989/-</p>
-                <div className="flex gap-1 items-center text-xs">
-                  <strike className="text-gray-700">Rs 47, 999/-</strike>
-                  <span className="text-green-500">33% off</span>
-                </div>
-                <div className="flex gap-2 items-center mt-2">
-                  <p className="text-xs bg-gray-200 rounded">
-                    <span className=" flex items-center gap-0.5 p-0.5 px-1">
-                      4.5{" "}
-                      <AiFillStar
-                        size={12}
-                        // color={"#ffd700"}
-                        className="mt-0.5 text-orange-500"
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-x-1 md:gap-x-1 gap-y-1 md:gap-y-8 mt-2">
+          {ProductCardData &&
+            ProductCardData.map((el, i) => {
+              return (
+                <div
+                  className="relative shadow-md rounded-2xl flex justify-center mx-1 md:mx-1 xl:mx-0"
+                  key={i}
+                >
+                  <div>
+                    <Link
+                      to={`/single-product/${el.id}`}
+                      className="relative bg-white rounded-xl"
+                    >
+                      <div className="zoom-hover rounded-xl relative">
+                        <img
+                          src={
+                            process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.image
+                          }
+                          alt="Pic Not Found"
+                          // onLoad={handleImageLoaded}
+                          // onError={handleImageError}
+                          className="dorfee-media-listing-res rounded-xl object-cover transition-all ease-in-out duration-1000"
+                        />
+                      </div>
+                      {/* {ImageLoader && (
+                        <div className="absolute right-[45%] top-[45%]">
+                          <Loader />
+                        </div>
+                      )} */}
+                    </Link>
+                    <div className="px-0.5 py-1.5 md:px-1 lg:px-1 xl:px-1 flex flex-col gap-1 dorfee-media-listing-card">
+                      <div className="flex justify-between mx-1">
+                        <Link
+                          to={`/single-product/${el.id}`}
+                          className="font-extrabold whitespace-nowrap overflow-hidden overflow-ellipsis break-normal text-[13px] w-2/3 capitalize tracking-wider mt-0.5"
+                        >
+                          {el.name}
+                        </Link>
+                        <div className="flex gap-2 items-center">
+                          <span className="flex items-center gap-0.5 p-0.5 text-sm text-gray-800 font-bold text-[12px]">
+                            <AiFillStar size={16} className="text-green-600" />
+                            {el.rating}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="mx-1 flex justify-between items-center">
+                        <p className="text-xs md:text-sm lg:text-sm xl:text-xs font-bold text-start tracking-wide">
+                          By{" "}
+                          <span className="text-[#027100]">
+                            {el.brand_name}
+                          </span>
+                        </p>
+                        <div className="hidden md:block lg:block xl:block">
+                          <div className="flex gap-2 items-center justify-between mx-1">
+                            <div className="flex gap-2 items-center">
+                              <p className="font-bold text-base tracking-wide font-sans">
+                                ₹ {parseInt(el.discounted_price)}
+                              </p>
+                              {parseInt(el.discounted_percent) === 0 ? (
+                                false
+                              ) : (
+                                <strike className="text-gray-700 text-xs">
+                                  {parseInt(el.actual_price)}/-
+                                </strike>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="block md:hidden lg:hidden xl:hidden mb-0">
+                        <div className="flex justify-between px-0.5">
+                          <div className="flex gap-1 items-center text-xs">
+                            <p className="text-xs font-semibold tracking-wide">
+                              Rs {parseInt(el.discounted_price)}/-
+                            </p>
+                            {parseInt(el.discounted_percent) === 0 ? (
+                              false
+                            ) : (
+                              <strike className="text-gray-700 text-xs">
+                                {parseInt(el.actual_price)}/-
+                              </strike>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-0.5 absolute top-2 right-2 md:right-4">
+                      <Heart
+                        isActive={el.is_wishlist === 1 ? true : false}
+                        onClick={() =>
+                          el.is_wishlist === 1
+                            ? handleDeleteWishlist(el)
+                            : handleHeartClick(el.id)
+                        }
+                        animationScale={1.25}
+                        style={{ width: 20 }}
+                        className={`${
+                          el.is_wishlist === 1 ? "animate-bounce" : ""
+                        }`}
                       />
-                    </span>
-                  </p>
-                  <p className="text-xs">[256]</p>
+                    </div>
+                    {parseInt(el.discounted_percent) === 0 ? (
+                      false
+                    ) : (
+                      <div className="absolute top-[4.5px] bg-white rounded-br-lg">
+                        <div className="p-1 px-1.5 flex items-center">
+                          <img src="/percent.png" alt="" className="w-[12px]" />
+                          <p className="text-green-500 font-bold text-xs">
+                            {parseInt(el.discounted_percent)}% Off
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </div>
-          </Link>
-        );
-      })}
-    </div>
+              );
+            })}
+        </div>
+      )}
+    </>
   );
 };
 

@@ -2,7 +2,11 @@ import React from "react";
 
 const Container = ({ children, className }) => {
   return (
-    <div className={`p-3 md:p-5 lg:p-5 xl:p-5 ${className}`}>{children}</div>
+    <div className={`flex justify-center ${className}`}>
+      <div className="w-full md:w-full lg:w-full xl:w-full 2xl:w-[85%]">
+        {children}
+      </div>
+    </div>
   );
 };
 

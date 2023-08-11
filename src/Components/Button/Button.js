@@ -1,11 +1,12 @@
 import React from "react";
 
-const Button = ({ btnText, onClick, type, className }) => {
+const Button = ({ btnText, onClick, type, className, disabled }) => {
   return (
     <button
-      className={`bg-black text-white font-semibold p-2 px-5 rounded-full ${className}`}
+      className={`${className}`}
       type={type}
       onClick={onClick}
+      disabled={disabled}
     >
       {btnText}
     </button>

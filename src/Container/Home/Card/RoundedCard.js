@@ -22,7 +22,7 @@ const RoundedCard = ({ CartegoryCardData }) => {
         return (
           <SwiperSlide style={{ width: 100 }} key={i}>
             <Link
-              to={`/category/${3}`}
+              to={`/category/sofa`}
               className="flex flex-col gap-1 items-center"
             >
               <img

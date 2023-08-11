@@ -1,257 +1,265 @@
-import React from 'react'
+import React from "react";
 import { Link } from "react-router-dom";
 import {
-    FacebookIcon,
-    LinkedinIcon,
-    PinterestIcon,
-    TwitterIcon,
-    WhatsappIcon,
+  FacebookIcon,
+  LinkedinIcon,
+  PinterestIcon,
+  TwitterIcon,
+  WhatsappIcon,
+  WhatsappShareButton,
 } from "react-share";
-
+import { UserContext } from "../../../Context/UserContext";
+import { useContext } from "react";
+import { useState } from "react";
+import Login from "../../Pages/Auth/Login";
+import Register from "../../Pages/Auth/Register";
+import { Modal } from "antd";
 
 const Footer = () => {
-    return (
-        <div className='w-full'>
-            <div className="bg-black text-white pb-16 lg:pb-0 xl:pb-0">
-                <div className="text-white mx-auto max-w-screen-2xl px-4 sm:px-10">
-                    <div className="grid grid-cols-2 md:grid-cols-7 xl:grid-cols-12 gap-5 sm:gap-9 lg:gap-11 xl:gap-7 py-10 lg:py-16 justify-between">
-                        <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
-                            <h3 className="text-md lg:leading-7 font-medium mb-4 sm:mb-5 lg:mb-6 pb-0.5">
-                                Company
-                            </h3>
-                            <ul className="text-sm flex flex-col space-y-3">
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/about"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            About Us
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/contact"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Contact us
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/blog"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Blog
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/services"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Service
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
-                            <h3 className="text-md lg:leading-7 font-medium mb-4 sm:mb-5 lg:mb-6 pb-0.5">
-                                Top Category
-                            </h3>
-                            <ul className="text-sm lg:text-15px flex flex-col space-y-3">
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Landloard
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
+  const { isLogin, setIsLogin } = useContext(UserContext);
 
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Broker
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Buyer
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Seller
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
-                            <h3 className="text-md lg:leading-7 font-medium mb-4 sm:mb-5 lg:mb-6 pb-0.5">
-                                My Account
-                            </h3>
-                            <ul className="text-sm lg:text-15px flex flex-col space-y-3">
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Dashboard
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            My Orders
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Recent Orders
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                                <li className="flex items-baseline">
-                                    {/* <Link to="/"> */}
-                                        <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
-                                            Updated Profile
-                                        </p>
-                                    {/* </Link> */}
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
-                            <img src={"/logo.png"} alt='logo' className='h-12'/>
-                            <p className="leading-7 font-sans text-sm text-gray-100 mt-3">
-                                <span>
-                                    987 Andre Plain Suite High Street 838, <br /> Lake Hestertown,
-                                    USA
-                                </span>
-                                <br />
-                                <span>Tell: 02.356.1666</span>
-                                <br />
-                                <span>Email: ccruidk@test.com</span>
-                            </p>
-                        </div>
-                    </div>
-                    </div>
+  const [loginModal, setLoginModal] = useState(false);
+  const [showLogin, setShowLogin] = useState(true);
 
-                    <hr className="hr-line hidden"></hr>
+  const handleRegister = () => {
+    setShowLogin(false);
+  };
 
-                    <div className="mx-auto w-full-2xl px-4 sm:px-10 bg-slate-100 shadow-sm border border-gray-50">
-                        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-3 gap-5 sm:gap-9 lg:gap-11 xl:gap-7 py-8 items-center justify-between">
-                            <div className="col-span-1 pl-2">
-                                <span className="text-black text-base leading-7 font-medium block mb-2 pb-0.5">
-                                    Follow Us
-                                </span>
-                                <ul className="text-sm flex">
-                                    <li className="flex items-center mr-3 transition ease-in-out duration-500">
-                                        <Link to="https://www.facebook.com">
-                                            <p
-                                                aria-label="Social Link"
-                                                rel="noreferrer"
-                                                target="_blank"
-                                                className="block text-center mx-auto text-gray-500 hover:text-white"
-                                            >
-                                                <FacebookIcon size={34} round />
-                                            </p>
-                                        </Link>
-                                    </li>
-                                    <li className="flex items-center  mr-3 transition ease-in-out duration-500">
-                                        <Link to="https://twitter.com">
-                                            <p
-                                                aria-label="Social Link"
-                                                rel="noreferrer"
-                                                target="_blank"
-                                                className="block text-center mx-auto text-gray-500 hover:text-white"
-                                            >
-                                                <TwitterIcon size={34} round />
-                                            </p>
-                                        </Link>
-                                    </li>
-                                    <li className="flex items-center mr-3 transition ease-in-out duration-500">
-                                        <Link to="https://www.pinterest.com">
-                                            <p
-                                                aria-label="Social Link"
-                                                rel="noreferrer"
-                                                target="_blank"
-                                                className="block text-center mx-auto text-gray-500 hover:text-white"
-                                            >
-                                                <PinterestIcon size={34} round />
-                                            </p>
-                                        </Link>
-                                    </li>
-                                    <li className="flex items-center  mr-3 transition ease-in-out duration-500">
-                                        <Link to="https://www.linkedin.com">
-                                            <p
-                                                aria-label="Social Link"
-                                                rel="noreferrer"
-                                                target="_blank"
-                                                className="block text-center mx-auto text-gray-500 hover:text-white"
-                                            >
-                                                <LinkedinIcon size={34} round />
-                                            </p>
-                                        </Link>
-                                    </li>
-                                    <li className="flex items-center  mr-3 transition ease-in-out duration-500">
-                                        <Link to="https://www.whatsapp.com">
-                                            <p
-                                                aria-label="Social Link"
-                                                rel="noreferrer"
-                                                target="_blank"
-                                                className="block text-center mx-auto text-gray-500 hover:text-white"
-                                            >
-                                                <WhatsappIcon size={34} round />
-                                            </p>
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="col-span-1 text-center hidden lg:block md:block">
-                                <p className="text-black text-base leading-7 font-medium block">
-                                    Call Us Today!
-                                </p>
-                                <h5 className="text-2xl font-bold text-black leading-7">
-                                    +012345-67900
-                                </h5>
-                            </div>
-                            <div className="col-span-1 pr-2 hidden lg:block md:block">
-                                <ul className="lg:text-right">
-                                    <li className="text-2xl text-black first-letter:px-1 mb-2 md:mb-0 transition hover:opacity-80 inline-flex">
-                                        {/* <img
-                                            width="100px"
-                                            height={55}
-                                            className="w-full"
-                                            src="https://images.unsplash.com/photo-1661347999781-24fa03a0d8e6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80"
-                                            alt="payment method"
-                                        /> */}
-                                        Thanks For Visiting
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                {/* </div> */}
+  const handleLogin = () => {
+    setShowLogin(true);
+  };
 
-                <div className="mx-auto max-w-screen-2xl px-3 sm:px-10 flex justify-center py-4">
-                    <h2 className="text-sm text-gray-100 leading-6">
-                        Copyright 2022 @{" "}
-                        <Link to="/">
-                            <span
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-orange-400"
-                            >
-                                Arrange free
-                            </span>
-                        </Link>
-                        , All rights reserved.
-                    </h2>
-                </div>
+  const whatsAppUrl = "https://web.arrangefree.com";
+  const WhatsApptitle = "Check out this cool website!";
+
+  return (
+    <div className="w-full">
+      <div className="bg-black text-white pb-16 lg:pb-0 xl:pb-0">
+        <div className="text-white mx-auto max-w-screen-2xl px-4 sm:px-10">
+          <div className="grid grid-cols-2 md:grid-cols-7 xl:grid-cols-12 gap-5 sm:gap-9 lg:gap-11 xl:gap-7 py-10 lg:py-16 justify-between">
+            <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
+              <h3 className="text-md lg:leading-7 font-medium mb-4 sm:mb-5 lg:mb-6 pb-0.5">
+                Company
+              </h3>
+              <ul className="text-sm flex flex-col space-y-3">
+                <li className="flex items-baseline">
+                  <Link to="/about-us">
+                    <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
+                      About Us
+                    </p>
+                  </Link>
+                </li>
+                <li className="flex items-baseline">
+                  <Link to="/contact-us">
+                    <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
+                      Contact us
+                    </p>
+                  </Link>
+                </li>
+                <li className="flex items-baseline">
+                  <Link to="/privacy-policy">
+                    <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
+                      Privacy Policy
+                    </p>
+                  </Link>
+                </li>
+                <li className="flex items-baseline">
+                  {/* <Link to="/blog"> */}
+                  <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
+                    Blog
+                  </p>
+                  {/* </Link> */}
+                </li>
+              </ul>
             </div>
+            {/* <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
+              <h3 className="text-md lg:leading-7 font-medium mb-4 sm:mb-5 lg:mb-6 pb-0.5">
+                Top Category
+              </h3>
+            </div> */}
+            <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
+              <h3 className="text-md lg:leading-7 font-medium mb-4 sm:mb-5 lg:mb-6 pb-0.5">
+                My Account
+              </h3>
+              <ul className="text-sm lg:text-15px flex flex-col space-y-3">
+                <li className="flex items-baseline">
+                  {/* <Link to="/"> */}
+                  {isLogin ? (
+                    <Link
+                      to="/dashboard"
+                      className="text-gray-100 inline-block w-full hover:text-emerald-500"
+                    >
+                      Dashboard
+                    </Link>
+                  ) : (
+                    <div
+                      onClick={() => setLoginModal(true)}
+                      className="text-gray-100 inline-block w-full hover:text-emerald-500"
+                    >
+                      Dashboard
+                    </div>
+                  )}
+                  {/* </Link> */}
+                </li>
+                <li className="flex items-baseline">
+                  {isLogin ? (
+                    <Link
+                      to="/recent-orders"
+                      className="text-gray-100 inline-block w-full hover:text-emerald-500"
+                    >
+                      Recent Orders
+                    </Link>
+                  ) : (
+                    <div
+                      onClick={() => setLoginModal(true)}
+                      className="text-gray-100 inline-block w-full hover:text-emerald-500"
+                    >
+                      Recent Orders
+                    </div>
+                  )}
+                </li>
+              </ul>
+            </div>
+            <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
+              <img src={"/logo.png"} alt="logo" className="h-20" />
+              <p className="leading-7 text-sm text-gray-100 mt-3">
+                <span>
+                  724, Clover Hills, <br /> NIBM, Pune - 411048 USA
+                </span>
+                <br />
+                <span>Phone: (+91) 98340 09243</span>
+                <br />
+                {/* <span>Email: ccruidk@test.com</span> */}
+              </p>
+            </div>
+          </div>
+          <div className="text-center hidden lg:block md:block">
+            <p className="text-white text-base leading-7 font-medium block">
+              Call Us :
+            </p>
+            <h5 className="text-2xl font-bold text-white leading-7">
+              (+91) 98340 09243
+            </h5>
+          </div>
         </div>
-    )
-}
 
-export default Footer
+        <hr className="hr-line hidden"></hr>
+
+        <div className="mx-auto w-full-2xl px-4 sm:px-10 bg-black">
+          <div className="flex py-4 items-center justify-center">
+            <div className="col-span-1 pl-2">
+              <ul className="text-sm flex">
+                {/* <li className="flex items-center mr-3 transition ease-in-out duration-500">
+                  <Link to="https://www.facebook.com">
+                    <p
+                      aria-label="Social Link"
+                      rel="noreferrer"
+                      target="_blank"
+                      className="block text-center mx-auto text-gray-500 hover:text-white"
+                    >
+                      <FacebookIcon size={34} round />                                                                                                                                                                   
+                    </p>
+                  </Link>
+                </li>
+                <li className="flex items-center  mr-3 transition ease-in-out duration-500">
+                  <Link to="https://twitter.com">
+                    <p
+                      aria-label="Social Link"
+                      rel="noreferrer"
+                      target="_blank"
+                      className="block text-center mx-auto text-gray-500 hover:text-white"
+                    >
+                      <TwitterIcon size={34} round />
+                    </p>
+                  </Link>
+                </li>
+                <li className="flex items-center mr-3 transition ease-in-out duration-500">
+                  <Link to="https://www.pinterest.com">
+                    <p
+                      aria-label="Social Link"
+                      rel="noreferrer"
+                      target="_blank"
+                      className="block text-center mx-auto text-gray-500 hover:text-white"
+                    >
+                      <PinterestIcon size={34} round />
+                    </p>
+                  </Link>
+                </li>
+                <li className="flex items-center  mr-3 transition ease-in-out duration-500">
+                  <Link to="https://www.linkedin.com">
+                    <p
+                      aria-label="Social Link"
+                      rel="noreferrer"
+                      target="_blank"
+                      className="block text-center mx-auto text-gray-500 hover:text-white"
+                    >
+                      <LinkedinIcon size={34} round />
+                    </p>
+                  </Link>
+                </li> */}
+                <li className="flex items-center  mr-3 transition ease-in-out duration-500">
+                  <WhatsappShareButton url={whatsAppUrl} title={WhatsApptitle}>
+                    <p
+                      aria-label="Social Link"
+                      rel="noreferrer"
+                      target="_blank"
+                      className="block text-center mx-auto text-gray-500 hover:text-white"
+                    >
+                      <WhatsappIcon size={34} round />
+                    </p>
+                  </WhatsappShareButton>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="mx-auto max-w-screen-2xl px-3 sm:px-10 flex justify-center pb-2">
+          <h2 className="text-sm text-gray-100 leading-6">
+            Copyright 2022 @{" "}
+            <Link to="/">
+              <span
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-orange-400"
+              >
+                Arrange free
+              </span>
+            </Link>
+            , All rights reserved.
+          </h2>
+        </div>
+      </div>
+      <Modal
+        open={loginModal}
+        onCancel={() => setLoginModal(false)}
+        footer={null}
+        maskStyle={
+          {
+            // backgroundColor: "rgba(255, 255, 255, 0.8)",
+          }
+        }
+        wrapClassName="reservation_modal"
+        closable={false}
+        width={800}
+      >
+        <div className="parent-container">
+          {showLogin ? (
+            <Login
+              onRegister={handleRegister}
+              closeModal={() => setLoginModal(false)}
+              setIsLogin={setIsLogin}
+            />
+          ) : (
+            <Register
+              onLogin={handleLogin}
+              closeModal={() => setLoginModal(false)}
+              setIsLogin={setIsLogin}
+            />
+          )}
+        </div>
+      </Modal>
+    </div>
+  );
+};
+
+export default Footer;

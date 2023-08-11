@@ -1,7 +1,7 @@
 import React from "react";
 import Heading from "../Heading/Heading";
 import ProductCard from "./ProductCard";
-import Divider from "../../Components/Divider/Divider";
+// import Divider from "../../Components/Divider/Divider";
 import Container from "../../Container/Container";
 
 const CardData = [
@@ -46,7 +46,7 @@ const CardData = [
 const TopSellingCard = ({ BreadcrumbTitle }) => {
   return (
     <Container>
-      <Divider />
+      {/* <Divider /> */}
       <Heading Heading="Top Sellings" />
       <div className="mt-5 md:mt-5 lg:mt-5 xl:mt-5 px-0 md:px-5 lg:px-10 xl:px-40 ">
         <ProductCard

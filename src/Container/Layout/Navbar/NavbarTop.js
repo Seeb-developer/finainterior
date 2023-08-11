@@ -1,25 +1,385 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { GiHamburgerMenu } from "react-icons/gi";
+import { IoMdArrowDropright } from "react-icons/io";
+import { RxCross2 } from "react-icons/rx";
+import { Drawer, Dropdown, Modal } from "antd";
+import { AiOutlineHeart, AiOutlineShoppingCart } from "react-icons/ai";
+import { ImProfile } from "react-icons/im";
+import { TbPackage } from "react-icons/tb";
+import { RiUserSharedFill } from "react-icons/ri";
+import { BsSearch } from "react-icons/bs";
+import Login from "../../Pages/Auth/Login";
+import Register from "../../Pages/Auth/Register";
+import { CgProfile } from "react-icons/cg";
+import { GoPrimitiveDot } from "react-icons/go";
 
-const NavbarTop = () => {
+const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
+  const [open, setOpen] = useState(false);
+
+  let Navigate = useNavigate();
+
+  const showDrawer = () => {
+    setOpen(true);
+  };
+  const onClose = () => {
+    setOpen(false);
+  };
+
+  const [data, setData] = useState([]);
+
+  const getAllCategory = () => {
+    var requestOptions = {
+      method: "GET",
+      redirect: "follow",
+    };
+
+    fetch(
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "admin/getHomeZoneAppliances",
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        // console.log(result);
+        setData(result.data);
+      })
+      .catch((error) => console.log("error", error));
+  };
+
+  useEffect(() => {
+    getAllCategory();
+  }, []);
+
+  const [loginModal, setLoginModal] = useState(false);
+  const [showLogin, setShowLogin] = useState(true);
+
+  const handleRegister = () => {
+    setShowLogin(false);
+  };
+
+  const handleLogin = () => {
+    setShowLogin(true);
+  };
+
+  let customerName = localStorage.getItem("CN");
+
+  const handleLogout = () => {
+    localStorage.removeItem("CID");
+    localStorage.removeItem("CN");
+    localStorage.removeItem("token");
+    localStorage.removeItem("rzp_device_id");
+    localStorage.removeItem("rzp_checkout_anon_id");
+    localStorage.removeItem("rzp_checkout_user_id");
+    setIsLogin(false);
+    setTimeout(() => {
+      Navigate("/");
+    }, 1000);
+  };
+
+  const items = [
+    {
+      key: "1",
+      label: (
+        <Link
+          to="/update-profile"
+          className="p-1 flex items-center gap-3 font-semibold text-black"
+        >
+          <ImProfile />
+          Your Profile
+        </Link>
+      ),
+    },
+    {
+      key: "2",
+      label: (
+        <Link
+          to="/recent-orders"
+          className="p-1 flex items-center gap-3 font-semibold text-black"
+        >
+          <TbPackage />
+          Your Orders
+        </Link>
+      ),
+    },
+    {
+      key: "4",
+      danger: true,
+      label: (
+        <button className="p-1 flex items-center gap-3" onClick={handleLogout}>
+          <RiUserSharedFill className="text-black" size={20} />
+          <p className="text-sm font-semibold text-md">Logout</p>
+        </button>
+      ),
+    },
+  ];
+  const [searchValue, setSearchValue] = useState("");
+  const [SearchMenu, setSearchMenu] = useState(false);
+
+  const GoToSearchPage = (e) => {
+    e.preventDefault();
+    Navigate(`/search/${searchValue}`);
+  };
+
+  const handleOnChange = (e) => {
+    setSearchValue(e.target.value);
+    if (searchValue.length > 0) {
+      setSearchMenu(true);
+    }
+  };
+
   return (
-    <nav>
-      {/* <div className="bg-black p-2 flex justify-center md:justify-end lg:justify-end xl:justify-end px-10">
-        <div className="flex gap-3 md:gap-8 lg:gap-10 xl:gap-10 text-white list-none text-sm font-semibold">
-          <Link to="">+91 00000 00000</Link>
-          <div>|</div>
-          <Link to="">Track Order</Link>
-          <div>|</div>
-          <Link to="">Help Center</Link>
-        </div>
-      </div> */}
-      <div>
-        <div className="flex justify-center py-3">
-          <Link to="" className="navName text-3xl font-bold uppercase">
-          arrange free
-          </Link>
+    <nav className="relative">
+      <div className="mx-2 md:mx-2 lg:mx-2 xl:mx-10 2xl:mx-14">
+        <div className="py-1 md:py-3 grid grid-cols-6 items-center gap-4">
+          <div className="col-start-1 col-span-5 md:col-span-2 lg:col-span-2">
+            {/* <Link
+              to=""
+              className="navName text-2xl md:text-2xl lg:text-2xl xl:lg:text-3xl font-serif font-[500] uppercase mt-2"
+              onClick={() => window.scroll(0, 0)}
+            >
+              arrange free
+            </Link> */}
+            <Link to="/" className="relative md:absolute lg:absolute top-2">
+              <img
+                src="/green-logo.png"
+                className="w-[150px] h-[56px] md:w-48 md:h-20"
+              />
+            </Link>
+          </div>
+          <div className="hidden md:hidden lg:block col-start-3 col-span-2">
+            <form className="w-full relative" onSubmit={GoToSearchPage}>
+              <div>
+                <label
+                  htmlFor="default-search"
+                  className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white"
+                >
+                  Search
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 right-3 flex items-center pl-3 pointer-events-none">
+                    <svg
+                      aria-hidden="true"
+                      className="w-5 h-5 text-gray-500 dark:text-gray-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      />
+                    </svg>
+                  </div>
+                  {searchValue > 0 ? (
+                    <div className="absolute inset-y-0 right-3 flex items-center pl-3 pointer-events-none">
+                      <RxCross2
+                        onClick={() => setSearchValue(null)}
+                        className="text-black"
+                      />
+                    </div>
+                  ) : (
+                    false
+                  )}
+                  <input
+                    type="text"
+                    id="default-search"
+                    className="block w-full p-2 pl-3 text-sm text-gray-900 border border-gray-300 rounded-lg md:rounded-lg lg:rounded-2xl xl:rounded-2xl bg-gray-50 focus:outline-none"
+                    placeholder="Search Sofa, Rug, Center Table..."
+                    onChange={handleOnChange}
+                    onBlur={() => setSearchMenu(false)}
+                    required
+                  />
+                </div>
+              </div>
+              {SearchMenu && (
+                <div className="absolute z-[999999] top-10 w-full shadow-2xl error-message">
+                  <div className="bg-white h-96 rounded-2xl border-t border-gray-200" />
+                </div>
+              )}
+            </form>
+          </div>
+          <div className="hidden md:block lg:block xl:block col col-start-6">
+            <div className="flex justify-end gap-5 ml-2 items-center">
+              {isLogin === true ? (
+                <Link
+                  to="/cart"
+                  className="flex flex-col items-center relative"
+                >
+                  <AiOutlineShoppingCart className="text-gray-600" size={25} />
+                  <GoPrimitiveDot
+                    className="text-red-600 absolute left-2.5 -top-[7px]"
+                    size={25}
+                  />
+                  <p className="text-[10px] font-semibold absolute text-white right-[3px] -top-0.5">
+                    {cartCount}
+                  </p>
+                  <figcaption className="text-xs font-semibold text-black tracking-widest text-center">
+                    cart
+                  </figcaption>
+                </Link>
+              ) : (
+                <button
+                  onClick={() => setLoginModal(true)}
+                  className="flex flex-col items-center"
+                >
+                  <AiOutlineShoppingCart className="text-gray-600" size={25} />
+                  <figcaption className="text-xs font-semibold text-black tracking-widest text-center">
+                    cart
+                  </figcaption>
+                </button>
+              )}
+              {isLogin === true ? (
+                <Link
+                  to="/wishlist"
+                  className="flex flex-col items-center relative"
+                >
+                  <AiOutlineHeart className="text-gray-600" size={25} />
+                  <GoPrimitiveDot
+                    className="text-red-600 absolute right-1 -top-[7px]"
+                    size={25}
+                  />
+                  <p className="text-[10px] font-semibold absolute text-white right-[12.5px] -top-0.5">
+                    {wishlistCount}
+                  </p>
+                  <figcaption className="text-xs font-semibold text-black tracking-widest">
+                    wishlist
+                  </figcaption>
+                </Link>
+              ) : (
+                <button
+                  onClick={() => setLoginModal(true)}
+                  className="flex flex-col items-center"
+                >
+                  <AiOutlineHeart className="text-gray-600" size={25} />
+                  <figcaption className="text-xs font-semibold text-black tracking-widest">
+                    wishlist
+                  </figcaption>
+                </button>
+              )}
+              {isLogin === true ? (
+                <div className="flex items-center gap-3">
+                  <Dropdown
+                    menu={{
+                      items,
+                    }}
+                    className="cursor-pointer"
+                    placement="bottom"
+                  >
+                    <a onClick={(e) => e.preventDefault()}>
+                      <div className="text-sm flex flex-col items-center relative">
+                        <div className="w-7 h-7 rounded-full text-white bg-[#FFE342]" />
+                        <p className="text-[20px] font-bold text-center absolute top-1 text-[#027100]">
+                          {customerName.slice(0, 1)}
+                        </p>
+                        <figcaption className="text-xs font-semibold text-center text-black tracking-widest">
+                          profile
+                        </figcaption>
+                      </div>
+                    </a>
+                  </Dropdown>
+                  {/* </Link> */}
+                </div>
+              ) : (
+                <button
+                  onClick={() => setLoginModal(true)}
+                  className="flex flex-col items-center"
+                >
+                  <CgProfile className="text-gray-600" size={25} />
+                  <figcaption className="text-xs font-semibold text-center text-black tracking-widest">
+                    profile
+                  </figcaption>
+                </button>
+              )}
+            </div>
+          </div>
+          <div className="block md:block lg:hidden xl:hidden">
+            <div className="flex justify-end">
+              <button onClick={showDrawer}>
+                <GiHamburgerMenu size={25} />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
+
+      <Modal
+        open={loginModal}
+        onCancel={() => setLoginModal(false)}
+        footer={null}
+        maskStyle={
+          {
+            // backgroundColor: "rgba(255, 255, 255, 0.8)",
+          }
+        }
+        wrapClassName="reservation_modal"
+        closable={false}
+        width={800}
+      >
+        <div className="parent-container">
+          {showLogin ? (
+            <Login
+              onRegister={handleRegister}
+              closeModal={() => setLoginModal(false)}
+              setIsLogin={setIsLogin}
+            />
+          ) : (
+            <Register
+              onLogin={handleLogin}
+              closeModal={() => setLoginModal(false)}
+              setIsLogin={setIsLogin}
+            />
+          )}
+        </div>
+      </Modal>
+      <Drawer
+        title={<div className="drawer-title">ARRANGE FREE</div>}
+        placement="right"
+        onClose={onClose}
+        open={open}
+        width={300}
+      >
+        <div>
+          {data &&
+            data.map((el, i) => {
+              return (
+                <div key={i}>
+                  <button
+                    onClick={() => {
+                      Navigate(`/category/${el.slug}`);
+                      setOpen(false);
+                    }}
+                    className="py-2 flex justify-between items-center cursor-pointer hover:bg-gray-100 w-full"
+                  >
+                    <img
+                      src={process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.image}
+                      alt=""
+                      className="w-8 h-8 rounded-full object-cover"
+                    />
+                    <li className="font-semibold text-sm text-black list-none">
+                      {el.title}
+                    </li>
+                    <IoMdArrowDropright />
+                  </button>
+                  <hr className="border-t-[0.5px] border-black" />
+                </div>
+              );
+            })}
+          <div className="mt-5 flex flex-col gap-2">
+            <button
+              onClick={() => {
+                Navigate("/recent-orders");
+                setOpen(false);
+              }}
+              className="text-sm font-semibold text-black tracking-widest"
+            >
+              My Orders
+            </button>
+          </div>
+        </div>
+      </Drawer>
     </nav>
   );
 };
