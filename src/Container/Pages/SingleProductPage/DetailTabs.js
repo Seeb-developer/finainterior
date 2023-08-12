@@ -135,7 +135,7 @@ const DetailTabs = ({ productDetails }) => {
       <h1 className="text-xl md:text-2xl font-bold text-center py-3">
         More Product Details
       </h1>
-      <div className="block md:block lg:block xl:block border p-1 px-2 rounded-lg">
+      <div className="block md:block lg:block xl:block border p-1 px-2 rounded-lg h-[300px]">
         <Tabs
           defaultActiveKey="1"
           items={items}

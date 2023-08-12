@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState,useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdArrowDropright } from "react-icons/io";
@@ -8,7 +8,7 @@ import { AiOutlineHeart, AiOutlineShoppingCart } from "react-icons/ai";
 import { ImProfile } from "react-icons/im";
 import { TbPackage } from "react-icons/tb";
 import { RiUserSharedFill } from "react-icons/ri";
-import { BsSearch } from "react-icons/bs";
+import { FiArrowUpLeft } from "react-icons/fi";
 import Login from "../../Pages/Auth/Login";
 import Register from "../../Pages/Auth/Register";
 import { CgProfile } from "react-icons/cg";
@@ -16,7 +16,7 @@ import { GoPrimitiveDot } from "react-icons/go";
 
 const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
   const [open, setOpen] = useState(false);
-
+  const divRef = useRef(null);
   let Navigate = useNavigate();
 
   const showDrawer = () => {
@@ -48,6 +48,18 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
 
   useEffect(() => {
     getAllCategory();
+    function handleClickOutside(event) {
+      if (divRef.current && !divRef.current.contains(event.target)) {
+        // Handle click outside logic here
+        setSearchMenu(false)
+      }
+    }
+
+    document.addEventListener('click', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
   }, []);
 
   const [loginModal, setLoginModal] = useState(false);
@@ -115,20 +127,54 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
   const [searchValue, setSearchValue] = useState("");
   const [SearchMenu, setSearchMenu] = useState(false);
 
-  const GoToSearchPage = (e) => {
-    e.preventDefault();
-    Navigate(`/search/${searchValue}`);
-  };
+  // const GoToSearchPage = (e) => {
+  //   e.preventDefault();
+  //   Navigate(`/search/${searchValue}`);
+  // };
 
-  const handleOnChange = (e) => {
+  const [ProductsResult, setProductsResult] = useState([]);
+  const [CategoryResult, setCategoryResult] = useState([]);
+  const [SubCategoryResult, setSubCategoryResult] = useState([]);
+
+  const handleOnChange = async (e) => {
     setSearchValue(e.target.value);
-    if (searchValue.length > 0) {
+    var value = e.target.value;
+    if (value.length > 0) {
       setSearchMenu(true);
     }
+    if (value.length === 1) {
+      setSearchMenu(false);
+    }
+    var myHeaders = new Headers();
+    myHeaders.append("Content-Type", "application/json");
+
+    var raw = JSON.stringify({
+      search: searchValue,
+    });
+
+    var requestOptions = {
+      method: "POST",
+      headers: myHeaders,
+      body: raw,
+      redirect: "follow",
+    };
+
+    await fetch(
+      "https://main-backend.hapspro.com/product/getSearchAll",
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        // console.log(result);
+        setProductsResult(result.products);
+        setCategoryResult(result.homeZoneAppliances);
+        setSubCategoryResult(result.homeZoneCategory);
+      })
+      .catch((error) => console.log("error", error));
   };
 
   return (
-    <nav className="relative">
+    <nav className="relative bg-white">
       <div className="mx-2 md:mx-2 lg:mx-2 xl:mx-10 2xl:mx-14">
         <div className="py-1 md:py-3 grid grid-cols-6 items-center gap-4">
           <div className="col-start-1 col-span-5 md:col-span-2 lg:col-span-2">
@@ -147,7 +193,10 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
             </Link>
           </div>
           <div className="hidden md:hidden lg:block col-start-3 col-span-2">
-            <form className="w-full relative" onSubmit={GoToSearchPage}>
+            <form
+              className="w-full relative"
+              // onSubmit={GoToSearchPage}
+            >
               <div>
                 <label
                   htmlFor="default-search"
@@ -173,7 +222,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                       />
                     </svg>
                   </div>
-                  {searchValue > 0 ? (
+                  {/* {searchValue > 0 ? (
                     <div className="absolute inset-y-0 right-3 flex items-center pl-3 pointer-events-none">
                       <RxCross2
                         onClick={() => setSearchValue(null)}
@@ -182,21 +231,174 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                     </div>
                   ) : (
                     false
-                  )}
+                  )} */}
+
                   <input
                     type="text"
                     id="default-search"
-                    className="block w-full p-2 pl-3 text-sm text-gray-900 border border-gray-300 rounded-lg md:rounded-lg lg:rounded-2xl xl:rounded-2xl bg-gray-50 focus:outline-none"
+                    className="block w-full p-2 pl-3 text-sm text-gray-900 border border-gray-500 rounded-lg md:rounded-lg lg:rounded-2xl xl:rounded-2xl bg-gray-50 focus:outline-none"
                     placeholder="Search Sofa, Rug, Center Table..."
+                    value={searchValue}
                     onChange={handleOnChange}
-                    onBlur={() => setSearchMenu(false)}
+                    // onBlur={() => setSearchMenu(false)}
                     required
+                    autoComplete="off"
                   />
                 </div>
               </div>
               {SearchMenu && (
-                <div className="absolute z-[999999] top-10 w-full shadow-2xl error-message">
-                  <div className="bg-white h-96 rounded-2xl border-t border-gray-200" />
+                <div className="absolute z-[999999] top-10 w-full shadow-2xl error-message" ref={divRef}>
+                  <div className="bg-white h-96 rounded-2xl border-t border-gray-200 overflow-scroll">
+                    <div className="p-2 text-sm flex flex-col gap-0.5">
+                      {CategoryResult &&
+                        CategoryResult.map((el, i) => {
+                          return (
+                            <div
+                              className="flex items-center justify-between"
+                              key={i}
+                            >
+                              <div className="flex items-center gap-2 md:gap-4 rounded-md p-2 hover:bg-gray-200 transition-all ease-in-out duration-500 cursor-pointer w-full">
+                                <svg
+                                  aria-hidden="true"
+                                  className="w-5 h-5 text-gray-500 dark:text-gray-400"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                                  />
+                                </svg>
+                                <div>
+                                  <p className="font-bold tracking-wide capitalize text-sm">
+                                    {el.title
+                                      .toLowerCase()
+                                      .split(" ")
+                                      .map(
+                                        (word) =>
+                                          word.charAt(0).toUpperCase() +
+                                          word.slice(1)
+                                      )
+                                      .join(" ")}
+                                  </p>
+                                  <p className="text-xs text-gray-600 font-semibold">
+                                    In Category
+                                  </p>
+                                </div>
+                              </div>
+                              <button onClick={() => setSearchValue("el.name")}>
+                                <FiArrowUpLeft
+                                  size={25}
+                                  className="text-gray-500 mr-1"
+                                />
+                              </button>
+                            </div>
+                          );
+                        })}
+                      {CategoryResult && <hr className="mx-2" />}
+                      {SubCategoryResult &&
+                        SubCategoryResult.map((el, i) => {
+                          return (
+                            <div
+                              className="flex items-center justify-between"
+                              key={i}
+                            >
+                              <div className="flex items-center gap-2 md:gap-4 rounded-md p-2 hover:bg-gray-200 transition-all ease-in-out duration-500 cursor-pointer w-full">
+                                <svg
+                                  aria-hidden="true"
+                                  className="w-5 h-5 text-gray-500 dark:text-gray-400"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                                  />
+                                </svg>
+                                <div>
+                                  <p className="font-bold tracking-wide capitalize text-sm">
+                                    {el.title
+                                      .toLowerCase()
+                                      .split(" ")
+                                      .map(
+                                        (word) =>
+                                          word.charAt(0).toUpperCase() +
+                                          word.slice(1)
+                                      )
+                                      .join(" ")}
+                                  </p>
+                                  <p className="text-xs text-gray-600 font-semibold">
+                                    In{" "}
+                                    {el.category_title
+                                      .toLowerCase()
+                                      .split(" ")
+                                      .map(
+                                        (word) =>
+                                          word.charAt(0).toUpperCase() +
+                                          word.slice(1)
+                                      )
+                                      .join(" ")}
+                                  </p>
+                                </div>
+                              </div>
+                              <button onClick={() => setSearchValue("el.name")}>
+                                <FiArrowUpLeft
+                                  size={25}
+                                  className="text-gray-500 mr-1"
+                                />
+                              </button>
+                            </div>
+                          );
+                        })}
+                      {SubCategoryResult && <hr className="mx-2" />}
+                      {ProductsResult &&
+                        ProductsResult.slice(0, 5).map((el, i) => {
+                          return (
+                            <button
+                              onClick={() => {
+                                setSearchValue(el.name);
+                                setSearchMenu(false);
+                                Navigate(`/single-product/${el.id}`);
+                              }}
+                              className="flex items-center justify-between"
+                              key={i}
+                            >
+                              <div className="flex items-center gap-2 md:gap-4 rounded-md p-2 hover:bg-gray-200 transition-all ease-in-out duration-500 cursor-pointer w-full">
+                                <img
+                                  src={
+                                    process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+                                    el.image
+                                  }
+                                  className="w-8 h-8 object-cover rounded-md"
+                                />
+                                <div>
+                                  <p className="font-bold tracking-wide">
+                                    {el.name}
+                                  </p>
+                                  <p className="text-xs text-gray-600 font-semibold text-start">
+                                    View product
+                                  </p>
+                                </div>
+                              </div>
+                              <button>
+                                <FiArrowUpLeft
+                                  size={25}
+                                  className="text-gray-500 mr-1"
+                                />
+                              </button>
+                            </button>
+                          );
+                        })}
+                    </div>
+                  </div>
                 </div>
               )}
             </form>

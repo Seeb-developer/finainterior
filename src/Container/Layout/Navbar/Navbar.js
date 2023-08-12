@@ -22,7 +22,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="flex justify-center mt-2 bg-white p-2">
+    <div className="flex justify-center  bg-white p-2">
       <form
         className="w-full md:w-full lg:w-2/3 xl:w-2/3 relative"
         onSubmit={GoToSearchPage}

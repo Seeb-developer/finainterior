@@ -50,18 +50,32 @@ const MobileFooter = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
             <FaShoppingCart className="text-white w-6 h-6 drop-shadow-xl" />
           </button>
         )}
-        <Link to="/wishlist" className="relative">
-          <p className="text-xl text-white" rel="noreferrer" aria-label="Home">
-            <FaHeart className="text-white" size={23} />
-          </p>
-          <GoPrimitiveDot
-            className="text-red-600 absolute left-2.5 -top-[7px]"
-            size={25}
-          />
-          <p className="text-[10px] font-semibold absolute text-white -right-[2px] -top-0.5">
-            {wishlistCount}
-          </p>
-        </Link>
+        {isLogin ? (
+          <Link to="/wishlist" className="relative">
+            <p
+              className="text-xl text-white"
+              rel="noreferrer"
+              aria-label="Home"
+            >
+              <FaHeart className="text-white" size={23} />
+            </p>
+            <GoPrimitiveDot
+              className="text-red-600 absolute left-2.5 -top-[7px]"
+              size={25}
+            />
+            <p className="text-[10px] font-semibold absolute text-white -right-[2px] -top-0.5">
+              {wishlistCount}
+            </p>
+          </Link>
+        ) : (
+          <button
+            onClick={() => setLoginModal(true)}
+            aria-label="Bar"
+            className="flex items-center justify-center flex-shrink-0 h-auto relative focus:outline-none"
+          >
+            <FaHeart className="text-white" size={23} />{" "}
+          </button>
+        )}
 
         {/* <Link to="" className="relative">
           <FaShoppingBag className="text-white font-bold" size={30} />

@@ -112,7 +112,10 @@ const Layout = ({ children }) => {
           <div className="bg-white p-2 shadow-xl rounded-xl">
             <div className="cursor-pointer">
               <Link to="tel:+919834009243" className="flex gap-1 items-center">
-                <MdCall size={30} className="transition-all ease-in-out duration-500 hover:scale-110" />
+                <MdCall
+                  size={30}
+                  className="transition-all ease-in-out duration-500 hover:scale-110"
+                />
               </Link>
             </div>
           </div>
@@ -141,10 +144,16 @@ const Layout = ({ children }) => {
       <div className="sticky top-0 z-[100]">
         {categoryAppear && (
           <div className="appearing-animate">
+            <NavbarTop
+              isLogin={isLogin}
+              setIsLogin={setIsLogin}
+              cartCount={cartCount}
+              wishlistCount={wishlistCount}
+            />
             <CategoryBar data={data} loading={loading} />
           </div>
         )}
-        <div className="block md:block lg:hidden">
+        <div className="block md:block lg:hidden appearing-animate">
           <Navbar />
         </div>
       </div>

@@ -26,7 +26,7 @@ const AboutUs = () => {
           <img src="/team.png" className="w-1/3 rounded-3xl shadow-2xl" />
         </div>
         <div className="flex justify-center">
-          <p className="mt-5 w-[70%] text-center tracking-wider text-lg font-semibold text-gray-700">
+          <p className="mt-5 w-[68%] tracking-wider text-lg font-semibold text-gray-700 text-justify">
             Welcome to Our Dedicated and Innovative Team at{" "}
             <Link to="/" className="text-[#027100] hover:underline">
               Dorfee!
