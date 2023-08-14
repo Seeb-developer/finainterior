@@ -32,7 +32,9 @@ const MainPageCarousal = ({ MainBanners, SkeletonLoad }) => {
                     active={true}
                     style={{ height: "50vh", width: "100vw" }}
                   >
-                    <GiSofa style={{ fontSize: 300, color: "#bfbfbf" }} />
+                    <div className="flex justify-center">
+                      <GiSofa style={{ fontSize: 300, color: "#bfbfbf" }} />
+                    </div>
                   </Skeleton.Node>
                 </div>
               ))}

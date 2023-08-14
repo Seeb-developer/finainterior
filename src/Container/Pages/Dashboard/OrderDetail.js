@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from "react";
 import Dashboard from "./Dashboard";
 import { Link, useParams } from "react-router-dom";
-import { Divider, Skeleton, Steps } from "antd";
+import { Divider, Modal, Skeleton, Spin, Steps } from "antd";
+import { LoadingOutlined } from "@ant-design/icons";
+import { AiOutlineCloseCircle } from "react-icons/ai";
+
+const antIcon = <LoadingOutlined style={{ fontSize: 24 }} spin />;
 
 const OrderDetail = () => {
   let { slug } = useParams();
@@ -58,21 +62,6 @@ const OrderDetail = () => {
     }
   };
 
-  const items =
-    OrderDetails &&
-    OrderDetails.order.timeline.map((item) => ({
-      title: `${
-        item.status === "0"
-          ? "Confirmed"
-          : item.status === "1"
-          ? "Dispatched"
-          : item.status === "2"
-          ? "Out for delivery"
-          : "Delivered"
-      }`,
-      description: item.timeline,
-    }));
-
   const steps = [
     {
       title: "Order Confirmed",
@@ -93,6 +82,45 @@ const OrderDetail = () => {
     return date.toISOString().split("T")[0];
   }
 
+  const [showTracking, setshowTracking] = useState(true);
+  const [Message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const cancelOrder = () => {
+    setIsLoading(true);
+    var myHeaders = new Headers();
+    myHeaders.append("Content-Type", "application/json");
+
+    var raw = JSON.stringify({
+      order_id: slug,
+      status: -1,
+      remark: Message,
+    });
+
+    var requestOptions = {
+      method: "POST",
+      headers: myHeaders,
+      body: raw,
+      redirect: "follow",
+    };
+
+    fetch(
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "admin/update-order-status",
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        console.log(result);
+        if (result.status === 200) {
+          setIsLoading(false);
+          setshowTracking(!showTracking);
+        }
+      })
+      .catch((error) => console.log("error", error));
+  };
+
   return (
     <Dashboard>
       {SkeletonLoad ? (
@@ -104,179 +132,307 @@ const OrderDetail = () => {
           ))}
         </div>
       ) : (
-        <div className="">
-          {/* Header */}
-          <div className="flex flex-col gap-3">
-            <h1 className="text-gray-800 text-lg tracking-wide font-bold">
-              Hi {OrderDetails && OrderDetails.order.customer_name}!
-            </h1>
-            <h1 className="text-xl md:text-xl lg:text-3xl text-black tracking-wide font-extrabold">
-              Your order is{" "}
-              {OrderDetails && OrderDetails.order.status === "0" ? (
-                <span className="text-[#027100]">Confirmed!</span>
-              ) : OrderDetails && OrderDetails.order.status === "1" ? (
-                <span className="text-[#027100]">Dispatched!</span>
-              ) : OrderDetails && OrderDetails.order.status === "2" ? (
-                <span className="text-[#027100]">Out for delivery!</span>
-              ) : (
-                <span className="text-[#027100]">Delivered!</span>
-              )}
-            </h1>
-            <h1 className="text-gray-700 text-sm md:text-base tracking-wider font-semibold">
-              {OrderDetails && OrderDetails.order.status === "1"
-                ? "Your order has been confirmed and will be delivered soon"
-                : "Your order is being prepared with care. Please stay tuned!"}
-            </h1>
-          </div>
-          <Divider />
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-gray-800 text-base tracking-wide font-bold">
-                Order ID # {slug}
-              </h1>
-              <h1 className="text-gray-800 text-base tracking-wide font-bold">
-                Order Date :{" "}
-                <span className="font-medium">
-                  {formatDate(OrderDetails && OrderDetails.order.order_date)}
-                </span>
-              </h1>
-            </div>
-            <button
-              onClick={() =>
-                downloadFile(OrderDetails && OrderDetails.order.invoice_path)
-              }
-              className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
-            >
-              View Invoice
-            </button>
-          </div>
-          <Divider />
-          {/* Tracking Bar */}
-          <div>
-            <li className="text-gray-800 text-lg tracking-wide font-bold list-disc">
-              Track your Order!
-            </li>
-            <Steps
-              progressDot
-              current={current}
-              className="my-8"
-              items={steps.map((step, index) => ({
-                key: index,
-                title: <p className="font-bold">{step.title}</p>,
-                description:
-                  index <= current ? orderTimeline[index].timeline : "",
-              }))}
-            />
-          </div>
-          <Divider />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 my-5 justify-center md:justify-start">
-            <div className="flex flex-col gap-2">
-              <h1 className="text-black text-sm md:text-base tracking-wider font-bold">
-                Delivery Address
-              </h1>
-              <p className="text-xs md:text-sm tracking-wider">
-                {OrderDetails && OrderDetails.order.customer_address}
-              </p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <h1 className="text-black text-sm md:text-base tracking-wider font-bold">
-                Billing Address
-              </h1>
-              <p className="text-xs md:text-sm tracking-wider">
-                {OrderDetails && OrderDetails.order.customer_address}
-              </p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <h1 className="text-black text-sm md:text-base tracking-wider font-bold">
-                Payment Information
-              </h1>
-              <p className="text-xs md:text-sm tracking-wider">
-                Cash on delivery
-              </p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <h1 className="text-black text-sm md:text-base tracking-wider font-bold">
-                Contact Help
-              </h1>
-              <div className="text-xs md:text-sm tracking-wider flex flex-col">
-                <Link to="tel:+919834009243">(+91) 98340 09243</Link>
-                <Link to="mailto:sales@hapspro.com">sales@hapspro.com</Link>
+        <>
+          {showTracking ? (
+            <div className="error-message">
+              {/* Header */}
+              <div className="flex flex-col gap-3">
+                <h1 className="text-gray-800 text-lg tracking-wide font-bold">
+                  Hi {OrderDetails && OrderDetails.order.customer_name}!
+                </h1>
+                <h1 className="text-xl md:text-xl lg:text-3xl text-black tracking-wide font-extrabold">
+                  Your order is{" "}
+                  {OrderDetails && OrderDetails.order.status === "0" ? (
+                    <span className="text-[#027100]">Confirmed!</span>
+                  ) : OrderDetails && OrderDetails.order.status === "1" ? (
+                    <span className="text-[#027100]">Dispatched!</span>
+                  ) : OrderDetails && OrderDetails.order.status === "2" ? (
+                    <span className="text-[#027100]">Out for delivery!</span>
+                  ) : (
+                    <span className="text-[#027100]">Delivered!</span>
+                  )}
+                </h1>
+                <h1 className="text-gray-700 text-sm md:text-base tracking-wider font-semibold">
+                  {OrderDetails && OrderDetails.order.status === "1"
+                    ? "Your order has been confirmed and will be delivered soon"
+                    : "Your order is being prepared with care. Please stay tuned!"}
+                </h1>
               </div>
-            </div>
-          </div>
-          <Divider />
-          {/* Product Overview */}
-          <div className="flex flex-col md:flex-col lg:flex-row justify-between gap-10 md:gap-10 lg:gap-0">
-            <div className="flex flex-col gap-5">
-              {OrderDetails &&
-                OrderDetails.product.map((el, i) => {
-                  return (
-                    <div className="flex gap-4" key={i}>
-                      <Link to={`/single-product/${el.id}`}>
-                        <img
-                          src={
-                            process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.image
-                          }
-                          alt=""
-                          className="w-40 h-40 object-contain bg-slate-50 border"
-                        />
-                      </Link>
-                      <div className="flex flex-col gap-3 relative">
-                        <Link
-                          to={`/single-product/${el.id}`}
-                          className="text-black text-xs md:text-base tracking-wider font-bold"
-                        >
-                          {el.name}
-                        </Link>
-                        <p className="text-xs md:text-sm tracking-wider font-semibold">
-                          ₹ {parseInt(el.actual_price)} /-
-                        </p>
-                        <p className="text-xs md:text-base tracking-wider absolute bottom-3">
-                          Quantity :
-                          <span className="font-semibold text-xs md:text-base">
-                            {el.quantity}
-                          </span>
-                        </p>
-                      </div>
+              <Divider />
+              <div className="flex flex-col md:flex-col lg:flex-row justify-between items-center">
+                <div>
+                  <h1 className="text-gray-800 text-base tracking-wide font-bold">
+                    Order ID # {slug}
+                  </h1>
+                  <h1 className="text-gray-800 text-base tracking-wide font-bold">
+                    Order Date :{" "}
+                    <span className="font-medium">
+                      {formatDate(
+                        OrderDetails && OrderDetails.order.order_date
+                      )}
+                    </span>
+                  </h1>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setshowTracking(!showTracking)}
+                    className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                  >
+                    Cancel Order
+                  </button>
+                  <button
+                    onClick={() =>
+                      downloadFile(
+                        OrderDetails && OrderDetails.order.invoice_path
+                      )
+                    }
+                    className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                  >
+                    View Invoice
+                  </button>
+                </div>
+              </div>
+              <Divider />
+              {/* Tracking Bar */}
+              <div>
+                <li className="text-gray-800 text-lg tracking-wide font-bold list-disc">
+                  Track your Order!
+                </li>
+                <Steps
+                  progressDot
+                  current={current}
+                  className="my-8"
+                  items={steps.map((step, index) => ({
+                    key: index,
+                    title: <p className="font-bold">{step.title}</p>,
+                    description:
+                      index <= current ? orderTimeline[index].timeline : "",
+                  }))}
+                />
+              </div>
+              <Divider />
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-5 my-5 justify-center md:justify-start">
+                <div className="flex flex-col gap-2">
+                  <h1 className="text-black text-sm md:text-base tracking-wider font-bold">
+                    Delivery Address
+                  </h1>
+                  <p className="text-xs md:text-sm tracking-wider">
+                    {OrderDetails && OrderDetails.order.customer_address}
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <h1 className="text-black text-sm md:text-base tracking-wider font-bold">
+                    Billing Address
+                  </h1>
+                  <p className="text-xs md:text-sm tracking-wider">
+                    {OrderDetails && OrderDetails.order.customer_address}
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <h1 className="text-black text-sm md:text-base tracking-wider font-bold">
+                    Payment Information
+                  </h1>
+                  <p className="text-xs md:text-sm tracking-wider">
+                    Cash on delivery
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <h1 className="text-black text-sm md:text-base tracking-wider font-bold">
+                    Contact Help
+                  </h1>
+                  <div className="text-xs md:text-sm tracking-wider flex flex-col">
+                    <Link to="tel:+919834009243">(+91) 98340 09243</Link>
+                    <Link to="mailto:sales@hapspro.com">sales@hapspro.com</Link>
+                  </div>
+                </div>
+              </div>
+              <Divider />
+              {/* Product Overview */}
+              <div className="flex flex-col md:flex-col lg:flex-row justify-between gap-10 md:gap-10 lg:gap-0">
+                <div className="flex flex-col gap-5">
+                  {OrderDetails &&
+                    OrderDetails.product.map((el, i) => {
+                      return (
+                        <div className="flex gap-4" key={i}>
+                          <Link to={`/single-product/${el.id}`}>
+                            <img
+                              src={
+                                process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+                                el.image
+                              }
+                              alt=""
+                              className="w-40 h-40 object-contain bg-slate-50 border"
+                            />
+                          </Link>
+                          <div className="flex flex-col gap-3 relative">
+                            <Link
+                              to={`/single-product/${el.id}`}
+                              className="text-black text-xs md:text-base tracking-wider font-bold"
+                            >
+                              {el.name}
+                            </Link>
+                            <p className="text-xs md:text-sm tracking-wider font-semibold">
+                              ₹ {parseInt(el.actual_price)} /-
+                            </p>
+                            <p className="text-xs md:text-base tracking-wider absolute bottom-3">
+                              Quantity :
+                              <span className="font-semibold text-xs md:text-base">
+                                {el.quantity}
+                              </span>
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                </div>
+                <div className="rounded border px-5 py-2">
+                  <h1 className="text-gray-800 text-lg tracking-wide font-bold">
+                    Order Summary
+                  </h1>
+                  <div className="mt-2">
+                    <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
+                      <p>Subtotal</p>
+                      <p className="ml-auto flex-shrink-0 text-gray-500 font-bold">
+                        ₹ {OrderDetails && OrderDetails.order.subtotal}
+                      </p>
                     </div>
-                  );
-                })}
-            </div>
-            <div className="rounded border px-5 py-2">
-              <h1 className="text-gray-800 text-lg tracking-wide font-bold">
-                Order Summary
-              </h1>
-              <div className="mt-2">
-                <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
-                  <p>Subtotal</p>
-                  <p className="ml-auto flex-shrink-0 text-gray-500 font-bold">
-                    ₹ {OrderDetails && OrderDetails.order.subtotal}
-                  </p>
-                </div>
-                <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
-                  <p>Shipping Cost</p>
-                  <p className="ml-auto flex-shrink-0 text-grey-700 font-bold">
-                    Free
-                  </p>
-                </div>
-                <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
-                  <p>Discount</p>
-                  <p className="ml-auto flex-shrink-0 font-bold text-[#027100]">
-                    {OrderDetails && OrderDetails.order.discount}
-                  </p>
-                </div>
-                <Divider />
-                <div className="flex gap-16 justify-between items-center text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
-                  <p>Order Total</p>
-                  <p className="ml-auto flex-shrink-0 font-bold text-green-500">
-                    ₹ {OrderDetails && OrderDetails.order.total}
-                  </p>
+                    <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
+                      <p>Shipping Cost</p>
+                      <p className="ml-auto flex-shrink-0 text-grey-700 font-bold">
+                        Free
+                      </p>
+                    </div>
+                    <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
+                      <p>Discount</p>
+                      <p className="ml-auto flex-shrink-0 font-bold text-[#027100]">
+                        {OrderDetails && OrderDetails.order.discount}
+                      </p>
+                    </div>
+                    <Divider />
+                    <div className="flex gap-16 justify-between items-center text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
+                      <p>Order Total</p>
+                      <p className="ml-auto flex-shrink-0 font-bold text-green-500">
+                        ₹ {OrderDetails && OrderDetails.order.total}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          ) : (
+            <div className="flex flex-col gap-5 error-message">
+              <div className="flex flex-col gap-3">
+                <h1 className="text-gray-800 text-lg tracking-wide font-bold">
+                  Hi {OrderDetails && OrderDetails.order.customer_name}!
+                </h1>
+                <h1 className="text-xl md:text-xl lg:text-3xl text-black tracking-wide font-extrabold">
+                  Cancel Order
+                </h1>
+              </div>
+              <div className="mt-5">
+                <li className="text-gray-800 text-lg tracking-wide font-bold list-disc">
+                  Terms & Condition!
+                </li>
+                <div className="flex justify-center">
+                  <p className="mt-5 w-full tracking-wider text-sm font-semibold text-gray-700 text-justify">
+                    Welcome to Our Dedicated and Innovative Team at Dorfee! Our
+                    passion for excellence drives us to tirelessly pursue our
+                    company's goals and provide you with an unparalleled
+                    furniture buying experience. With a strong work ethic as our
+                    foundation, each member of our team is committed to ensuring
+                    your satisfaction through our hard work, attention to
+                    detail, and the highest quality of service. At Dorfee, we
+                    take pride in our team's innovative spirit, constantly
+                    seeking fresh and creative solutions to make furniture
+                    buying a seamless and exciting journey for you. Our
+                    dedication goes beyond just delivering furniture; it's about
+                    making your vision come to life. We understand that your
+                    space is a reflection of your personality, and our team is
+                    dedicated to turning your dreams into reality. With a
+                    customer-centric approach, we're not merely furnishing
+                    spaces – we're crafting comfortable and inspiring
+                    environments that you'll cherish. Join us at Dorfee and
+                    experience a team that's truly passionate about making
+                    furniture buying easy and enjoyable for you.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-col gap-2">
+                <p className="text-gray-800 text-lg tracking-wide font-bold">
+                  Why canceling order?
+                </p>
+                <div>
+                  <textarea
+                    id="message"
+                    rows={8}
+                    className="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-500 focus:ring-[#027100] focus:border-[#027100]"
+                    placeholder="Write your thoughts here..."
+                    defaultValue={""}
+                    onChange={(e) => setMessage(e.target.value)}
+                  />
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setModalOpen(true)}
+                  className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                >
+                  Cancel Order
+                </button>
+                <button
+                  onClick={() => setshowTracking(!showTracking)}
+                  className="p-2 bg-gray-400 w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-gray-400 uppercase flex justify-center items-center gap-2"
+                >
+                  Back
+                </button>
+              </div>
+            </div>
+          )}
+        </>
       )}
+      <Modal
+        // title="Vertically centered modal dialog"
+        centered
+        open={modalOpen}
+        onOk={() => setModalOpen(false)}
+        onCancel={() => setModalOpen(false)}
+        footer={null}
+      >
+        {/* <div className="flex justify-center items-center"> */}
+        {/* <div className="flex flex-col gap-5"> */}
+        <div className="flex justify-center items-center">
+          <AiOutlineCloseCircle className="text-red-500 text-9xl text-center" />
+        </div>
+        <p className="text-gray-800 text-center text-lg tracking-wide font-bold">
+          Are you sure?
+        </p>
+        <p className="text-sm text-gray-700 text-center">
+          Do you really want to cancel these orders? This process cannot be
+          undone.
+        </p>
+        <div className="flex items-center gap-2 mt-5">
+          <button
+            onClick={cancelOrder}
+            className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+          >
+            {isLoading ? (
+              <Spin indicator={antIcon} className="text-black" /> // Display the spinner when isLoading is true
+            ) : (
+              <span className="flex justify-center text-center tracking-wider">
+                Cancel Order
+              </span>
+            )}
+          </button>
+          <button
+            onClick={() => setshowTracking(!showTracking)}
+            className="p-2 bg-gray-400 w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-gray-400 uppercase flex justify-center items-center gap-2"
+          >
+            Back
+          </button>
+        </div>
+        {/* </div> */}
+        {/* </div> */}
+      </Modal>
     </Dashboard>
   );
 };

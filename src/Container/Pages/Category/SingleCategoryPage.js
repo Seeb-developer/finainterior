@@ -12,6 +12,7 @@ import { CartContext } from "../../../Context/CartContext";
 import { UserContext } from "../../../Context/UserContext";
 import Login from "../Auth/Login";
 import Register from "../Auth/Register";
+// import CategoryHeader from "./CategoryHeader";
 
 const formatData = (data) => {
   // Split the string by hyphens
@@ -306,7 +307,7 @@ const SingleCategoryPage = () => {
                 })}
             </Swiper> */}
               <div className="flex justify-between items-center pt-5 px-2">
-                <p className="text-2xl md:text-2xl lg:text-2xl xl:text-2xl text-start font-semibold font-serif">
+                <p className="text-2xl md:text-2xl lg:text-2xl xl:text-2xl text-start font-semibold">
                   {formattedData}
                   <span className="text-sm font-sans text-gray-500">
                     - {ProductCardData && ProductCardData.length} items

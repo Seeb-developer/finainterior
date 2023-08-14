@@ -4,6 +4,7 @@ import SubCategoryCards from "../../Home/CategoryCards/SubCategoryCards";
 import BestDeal2 from "../../Home/BestDeal/BestDeal2";
 import CategoryPageCarousal from "../../../Components/Carousal/CategoryPageCarousal";
 import Heading from "../../../Components/Heading/Heading";
+import Container from "../../Container";
 
 const SubCategoryPage = () => {
   let { slug } = useParams();
@@ -78,14 +79,14 @@ const SubCategoryPage = () => {
   }, [key]);
 
   return (
-    <div>
+    <Container>
       <CategoryPageCarousal
         SubCategoryBanners={Banners}
         SkeletonLoad={SkeletonLoad}
       />
-      <hr className="border-t-[0.5px] border-gray-500 mx-2 md:mx-10 lg:mx-20 xl:mx-20 mt-5" />
+      <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20 mt-5" />
       <div className="my-10">
-        <Heading Heading={SubCategoryData && SubCategoryData.Data.slug} />
+        <Heading spanHeading={SubCategoryData && SubCategoryData.Data.slug} />
         <SubCategoryCards
           data={SubCategoryData.HomeZone_Sub_Category}
           skeletonArray={skeletonArray}
@@ -93,14 +94,14 @@ const SubCategoryPage = () => {
           className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-x-[30px] md:gap-x-[50px] lg:gap-x-[100px] xl:gap-x-[100px] gap-y-4 cursor-pointer"
         />
       </div>
-      <hr className="border-t-[0.5px] border-gray-800 mx-2 md:mx-10 lg:mx-20 xl:mx-20" />
+      <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20" />
       <BestDeal2
         bestDealData={BestDealData}
         skeletonForBestDealArray={skeletonForBestDealArray}
         SkeletonLoad={SkeletonLoad}
         slug={SubCategoryData && SubCategoryData.Data.slug}
       />
-    </div>
+    </Container>
   );
 };
 

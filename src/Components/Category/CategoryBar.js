@@ -21,7 +21,7 @@ const CategoryBar = ({ data, loading }) => {
         <Link to={`/category/${el.slug}`} key={i}>
           {el.title}
         </Link>,
-        el.id,
+        i - 999,
         null
       )
     );
@@ -60,7 +60,7 @@ const CategoryBar = ({ data, loading }) => {
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: "rgba(255,255,255,0.7)",
+          colorPrimary: "#027100",
         },
       }}
     >

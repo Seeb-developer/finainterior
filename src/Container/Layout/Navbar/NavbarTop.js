@@ -1,4 +1,4 @@
-import React, { useEffect, useState,useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdArrowDropright } from "react-icons/io";
@@ -51,14 +51,14 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
     function handleClickOutside(event) {
       if (divRef.current && !divRef.current.contains(event.target)) {
         // Handle click outside logic here
-        setSearchMenu(false)
+        setSearchMenu(false);
       }
     }
 
-    document.addEventListener('click', handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
 
     return () => {
-      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener("click", handleClickOutside);
     };
   }, []);
 
@@ -247,13 +247,31 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                 </div>
               </div>
               {SearchMenu && (
-                <div className="absolute z-[999999] top-10 w-full shadow-2xl error-message" ref={divRef}>
+                <div
+                  className="absolute z-[999999] top-10 w-full shadow-2xl error-message"
+                  ref={divRef}
+                >
                   <div className="bg-white h-96 rounded-2xl border-t border-gray-200 overflow-scroll">
                     <div className="p-2 text-sm flex flex-col gap-0.5">
                       {CategoryResult &&
                         CategoryResult.map((el, i) => {
                           return (
-                            <div
+                            <button
+                              onClick={() => {
+                                setSearchValue(
+                                  el.title
+                                    .toLowerCase()
+                                    .split(" ")
+                                    .map(
+                                      (word) =>
+                                        word.charAt(0).toUpperCase() +
+                                        word.slice(1)
+                                    )
+                                    .join(" ")
+                                );
+                                Navigate(`/sub-category/${el.slug}`);
+                                setSearchMenu(false);
+                              }}
                               className="flex items-center justify-between"
                               key={i}
                             >
@@ -274,7 +292,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                                   />
                                 </svg>
                                 <div>
-                                  <p className="font-bold tracking-wide capitalize text-sm">
+                                  <p className="font-bold tracking-wide capitalize text-sm text-start">
                                     {el.title
                                       .toLowerCase()
                                       .split(" ")
@@ -296,14 +314,29 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                                   className="text-gray-500 mr-1"
                                 />
                               </button>
-                            </div>
+                            </button>
                           );
                         })}
                       {CategoryResult && <hr className="mx-2" />}
                       {SubCategoryResult &&
                         SubCategoryResult.map((el, i) => {
                           return (
-                            <div
+                            <button
+                              onClick={() => {
+                                setSearchValue(
+                                  el.title
+                                    .toLowerCase()
+                                    .split(" ")
+                                    .map(
+                                      (word) =>
+                                        word.charAt(0).toUpperCase() +
+                                        word.slice(1)
+                                    )
+                                    .join(" ")
+                                );
+                                Navigate(`/category/${el.slug}`);
+                                setSearchMenu(false);
+                              }}
                               className="flex items-center justify-between"
                               key={i}
                             >
@@ -324,7 +357,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                                   />
                                 </svg>
                                 <div>
-                                  <p className="font-bold tracking-wide capitalize text-sm">
+                                  <p className="font-bold tracking-wide capitalize text-sm text-start">
                                     {el.title
                                       .toLowerCase()
                                       .split(" ")
@@ -355,7 +388,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                                   className="text-gray-500 mr-1"
                                 />
                               </button>
-                            </div>
+                            </button>
                           );
                         })}
                       {SubCategoryResult && <hr className="mx-2" />}

@@ -38,13 +38,13 @@ const Carousal = ({ SubCategoryBanners, SwiperClassName, SkeletonLoad }) => {
               return (
                 <SwiperSlide key={i}>
                   <div>
-                    <div className="relative w-full h-[262px] sm:w-full sm:h-[293px] md:w-full md:h-[500px] mobile-listintg-card">
+                    <div className="">
                       <img
                         src={
                           process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.path
                         }
                         alt="Image is not available"
-                        className="max-w-full max-h-[262px] sm:max-w-full sm:max-h-[293px] md:max-w-full md:max-h-[500px] hover:scale-100 ease-in-out duration-500 hover:overflow-hidden object-cover absolute left-[50%] top-[50%] transform translate-x-[-50%] translate-y-[-50%]"
+                        className="w-full h-auto object-contain"
                       />
                     </div>
                   </div>

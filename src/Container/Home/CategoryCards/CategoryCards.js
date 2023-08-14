@@ -21,12 +21,12 @@ const CategoryCards = ({
               <div key={index} className="flex justify-center relative">
                 <Skeleton.Avatar
                   active={true}
-                  style={{ height: 160, width: 160 }}
+                  style={{ height: 130, width: 130 }}
                   shape={"circle"}
                 />
                 <GiSofa
-                  className="absolute top-9"
-                  style={{ fontSize: 100, color: "#bfbfbf" }}
+                  className="absolute top-6"
+                  style={{ fontSize: 80, color: "#bfbfbf" }}
                 />
               </div>
             ))}
