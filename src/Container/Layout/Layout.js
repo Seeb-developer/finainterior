@@ -14,6 +14,7 @@ import Navbar from "./Navbar/Navbar";
 import "./Layout.css";
 import { useState } from "react";
 import { useEffect } from "react";
+// import CategoryFooter from "./Footer/CategoryFooter";
 
 const Layout = ({ children }) => {
   const { isLogin, setIsLogin } = useContext(UserContext);

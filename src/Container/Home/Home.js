@@ -10,7 +10,7 @@ import { UserContext } from "../../Context/UserContext";
 import Heading from "../../Components/Heading/Heading";
 import Container from "../Container";
 import MainPageFeatures from "./MainPageFeatures";
-import MainPageTestimonials from "./MainPageTestimonials";
+import CategoryFooter from "../Layout/Footer/CategoryFooter";
 import Catlog from "./Catlog/Catlog";
 
 const Home = () => {
@@ -169,6 +169,7 @@ const Home = () => {
       ) : (
         false
       )} */}
+      <CategoryFooter />
     </Container>
   );
 };

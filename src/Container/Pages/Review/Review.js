@@ -36,6 +36,7 @@ const Review = ({ slug }) => {
   };
 
   const [customerReviews, setReviews] = useState([]);
+  const [AverageRating, setAverageRating] = useState();
   const getAllReviews = async () => {
     var requestOptions = {
       method: "GET",
@@ -51,6 +52,7 @@ const Review = ({ slug }) => {
       .then((result) => {
         // console.log(result);
         setReviews(result.data);
+        setAverageRating(result.avg_data);
       })
       .catch((error) => console.log("error", error));
   };
@@ -109,7 +111,7 @@ const Review = ({ slug }) => {
       </h1>
       <div className="flex flex-col md:flex-col lg:flex-row xl:flex-row gap-8 mt-5 md:mt-5 lg:mt-10 xl:mt-10">
         <div className="basis-1/2 border-r border-transparent md:border-transparent lg:border-gray-200">
-          <div className="sticky top-32 z-10 mr-2">
+          <div className="sticky top-32 mr-2">
             <div className="w-full bg-white border-none md:border-none lg:border-r">
               <div>
                 <h1 className="text-lg text-gray-700">
@@ -120,43 +122,75 @@ const Review = ({ slug }) => {
               <div className="flex items-center justify-center gap-5 md:gap-5 lg:gap-10">
                 <div className="flex flex-col gap-1.5 my-7 w-2/3">
                   <div className="flex items-center gap-2">
-                    <p className="text-gray-600 font-semibold">5</p>
+                    <p className="text-gray-600 font-semibold w-2 text-center">
+                      5
+                    </p>
                     <div className="relative w-full">
                       <div className="p-2 bg-gray-200 rounded-lg" />
-                      <div className="p-2 bg-[#FABB05] rounded-md absolute top-0 w-[80%]" />
+                      <div
+                        className={`p-2 bg-[#FABB05] rounded-md absolute top-0 w-[${
+                          AverageRating && AverageRating.five
+                        }%]`}
+                      />
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <p className="text-gray-600 font-semibold">4</p>
+                    <p className="text-gray-600 font-semibold w-2 text-center">
+                      4
+                    </p>
                     <div className="relative w-full">
                       <div className="p-2 bg-gray-200 rounded-lg" />
-                      <div className="p-2 bg-[#FABB05] rounded-md absolute top-0 w-[50%]" />
+                      <div
+                        className={`p-2 bg-[#FABB05] rounded-md absolute top-0 w-[${
+                          AverageRating && AverageRating.four
+                        }%]`}
+                      />
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <p className="text-gray-600 font-semibold">3</p>
+                    <p className="text-gray-600 font-semibold w-2 text-center">
+                      3
+                    </p>
                     <div className="relative w-full">
                       <div className="p-2 bg-gray-200 rounded-lg" />
-                      <div className="p-2 bg-[#FABB05] rounded-md absolute top-0 w-[20%]" />
+                      <div
+                        className={`p-2 bg-[#FABB05] rounded-md absolute top-0 w-[${
+                          AverageRating && AverageRating.three
+                        }%]`}
+                      />
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <p className="text-gray-600 font-semibold">2</p>
+                    <p className="text-gray-600 font-semibold w-2 text-center">
+                      2
+                    </p>
                     <div className="relative w-full">
                       <div className="p-2 bg-gray-200 rounded-lg" />
-                      <div className="p-2 bg-[#FABB05] rounded-md absolute top-0 w-[10%]" />
+                      <div
+                        className={`p-2 bg-[#FABB05] rounded-md absolute top-0 w-[${
+                          AverageRating && AverageRating.two
+                        }%]`}
+                      />
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <p className="text-gray-600 font-semibold">1</p>
+                    <p className="text-gray-600 font-semibold w-2 text-center">
+                      1
+                    </p>
                     <div className="relative w-full">
                       <div className="p-2 bg-gray-200 rounded-lg" />
-                      <div className="p-2 bg-[#FABB05] rounded-md absolute top-0 w-[0%]" />
+                      <div
+                        className={`p-2 bg-[#FABB05] rounded-md absolute top-0 w-[${
+                          AverageRating && AverageRating.one
+                        }%]`}
+                      />
                     </div>
                   </div>
                 </div>
                 <div>
-                  <h1 className="text-7xl">3.7</h1>
+                  <h1 className="text-7xl text-center">
+                    {AverageRating ? AverageRating.avg : 0}
+                  </h1>
                   <ReactStars
                     value={3.4}
                     half={true}
@@ -164,7 +198,7 @@ const Review = ({ slug }) => {
                     size={24}
                     edit={false}
                   />
-                  <p className="text-gray-700">
+                  <p className="text-gray-700 text-center">
                     {customerReviews ? customerReviews.length : 0} ratings
                   </p>
                 </div>
@@ -231,7 +265,7 @@ const Review = ({ slug }) => {
           <div className="relative my-5 mt-5">
             <hr />
             <button
-              className="bg-gray-200 p-1.5 px-10 md:px-16 lg:px-16 rounded-full border hover:border-black transition-all ease-in-out duration-500 flex gap-3 items-center absolute -top-[15px] right-[20%] md:right-[25%]"
+              className="bg-gray-200 p-1.5 px-10 md:px-16 lg:px-16 rounded-full border hover:border-black transition-all ease-in-out duration-500 flex gap-3 items-center absolute -top-[15px] right-[10%] md:right-[25%] text-xs md:text-base"
               onClick={() => setOpenReviewModal(true)}
             >
               <MdOutlineRateReview />

@@ -1,13 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  FacebookIcon,
-  LinkedinIcon,
-  PinterestIcon,
-  TwitterIcon,
-  WhatsappIcon,
-  WhatsappShareButton,
-} from "react-share";
+import { WhatsappIcon, WhatsappShareButton } from "react-share";
 import { UserContext } from "../../../Context/UserContext";
 import { useContext } from "react";
 import { useState } from "react";
@@ -34,9 +27,9 @@ const Footer = () => {
 
   return (
     <div className="w-full">
-      <div className="bg-black text-white pb-16 lg:pb-0 xl:pb-0">
+      <div className="bg-black text-white pb-5 lg:pb-0 xl:pb-0">
         <div className="text-white mx-auto max-w-screen-2xl px-4 sm:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-7 xl:grid-cols-12 gap-5 sm:gap-9 lg:gap-11 xl:gap-7 py-10 lg:py-16 justify-between">
+          <div className="grid grid-cols-2 md:grid-cols-7 xl:grid-cols-12 gap-5 sm:gap-9 lg:gap-11 xl:gap-7 py-10 lg:py-5 justify-between">
             <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
               <h3 className="text-md lg:leading-7 font-medium mb-4 sm:mb-5 lg:mb-6 pb-0.5">
                 Company
@@ -44,28 +37,28 @@ const Footer = () => {
               <ul className="text-sm flex flex-col space-y-3">
                 <li className="flex items-baseline">
                   <Link to="/about-us">
-                    <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
+                    <p className="text-gray-100 inline-block w-full hover:text-[#027100]">
                       About Us
                     </p>
                   </Link>
                 </li>
                 <li className="flex items-baseline">
                   <Link to="/contact-us">
-                    <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
+                    <p className="text-gray-100 inline-block w-full hover:text-[#027100]">
                       Contact us
                     </p>
                   </Link>
                 </li>
                 <li className="flex items-baseline">
                   <Link to="/privacy-policy">
-                    <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
+                    <p className="text-gray-100 inline-block w-full hover:text-[#027100]">
                       Privacy Policy
                     </p>
                   </Link>
                 </li>
                 <li className="flex items-baseline">
                   {/* <Link to="/blog"> */}
-                  <p className="text-gray-100 inline-block w-full hover:text-emerald-500">
+                  <p className="text-gray-100 inline-block w-full hover:text-[#027100]">
                     Blog
                   </p>
                   {/* </Link> */}
@@ -87,14 +80,14 @@ const Footer = () => {
                   {isLogin ? (
                     <Link
                       to="/dashboard"
-                      className="text-gray-100 inline-block w-full hover:text-emerald-500"
+                      className="text-gray-100 inline-block w-full hover:text-[#027100]"
                     >
                       Dashboard
                     </Link>
                   ) : (
                     <div
                       onClick={() => setLoginModal(true)}
-                      className="text-gray-100 inline-block w-full hover:text-emerald-500"
+                      className="text-gray-100 inline-block w-full hover:text-[#027100]"
                     >
                       Dashboard
                     </div>
@@ -105,14 +98,14 @@ const Footer = () => {
                   {isLogin ? (
                     <Link
                       to="/recent-orders"
-                      className="text-gray-100 inline-block w-full hover:text-emerald-500"
+                      className="text-gray-100 inline-block w-full hover:text-[#027100]"
                     >
                       Recent Orders
                     </Link>
                   ) : (
                     <div
                       onClick={() => setLoginModal(true)}
-                      className="text-gray-100 inline-block w-full hover:text-emerald-500"
+                      className="text-gray-100 inline-block w-full hover:text-[#027100]"
                     >
                       Recent Orders
                     </div>
@@ -124,7 +117,7 @@ const Footer = () => {
               <img src={"/logo.png"} alt="logo" className="h-20" />
               <p className="leading-7 text-sm text-gray-100 mt-3">
                 <span>
-                  724, Clover Hills, <br /> NIBM, Pune - 411048 USA
+                  724, Clover Hills, <br /> NIBM, Pune - 411048 India
                 </span>
                 <br />
                 <span>Phone: (+91) 98340 09243</span>
