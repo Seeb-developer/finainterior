@@ -37,7 +37,7 @@ const Address = () => {
 
   const getCustomerData = async () => {
     var myHeaders = new Headers();
-    myHeaders.append("Authorization", localStorage.getItem("token"));
+    myHeaders.append("Authorization", 'Bearer ' + localStorage.getItem("token"));
 
     var requestOptions = {
       method: "GET",
@@ -237,7 +237,7 @@ const Address = () => {
       ) : (
         <div>
           <div className="bg-white flex justify-center rounded-md" id="fname">
-            <div className="flex items-center m-10 p-5 font-bold text-2xl text-gray-800 border-b">
+            <div className="flex items-center gap-2 m-8 p-5 font-bold text-2xl text-gray-800 border-b">
               <FaMapMarkerAlt />
               <span className="text-gray-800 tracking-wider">
                 Add a new address
