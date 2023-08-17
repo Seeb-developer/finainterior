@@ -22,7 +22,7 @@ const Footer = () => {
     setShowLogin(true);
   };
 
-  const whatsAppUrl = "https://web.arrangefree.com";
+  const whatsAppUrl = "https://www.dorfee.com";
   const WhatsApptitle = "Check out this cool website!";
 
   return (
@@ -56,13 +56,13 @@ const Footer = () => {
                     </p>
                   </Link>
                 </li>
-                <li className="flex items-baseline">
-                  {/* <Link to="/blog"> */}
+                {/* <li className="flex items-baseline">
+                  <Link to="/blog">
                   <p className="text-gray-100 inline-block w-full hover:text-[#027100]">
                     Blog
                   </p>
-                  {/* </Link> */}
-                </li>
+                  </Link>
+                </li> */}
               </ul>
             </div>
             {/* <div className="pb-3.5 sm:pb-0 col-span-1 md:col-span-2 lg:col-span-3">
@@ -215,7 +215,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="text-orange-400"
               >
-                Arrange free
+                Dorfee
               </span>
             </Link>
             , All rights reserved.

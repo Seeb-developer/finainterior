@@ -36,14 +36,19 @@ const Address = () => {
   const [CustomerData, setCustomerData] = useState([]);
 
   const getCustomerData = async () => {
+    var myHeaders = new Headers();
+    myHeaders.append("Authorization", localStorage.getItem("token"));
+
     var requestOptions = {
       method: "GET",
+      headers: myHeaders,
       redirect: "follow",
     };
 
-    await fetch(
-      process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-        `customer/getCustomerById/${localStorage.getItem("CID")}`,
+    fetch(
+      `https://backend.dorfee.in/customer/getCustomerById/${localStorage.getItem(
+        "CID"
+      )}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -84,6 +89,7 @@ const Address = () => {
             setCountry(data.address.country);
           } catch (error) {
             console.log(error);
+            alert(error);
           }
         },
         (error) => {
@@ -219,7 +225,7 @@ const Address = () => {
     <>
       {loading ? (
         <>
-          <div className="relative bg-white h-screen overflow-hidden" />
+          <div className="relative bg-[rgba(255,255,255,0.7)] h-screen overflow-hidden" />
           {loading && (
             <div className="flex justify-center">
               <div className="absolute top-[50%]">

@@ -90,9 +90,9 @@ const OrderDetail = () => {
 
   const cancelOrder = () => {
     setIsLoading(true);
+
     var myHeaders = new Headers();
     myHeaders.append("Content-Type", "application/json");
-
     var raw = JSON.stringify({
       order_id: slug,
       status: -1,
@@ -115,7 +115,9 @@ const OrderDetail = () => {
         console.log(result);
         if (result.status === 200) {
           setIsLoading(false);
+          setModalOpen(false);
           setshowTracking(!showTracking);
+          getAllOrderDetails();
         }
       })
       .catch((error) => console.log("error", error));
@@ -148,6 +150,8 @@ const OrderDetail = () => {
                     <span className="text-[#027100]">Dispatched!</span>
                   ) : OrderDetails && OrderDetails.order.status === "2" ? (
                     <span className="text-[#027100]">Out for delivery!</span>
+                  ) : OrderDetails && OrderDetails.order.status === "-1" ? (
+                    <span className="text-red-600">Canceled!</span>
                   ) : (
                     <span className="text-[#027100]">Delivered!</span>
                   )}
@@ -173,43 +177,51 @@ const OrderDetail = () => {
                     </span>
                   </h1>
                 </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setshowTracking(!showTracking)}
-                    className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
-                  >
-                    Cancel Order
-                  </button>
-                  <button
-                    onClick={() =>
-                      downloadFile(
-                        OrderDetails && OrderDetails.order.invoice_path
-                      )
-                    }
-                    className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
-                  >
-                    View Invoice
-                  </button>
-                </div>
+                {OrderDetails && OrderDetails.order.status === "-1" ? (
+                  false
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setshowTracking(!showTracking)}
+                      className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                    >
+                      Cancel Order
+                    </button>
+                    <button
+                      onClick={() =>
+                        downloadFile(
+                          OrderDetails && OrderDetails.order.invoice_path
+                        )
+                      }
+                      className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                    >
+                      View Invoice
+                    </button>
+                  </div>
+                )}
               </div>
               <Divider />
               {/* Tracking Bar */}
-              <div>
-                <li className="text-gray-800 text-lg tracking-wide font-bold list-disc">
-                  Track your Order!
-                </li>
-                <Steps
-                  progressDot
-                  current={current}
-                  className="my-8"
-                  items={steps.map((step, index) => ({
-                    key: index,
-                    title: <p className="font-bold">{step.title}</p>,
-                    description:
-                      index <= current ? orderTimeline[index].timeline : "",
-                  }))}
-                />
-              </div>
+              {OrderDetails && OrderDetails.order.status === "-1" ? (
+                false
+              ) : (
+                <div>
+                  <li className="text-gray-800 text-lg tracking-wide font-bold list-disc">
+                    Track your Order!
+                  </li>
+                  <Steps
+                    progressDot
+                    current={current}
+                    className="my-8"
+                    items={steps.map((step, index) => ({
+                      key: index,
+                      title: <p className="font-bold">{step.title}</p>,
+                      description:
+                        index <= current ? orderTimeline[index].timeline : "",
+                    }))}
+                  />
+                </div>
+              )}
               <Divider />
               <div className="grid grid-cols-2 md:grid-cols-4 gap-5 my-5 justify-center md:justify-start">
                 <div className="flex flex-col gap-2">
@@ -248,8 +260,13 @@ const OrderDetail = () => {
               </div>
               <Divider />
               {/* Product Overview */}
-              <div className="flex flex-col md:flex-col lg:flex-row justify-between gap-10 md:gap-10 lg:gap-0">
+              <div className="flex flex-col md:flex-col lg:flex-row justify-between gap-10 md:gap-10 lg:gap-0 relative">
                 <div className="flex flex-col gap-5">
+                  {OrderDetails && OrderDetails.order.status === "-1" ? (
+                    <div className="bg-[rgba(255,255,255,0.7)] h-full w-full absolute cursor-not-allowed" />
+                  ) : (
+                    false
+                  )}
                   {OrderDetails &&
                     OrderDetails.product.map((el, i) => {
                       return (
@@ -424,7 +441,7 @@ const OrderDetail = () => {
             )}
           </button>
           <button
-            onClick={() => setshowTracking(!showTracking)}
+            onClick={() => setModalOpen(false)}
             className="p-2 bg-gray-400 w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-gray-400 uppercase flex justify-center items-center gap-2"
           >
             Back

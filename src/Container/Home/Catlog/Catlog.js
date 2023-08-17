@@ -4,10 +4,10 @@ import { Link } from "react-router-dom";
 
 const Catlog = () => {
   return (
-    <div className="my-5 xl:my-10 bg-[#FFE342] rounded-xl flex flex-col-reverse md:flex-col-reverse lg:flex-row items-center">
+    <div className="my-5 xl:my-10 bg-[#FFF] rounded-xl flex flex-col-reverse md:flex-col-reverse lg:flex-row items-center">
       {/* First Flex */}
       <div className="w-full md:w-full lg:w-1/2 p-4 flex flex-col gap-2">
-        <h1 className="font-extrabold font-sans text-3xl md:text-2xl xl:text-6xl 2xl:text-9xl tracking-wide text-[#027100]">
+        <h1 className="font-extrabold font-sans text-3xl md:text-2xl xl:text-6xl 2xl:text-9xl tracking-wide text-[#392c27]">
           MODERN <br className="hidden md:hidden lg:block" /> FURNITURE <br />
         </h1>
         <span className="your-heading font-extrabold font-sans text-4xl md:text-2xl xl:text-6xl tracking-wide 2xl:text-8xl">

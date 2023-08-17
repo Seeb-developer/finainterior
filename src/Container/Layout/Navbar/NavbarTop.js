@@ -135,6 +135,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
   const [ProductsResult, setProductsResult] = useState([]);
   const [CategoryResult, setCategoryResult] = useState([]);
   const [SubCategoryResult, setSubCategoryResult] = useState([]);
+  const [maxIndex, setMaxIndex] = useState();
 
   const handleOnChange = async (e) => {
     setSearchValue(e.target.value);
@@ -169,9 +170,35 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
         setProductsResult(result.products);
         setCategoryResult(result.homeZoneAppliances);
         setSubCategoryResult(result.homeZoneCategory);
+        setMaxIndex(result.products.length);
       })
       .catch((error) => console.log("error", error));
   };
+
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "ArrowDown") {
+        setSelectedIndex((prevIndex) => Math.min(prevIndex + 1, maxIndex));
+      } else if (event.key === "ArrowUp") {
+        setSelectedIndex((prevIndex) => Math.max(prevIndex - 1, -1));
+      } else if (event.key === "Enter") {
+        if (selectedIndex >= 0) {
+          // Handle item selection and search here
+          const selectedResult = CategoryResult[selectedIndex]; // Update with your data source
+          setSearchValue(selectedResult.title);
+          // Perform the search or navigation action here
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedIndex, maxIndex]);
 
   return (
     <nav className="relative bg-white">
@@ -272,7 +299,9 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                                 Navigate(`/sub-category/${el.slug}`);
                                 setSearchMenu(false);
                               }}
-                              className="flex items-center justify-between"
+                              className={`${
+                                selectedIndex === i ? "bg-gray-200" : ""
+                              } flex items-center justify-between`}
                               key={i}
                             >
                               <div className="flex items-center gap-2 md:gap-4 rounded-md p-2 hover:bg-gray-200 transition-all ease-in-out duration-500 cursor-pointer w-full">
@@ -368,7 +397,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                                       )
                                       .join(" ")}
                                   </p>
-                                  <p className="text-xs text-gray-600 font-semibold">
+                                  <p className="text-xs text-gray-600 font-semibold text-start">
                                     In{" "}
                                     {el.category_title
                                       .toLowerCase()
@@ -570,7 +599,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
         </div>
       </Modal>
       <Drawer
-        title={<div className="drawer-title">ARRANGE FREE</div>}
+        title={<div className="drawer-title">Dorfee</div>}
         placement="right"
         onClose={onClose}
         open={open}

@@ -18,13 +18,13 @@ const PrivacyPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl text-center">
-                Arrange Free Policy:
+              Dorfee Policy:
               </p>
             </div>
             <div className="bg-white w-full flex flex-col gap-5">
               <div className="flex flex-col gap-1">
                 <p className="text-sm text-gray-600 font-semibold">
-                  At Arrangefree.com, we highly value the trust you place in us
+                  At Dorfee.com, we highly value the trust you place in us
                   and are committed to protecting your privacy and personal
                   information. This Privacy Policy explains in detail how we
                   collect, use, store, and safeguard your data when you interact
@@ -94,7 +94,7 @@ const PrivacyPolicy = () => {
               <div className="flex flex-col gap-1">
                 <h1 className="font-bold font-serif">4. Children's Privacy:</h1>
                 <p className="text-sm text-gray-600 font-semibold">
-                  Arrangefree.com is not intended for children under the age of
+                Dorfee.com is not intended for children under the age of
                   13, and we do not knowingly collect personal information from
                   minors. If we become aware that we have inadvertently obtained
                   data from a child, we will promptly delete it from our
@@ -170,14 +170,14 @@ const PrivacyPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl text-center">
-                Arrange Free Product Warranty Policy:
+              Dorfee Product Warranty Policy:
               </p>
             </div>
             <div className="">
               <div className="bg-white p-5 w-full flex flex-col gap-5">
                 <div className="flex flex-col gap-1">
                   <p className="text-sm text-gray-600 font-semibold">
-                    At Arrangefree.com, we are committed to delivering furniture
+                    At Dorfee.com, we are committed to delivering furniture
                     products of the highest quality to our valued customers. We
                     take great pride in the craftsmanship and materials used in
                     our products, and we stand behind their durability and
@@ -269,7 +269,7 @@ const PrivacyPolicy = () => {
                 <div className="flex flex-col gap-1">
                   <h1 className="font-bold font-serif">6. Exclusions:</h1>
                   <p className="text-sm text-gray-600 font-semibold">
-                    To the extent permitted by law, Arrangefree.com disclaims
+                    To the extent permitted by law, Dorfee.com disclaims
                     all other warranties, expressed or implied, including any
                     warranty of merchantability or fitness for a particular
                     purpose. Our liability is limited to the repair or
@@ -293,7 +293,7 @@ const PrivacyPolicy = () => {
                     claim, please contact our customer support team. We are
                     dedicated to providing you with outstanding service and
                     ensuring your satisfaction with our products. Your trust in
-                    Arrangefree.com is of utmost importance to us, and we are
+                    Dorfee.com is of utmost importance to us, and we are
                     here to support you throughout your ownership of our
                     furniture.
                   </p>
@@ -313,13 +313,13 @@ const PrivacyPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl">
-                Arrange Free Return and Refund Policy:
+              Dorfee Return and Refund Policy:
               </p>
             </div>
             <div className="bg-white p-5 w-full flex flex-col gap-5">
               <div className="flex flex-col gap-1">
                 <p className="text-sm text-gray-600 font-semibold">
-                  At Arrangefree.com, we want you to be completely satisfied
+                  At Dorfee.com, we want you to be completely satisfied
                   with your furniture purchase. We understand that sometimes a
                   product may not meet your expectations or may arrive with an
                   issue. To ensure a hassle-free shopping experience, we have a

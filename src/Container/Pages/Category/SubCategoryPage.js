@@ -60,7 +60,7 @@ const SubCategoryPage = () => {
 
     fetch(
       process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-        `admin/getBestHomeZoneAppliancesDeals/${id}`,
+        `admin/                                                                                                                                                                                                                                                                                                                                                                                    /${id}`,
       requestOptions
     )
       .then((response) => response.json())

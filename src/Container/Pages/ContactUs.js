@@ -170,7 +170,7 @@ const ContactUs = () => {
                 </div>
               </div>
             )}
-            <Heading Heading="Contact To Arrange Free" />
+            <Heading Heading="Contact To Dorfee" />
             <p className="font-semibold text-gray-700 text-sm text-center">
               Get in touch with us - we're here to help!
             </p>

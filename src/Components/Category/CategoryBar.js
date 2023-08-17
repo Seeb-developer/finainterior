@@ -18,10 +18,18 @@ const CategoryBar = ({ data, loading }) => {
   const child = (d) => {
     const newdata = d.map((el, i) =>
       getItem(
-        <Link to={`/category/${el.slug}`} key={i}>
-          {el.title}
+        <Link
+          to={`/category/${el.slug}`}
+          key={i}
+          className="capitalize text-sm tracking-wider font-semibold text-black cursor-pointer hover:text-black"
+        >
+          {el.title
+            .toLowerCase()
+            .split(" ")
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(" ")}
         </Link>,
-        i - 999,
+        el.id + 50,
         null
       )
     );

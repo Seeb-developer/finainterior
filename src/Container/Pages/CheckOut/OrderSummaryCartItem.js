@@ -78,7 +78,7 @@ const OrderSummaryCartItem = ({
                               >
                                 <AiOutlineMinus className="text-lg md:text-2xl lg:text-2xl font-semibold mx-1 text-gray-500 hover:text-black" />
                               </button>
-                              <span className="text-center text-black px-5 border border-t-white border-b-white border-x-gray-500">
+                              <span className="text-center text-black px-3 md:px-5 border border-t-white border-b-white border-x-gray-500">
                                 {parseInt(el.quantity)}
                               </span>
                               <button onClick={() => CartAddQuantity(el)}>
@@ -87,7 +87,7 @@ const OrderSummaryCartItem = ({
                             </div>
                           </div>
                         </div>
-                        <div className="font-bold flex items-center gap-2 text-sm md:text-base text-heading leading-5 tracking-wider">
+                        <div className="font-bold flex items-center gap-2 text-xs md:text-base text-heading leading-5 tracking-wider">
                           ₹
                           {parseInt(
                             parseInt(el.actual_price) * parseInt(el.quantity) -
@@ -119,7 +119,7 @@ const OrderSummaryCartItem = ({
                 />
                 <button
                   onClick={applyCoupon}
-                  className="p-1.5 bg-[#FFE342] w-40 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-[#027100] hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2 absolute right-1 top-1"
+                  className="p-1.5 bg-[#FFE342] w-28 md:w-40 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-[#027100] hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2 absolute right-1 top-1"
                   disabled={isLoading === true}
                 >
                   {isLoading ? (

@@ -35,7 +35,7 @@ const CategoryCards = ({
         ) : (
           data.slice(0, 8).map((el, i) => {
             return (
-              <div key={i}>
+              <div key={i} className="flex justify-center">
                 <Link to={`/category/${el.slug}`} className="">
                   <img
                     src={process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.image}

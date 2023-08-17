@@ -86,7 +86,7 @@ const SingleProductPage = () => {
       redirect: "follow",
     };
 
-    fetch(
+    await fetch(
       process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
         `product/getProductById/${slug}`,
       requestOptions
@@ -250,7 +250,7 @@ const SingleProductPage = () => {
 
   const handleIncrease = () => {
     // if (quantity < 10) {
-      setQuantity(quantity + 1);
+    setQuantity(quantity + 1);
     // }
   };
 
@@ -326,7 +326,7 @@ const SingleProductPage = () => {
                       {el.images.map((image, i) => (
                         <SwiperSlide
                           key={i}
-                          className="relative w-[360px] h-[360px] md:w-[580px] md:h-[580px] lg:w-[580px] lg:h-[580px] xl:w-[580px] xl:h-[580px] rounded bg-slate-50"
+                          className="relative w-[360px] h-[360px] md:w-[580px] md:h-[580px] lg:w-[580px] lg:h-[580px] xl:w-[580px] xl:h-[580px] rounded"
                         >
                           <img
                             src={`${process.env.REACT_APP_HAPS_MEDIA_BASE_URL}${image.path_900x500}`}
