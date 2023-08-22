@@ -91,6 +91,9 @@ const Layout = ({ children }) => {
     });
   };
 
+  const currentUrl = window.location.href;
+  const isVendorStore = currentUrl.includes("vendor-store");
+
   return (
     <div>
       <div className="absolute bottom-[30%] right-12 z-10">
@@ -141,7 +144,7 @@ const Layout = ({ children }) => {
         cartCount={cartCount}
         wishlistCount={wishlistCount}
       />
-      <CategoryBar data={data} loading={loading} />
+      {isVendorStore ? false : <CategoryBar data={data} loading={loading} />}
       <div className="sticky top-0 z-[100]">
         {categoryAppear && (
           <div className="appearing-animate">
@@ -151,7 +154,11 @@ const Layout = ({ children }) => {
               cartCount={cartCount}
               wishlistCount={wishlistCount}
             />
-            <CategoryBar data={data} loading={loading} />
+            {isVendorStore ? (
+              false
+            ) : (
+              <CategoryBar data={data} loading={loading} />
+            )}
           </div>
         )}
         <div className="block md:block lg:hidden appearing-animate">

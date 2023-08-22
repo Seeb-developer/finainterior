@@ -548,7 +548,7 @@ const SingleProductPage = () => {
                         Add To Cart
                       </button>
                       <button
-                        className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                        className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#027100] uppercase flex justify-center items-center gap-2"
                         onClick={handleBuyNow}
                       >
                         Buy Now

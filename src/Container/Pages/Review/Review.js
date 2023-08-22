@@ -192,7 +192,7 @@ const Review = ({ slug }) => {
                     {AverageRating ? AverageRating.avg : 0}
                   </h1>
                   <ReactStars
-                    value={3.4}
+                    value={AverageRating ? parseInt(AverageRating.avg) : 0}
                     half={true}
                     count={5}
                     size={24}
@@ -262,18 +262,22 @@ const Review = ({ slug }) => {
               </div>
             )}
           </div>
-          <div className="relative my-5 mt-5">
-            <hr />
-            <button
-              className="bg-gray-200 p-1.5 px-10 md:px-16 lg:px-16 rounded-full border hover:border-black transition-all ease-in-out duration-500 flex gap-3 items-center absolute -top-[15px] right-[10%] md:right-[25%] text-xs md:text-base"
-              onClick={() => setOpenReviewModal(true)}
-            >
-              <MdOutlineRateReview />
-              More customer review (
-              {customerReviews ? parseInt(customerReviews.length) - 3 : 0})
-              <BsArrowRight />
-            </button>
-          </div>
+          {customerReviews && customerReviews.length > 0 ? (
+            <div className="relative my-5 mt-5">
+              <hr />
+              <button
+                className="bg-gray-200 p-1.5 px-10 md:px-16 lg:px-16 rounded-full border hover:border-black transition-all ease-in-out duration-500 flex gap-3 items-center absolute -top-[15px] right-[10%] md:right-[25%] text-xs md:text-base"
+                onClick={() => setOpenReviewModal(true)}
+              >
+                <MdOutlineRateReview />
+                More customer review (
+                {customerReviews ? parseInt(customerReviews.length) - 3 : 0})
+                <BsArrowRight />
+              </button>
+            </div>
+          ) : (
+            false
+          )}
         </div>
       </div>
       <Modal
