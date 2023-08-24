@@ -6,6 +6,8 @@ import Loader from "../../../Components/Loader/Loader";
 import { Link, createSearchParams, useNavigate } from "react-router-dom";
 import { MdOutlineRemoveShoppingCart } from "react-icons/md";
 import { RiDeleteBin6Line } from "react-icons/ri";
+import RecentlyVisited2 from "../../Home/RecentlyVisited/RecentlyVisited2";
+import Container from "../../Container";
 
 const Cart = () => {
   let Navigate = useNavigate();
@@ -357,6 +359,9 @@ const Cart = () => {
               </div>
             </div>
           </div>
+          <Container>
+            <RecentlyVisited2 ProductsPerView={5} />
+          </Container>
         </div>
       )}
     </>

@@ -160,16 +160,8 @@ const Home = () => {
         SkeletonLoad={SkeletonLoad}
       />
       <RecentlyVisited />
-      {/* <Banner bannerImage={OfferBanner} className="my-10" /> */}
-      {/* {isLogin === true ? (
-        <RecentlyVisited2
-          skeletonForBestDealArray={skeletonForBestDealArray}
-          SkeletonLoad={SkeletonLoad}
-        />
-      ) : (
-        false
-      )} */}
       <CategoryFooter />
+      <RecentlyVisited2 ProductsPerView={10} />
     </Container>
   );
 };

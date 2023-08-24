@@ -14,6 +14,8 @@ import Payment from "./Payment";
 import { AiOutlinePlus } from "react-icons/ai";
 import { BsPlusLg } from "react-icons/bs";
 import JSConfetti from "js-confetti";
+import RecentlyVisited2 from "../../Home/RecentlyVisited/RecentlyVisited2";
+import Container from "../../Container";
 
 const CheckOut = () => {
   let Navigate = useNavigate();
@@ -412,6 +414,7 @@ const CheckOut = () => {
                     </div>
                   </div>
                 )}
+
                 {/* {showPayment && (
                   <Payment
                     setShowAddress={setShowAddress}
@@ -434,6 +437,9 @@ const CheckOut = () => {
               CartAddQuantity={CartAddQuantity}
             />
           </div>
+          <Container>
+            <RecentlyVisited2 ProductsPerView={5} />
+          </Container>
         </>
       )}
       <ToastContainer />

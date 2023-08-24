@@ -131,7 +131,7 @@ const Footer = () => {
               Call Us :
             </p>
             <h5 className="text-2xl font-bold text-white leading-7">
-              (+91) 98340 09243
+              (+91) 93718 85000
             </h5>
           </div>
         </div>
@@ -206,20 +206,26 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <div className="mx-auto max-w-screen-2xl px-3 sm:px-10 flex justify-center pb-2">
+        <div className="mx-auto max-w-screen-2xl px-3 sm:px-10 flex justify-center pb-0.5">
           <h2 className="text-sm text-gray-100 leading-6">
-            Copyright 2022 @{" "}
+            Copyright 2023 @
             <Link to="/">
               <span
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-orange-400"
+                className="text-[#FFE342]"
               >
                 Dorfee
               </span>
             </Link>
             , All rights reserved.
           </h2>
+        </div>
+        <div className="mx-auto max-w-screen-2xl px-3 sm:px-10 flex justify-center pb-2">
+          <p className="text-sm">
+            This website is operated by{" "}
+            <span className="text-[#FFE342]">Haps Pro India pvt ltd.</span>
+          </p>
         </div>
       </div>
       <Modal

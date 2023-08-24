@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdArrowDropright } from "react-icons/io";
-import { RxCross2 } from "react-icons/rx";
+import { BsTruck } from "react-icons/bs";
 import { Drawer, Dropdown, Modal } from "antd";
 import { AiOutlineHeart, AiOutlineShoppingCart } from "react-icons/ai";
 import { ImProfile } from "react-icons/im";
@@ -249,17 +249,6 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                       />
                     </svg>
                   </div>
-                  {/* {searchValue > 0 ? (
-                    <div className="absolute inset-y-0 right-3 flex items-center pl-3 pointer-events-none">
-                      <RxCross2
-                        onClick={() => setSearchValue(null)}
-                        className="text-black"
-                      />
-                    </div>
-                  ) : (
-                    false
-                  )} */}
-
                   <input
                     type="text"
                     id="default-search"
@@ -467,6 +456,12 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
           </div>
           <div className="hidden md:block lg:block xl:block col col-start-6">
             <div className="flex justify-end gap-5 ml-2 items-center">
+              <Link to="/cart" className="flex flex-col items-center relative">
+                <BsTruck className="text-[#027100]" size={25} />
+                <figcaption className="text-xs font-semibold text-[#000] tracking-widest text-center">
+                  Track Order
+                </figcaption>
+              </Link>
               {isLogin === true ? (
                 <Link
                   to="/cart"

@@ -4,6 +4,7 @@ import { IoReturnUpBackOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import { LoadingOutlined } from "@ant-design/icons";
 import { Spin } from "antd";
+import RecentlyVisited2 from "../../Home/RecentlyVisited/RecentlyVisited2";
 
 const antIcon = (
   <LoadingOutlined
@@ -181,7 +182,7 @@ const Payment = ({ AddressId, address, CouponValue }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-6 gap-2 lg:gap-6 mt-10 md:mt-[200px] lg:mt-[200px]">
+      <div className="grid grid-cols-6 gap-2 lg:gap-6 mt-10 md:mt-16">
         <div className="col-span-6 sm:col-span-3">
           <div>
             <button

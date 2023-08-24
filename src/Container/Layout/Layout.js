@@ -100,7 +100,7 @@ const Layout = ({ children }) => {
         <div className="fixed flex flex-col gap-4 w-full">
           <div className="bg-white p-2 shadow-xl rounded-xl border">
             <Link
-              to="https://wa.me/+919834009243"
+              to="https://wa.me/+919371885000"
               target="_blank"
               className="block text-center mx-auto text-gray-500 hover:text-white"
             >
@@ -115,7 +115,7 @@ const Layout = ({ children }) => {
           </div>
           <div className="bg-white p-2 shadow-xl rounded-xl">
             <div className="cursor-pointer">
-              <Link to="tel:+919834009243" className="flex gap-1 items-center">
+              <Link to="tel:+919371885000" className="flex gap-1 items-center">
                 <MdCall
                   size={30}
                   className="transition-all ease-in-out duration-500 hover:scale-110"
