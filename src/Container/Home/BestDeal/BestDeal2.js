@@ -59,11 +59,13 @@ const BestDeal2 = ({ slug, bestDealData, skeletonForBestDealArray, SkeletonLoad 
                 return (
                   <div
                     to={`/single-product/${el.id}`}
+                    target="_blank"
                     className="mobile-listintg-card relative mx-1 flex flex-col p-1 m-0 cursor-pointer shadow-none md:shadow-none lg:shadow-md transition-all ease-in-out duration-500 border-t rounded-lg bg-white"
                     key={i}
                   >
                     <Link
                       to={`/single-product/${el.id}`}
+                      target="_blank"
                       className="relative w-[262px] h-[262px] sm:w-[293px] sm:h-[293px] md:w-[298px] md:h-[298px] mobile-listintg-card bg-white"
                     >
                       <img
@@ -78,6 +80,7 @@ const BestDeal2 = ({ slug, bestDealData, skeletonForBestDealArray, SkeletonLoad 
                       <div className="flex justify-between mx-1">
                         <Link
                           to={`/single-product/${el.id}`}
+                          target="_blank"
                           className="font-[700] whitespace-nowrap overflow-hidden overflow-ellipsis break-normal text-[13px] w-2/3 capitalize tracking-wider mt-0.5"
                         >
                           {el.name}

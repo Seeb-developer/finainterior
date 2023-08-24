@@ -86,6 +86,7 @@ const ProductListingCard = ({
                   <div>
                     <Link
                       to={`/single-product/${el.id}`}
+                      target="_blank"
                       className="relative bg-white rounded-xl"
                     >
                       <div className="zoom-hover rounded-xl relative">
@@ -109,6 +110,7 @@ const ProductListingCard = ({
                       <div className="flex justify-between mx-1">
                         <Link
                           to={`/single-product/${el.id}`}
+                          target="_blank"
                           className="font-extrabold whitespace-nowrap overflow-hidden overflow-ellipsis break-normal text-[13px] w-2/3 capitalize tracking-wider mt-0.5"
                         >
                           {el.name}

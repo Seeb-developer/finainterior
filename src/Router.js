@@ -26,6 +26,7 @@ import OrderDetail from "./Container/Pages/Dashboard/OrderDetail";
 import { ConfigProvider } from "antd";
 import Store from "./Container/Pages/Vendor/Store";
 import { CartContext } from "./Context/CartContext";
+import TrackOrder from "./Container/Home/TrackOrder";
 
 function AppRoutes() {
   const [isLogin, setIsLogin] = useState(
@@ -221,6 +222,14 @@ function AppRoutes() {
                   element={
                     <React.Suspense>
                       <ContactUs />
+                    </React.Suspense>
+                  }
+                />
+                <Route
+                  path="/track-your-order"
+                  element={
+                    <React.Suspense>
+                      <TrackOrder />
                     </React.Suspense>
                   }
                 />

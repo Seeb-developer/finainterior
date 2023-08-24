@@ -429,6 +429,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                                     el.image
                                   }
                                   className="w-8 h-8 object-cover rounded-md"
+                                  alt="Image Not Found"
                                 />
                                 <div>
                                   <p className="font-bold tracking-wide">
@@ -456,7 +457,10 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
           </div>
           <div className="hidden md:block lg:block xl:block col col-start-6">
             <div className="flex justify-end gap-5 ml-2 items-center">
-              <Link to="/cart" className="flex flex-col items-center relative">
+              <Link
+                to="/track-your-order"
+                className="flex flex-col items-center relative"
+              >
                 <BsTruck className="text-[#027100]" size={25} />
                 <figcaption className="text-xs font-semibold text-[#000] tracking-widest text-center">
                   Track Order

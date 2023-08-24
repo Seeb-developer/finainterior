@@ -271,7 +271,7 @@ const OrderDetail = () => {
                     OrderDetails.product.map((el, i) => {
                       return (
                         <div className="flex gap-4" key={i}>
-                          <Link to={`/single-product/${el.id}`}>
+                          <Link to={`/single-product/${el.id}`} target="_blank">
                             <img
                               src={
                                 process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
@@ -284,6 +284,7 @@ const OrderDetail = () => {
                           <div className="flex flex-col gap-3 relative">
                             <Link
                               to={`/single-product/${el.id}`}
+                              target="_blank"
                               className="text-black text-xs md:text-base tracking-wider font-bold"
                             >
                               {el.name}
