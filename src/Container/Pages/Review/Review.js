@@ -101,7 +101,6 @@ const Review = ({ slug }) => {
     }
   };
 
-  const textarray = [5, 2, 5, 4, 1, 3, 4, 2];
 
   return (
     <div className="p-2 mx-0 md:mx-10 lg:mx-10 xl:mx-20 my-10">

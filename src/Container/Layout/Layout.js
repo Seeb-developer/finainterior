@@ -96,9 +96,9 @@ const Layout = ({ children }) => {
 
   return (
     <div>
-      <div className="absolute bottom-[30%] right-12 z-10">
-        <div className="fixed flex flex-col gap-4 w-full">
-          <div className="bg-white p-2 shadow-xl rounded-xl border">
+      <div className="absolute bottom-[30%] right-[72px] z-10">
+        <div className="fixed flex flex-col gap-4">
+          <div className="bg-white p-2 shadow-xl rounded-l-md border-t border-l border-b border-gray-400  flex justify-center">
             <Link
               to="https://wa.me/+919371885000"
               target="_blank"
@@ -113,15 +113,18 @@ const Layout = ({ children }) => {
               </div>
             </Link>
           </div>
-          <div className="bg-white p-2 shadow-xl rounded-xl">
-            <div className="cursor-pointer">
-              <Link to="tel:+919371885000" className="flex gap-1 items-center">
-                <MdCall
-                  size={30}
-                  className="transition-all ease-in-out duration-500 hover:scale-110"
-                />
+          <div className="bg-white p-1.5 shadow-xl rounded-l-md border-t border-l border-b border-gray-400">
+            <Link to="tel:+919371885000" className="cursor-pointer">
+              <Link
+                to="tel:+919371885000"
+                className="flex justify-center gap-1 items-center"
+              >
+                <img src="/call-icon.gif" className="w-7 h-7" />
               </Link>
-            </div>
+              <p className="text-xs text-center text-black">
+                Customize <br /> Furniture
+              </p>
+            </Link>
           </div>
         </div>
       </div>
