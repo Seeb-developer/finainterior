@@ -484,17 +484,19 @@ const SingleProductPage = () => {
                     <h1 className="text-lg font-bold tracking-wider">
                       Launch Offers
                     </h1>
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-1">
                       <p className="flex">
                         <BsArrowRightCircleFill className="mt-1" />
                         <span className="font-semibold text-sm ml-2">
-                          Launch Sale -{" "}
+                          New to Dorfee? Get Rs 2000 Off Your First Purchase!
+                          {/* Launch Sale -{" "} */}
+                          <br />
                           <span className="text-gray-700">
-                            Apply Coupon{" "}
+                            Use code{" "}
                             <span className="font-bold font-sans text-black text-base">
-                              LAUNCH23
+                              WEDORFEE
                             </span>{" "}
-                            & Get Upto 30% Off T&C Applied
+                            during checkout and save big
                           </span>
                         </span>
                       </p>
