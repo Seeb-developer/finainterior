@@ -228,6 +228,7 @@ const SingleProductPage = () => {
               autoClose: "2000",
             });
             setLoading(false);
+            setCartCount(parseInt(cartCount) + parseInt(quantity));
             Navigate("/cart");
           } else {
             toast.error("Something went wrong!", {

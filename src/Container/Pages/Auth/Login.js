@@ -152,7 +152,7 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
         <img src="/images/login/login.jpg" alt="" className=" rounded-lg" />
       </div>
       <div className="w-full md:2/3 lg:2/3 xl:2/3">
-        <section className="bg-gray-50 dark:bg-gray-900">
+        <section className="bg-gray-50 dark:bg-gray-900 relative">
           <div className="">
             <div className="w-full bg-white">
               <div className="px-6 space-y-4 md:space-y-6 pt-10">
@@ -273,16 +273,17 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
                       />
                     </div>
                   )}
-
-                  <p className="text-sm font-light text-gray-500">
-                    Don’t have an account yet?{" "}
+                  <div className="flex justify-center my-20">
+                  {/* <hr /> */}
+                    {/* Don’t have an account yet?{" "}
                     <button
                       onClick={onRegister}
                       className="font-medium text-primary-600 hover:text-black hover:underline"
                     >
                       Sign up
-                    </button>
-                  </p>
+                    </button> */}
+                    <img src="/green-logo.png" className="w-40" />
+                  </div>
                 </form>
               </div>
               {/* <div className="flex flex-col justify-center mt-36">

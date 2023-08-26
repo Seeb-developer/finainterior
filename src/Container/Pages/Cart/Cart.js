@@ -8,8 +8,11 @@ import { MdOutlineRemoveShoppingCart } from "react-icons/md";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import RecentlyVisited2 from "../../Home/RecentlyVisited/RecentlyVisited2";
 import Container from "../../Container";
+import { CartContext } from "../../../Context/CartContext";
+import { useContext } from "react";
 
 const Cart = () => {
+  const { cartCount, setCartCount } = useContext(CartContext);
   let Navigate = useNavigate();
   const [cartData, setCartData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -49,7 +52,7 @@ const Cart = () => {
     getCartItems();
   }, []);
 
-  const handleRemoveCartItems = async (id) => {
+  const handleRemoveCartItems = async (el) => {
     await setLoading(true);
     var requestOptions = {
       method: "DELETE",
@@ -57,7 +60,7 @@ const Cart = () => {
     };
 
     await fetch(
-      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + `cart/deleteCart/${id}`,
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + `cart/deleteCart/${el.id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -65,6 +68,7 @@ const Cart = () => {
         // console.log(result);
         if (result.status === 200) {
           setLoading(false);
+          setCartCount(parseInt(cartCount) - parseInt(el.quantity));
         } else {
           setLoading(false);
         }
@@ -98,7 +102,12 @@ const Cart = () => {
         requestOptions
       )
         .then((response) => response.json())
-        .then((result) => console.log(result))
+        .then((result) => {
+          console.log(result);
+          if (result.status === 200) {
+            setCartCount(parseInt(cartCount) - 1);
+          }
+        })
         .catch((error) => console.log("error", error));
       await getCartItems();
     }
@@ -127,7 +136,12 @@ const Cart = () => {
       requestOptions
     )
       .then((response) => response.json())
-      .then((result) => console.log(result))
+      .then((result) => {
+        console.log(result);
+        if (result.status === 200) {
+          setCartCount(parseInt(cartCount) + 1);
+        }
+      })
       .catch((error) => console.log("error", error));
 
     await getCartItems();
@@ -260,7 +274,7 @@ const Cart = () => {
                                   strokeWidth="1.5"
                                   stroke="currentColor"
                                   className="h-5 w-5 cursor-pointer duration-150 hover:text-red-500"
-                                  onClick={() => handleRemoveCartItems(el.id)}
+                                  onClick={() => handleRemoveCartItems(el)}
                                 >
                                   <path
                                     strokeLinecap="round"
