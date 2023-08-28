@@ -203,11 +203,11 @@ const Payment = ({ AddressId, address, CouponValue }) => {
               paymentMethod === "COD" ? handleCreateOrder : handlePayment
             }
             type="submit"
-            className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-[#027100] hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+            className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-[#027100] border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
             disabled={isLoading === true}
           >
             {isLoading ? (
-              <Spin indicator={antIcon} className="text-white" /> // Display the spinner when isLoading is true
+              <Spin indicator={antIcon} className="text-[#027100]" /> // Display the spinner when isLoading is true
             ) : (
               <span className="flex justify-center text-center tracking-wider">
                 {paymentMethod === "COD" ? "Place Your Order" : "Pay"}

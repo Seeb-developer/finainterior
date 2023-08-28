@@ -91,7 +91,7 @@ const MobileFooter = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
             to="/dashboard"
             className="text-white text-[35px] mb-2 font-bold uppercase"
           >
-            {customerName.slice(0, 1)}
+            {customerName.length > 0 ? customerName.slice(0, 1) : "P"}
           </Link>
         ) : (
           <button

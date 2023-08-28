@@ -83,7 +83,7 @@ const SingleCategoryPage = () => {
     var raw = JSON.stringify({
       customer_id: localStorage.getItem("CID"),
       page: pageNumber,
-      per_page_count: 25,
+      per_page_count: 50,
       ...(Brand.length > 0 ? { brands: Brand } : {}),
       ...(BrandMob.length > 0 ? { brands: BrandMob } : {}),
     });
@@ -309,9 +309,9 @@ const SingleCategoryPage = () => {
               <div className="flex justify-between items-center pt-5 px-2">
                 <p className="text-2xl md:text-2xl lg:text-2xl xl:text-2xl text-start font-semibold">
                   {formattedData}
-                  <span className="text-sm font-sans text-gray-500">
+                  {/* <span className="text-sm font-sans text-gray-500">
                     - {ProductCardData && ProductCardData.length} items
-                  </span>
+                  </span> */}
                 </p>
                 <div className="block md:block lg:hidden">
                   <MobileFilter

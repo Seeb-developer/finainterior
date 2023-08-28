@@ -32,7 +32,7 @@ const CategoryCards = ({
             ))}
           </>
         ) : (
-          data.slice(0, 10).map((el, i) => {
+          data.map((el, i) => {
             return (
               <div key={i} className="">
                 <Card data={el} linkTo={linkTo} ImageClassName="" />

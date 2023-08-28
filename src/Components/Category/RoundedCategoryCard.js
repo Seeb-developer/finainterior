@@ -6,7 +6,7 @@ import "swiper/css/free-mode";
 import "swiper/css/pagination";
 import { SwiperSlide, Swiper } from "swiper/react";
 
-const RoundedCategoryCard = () => {
+const RoundedCategoryCard = ({ data }) => {
   const swiperConfig = {
     slidesPerView: getSlidesPerView(),
     // Other Swiper configuration options
@@ -25,30 +25,30 @@ const RoundedCategoryCard = () => {
     }
   }
 
-  const [data, setData] = useState([]);
+  // const [data, setData] = useState([]);
 
-  useEffect(() => {
-    const getData = async () => {
-      var requestOptions = {
-        method: "GET",
-        redirect: "follow",
-      };
+  // useEffect(() => {
+  //   const getData = async () => {
+  //     var requestOptions = {
+  //       method: "GET",
+  //       redirect: "follow",
+  //     };
 
-      await fetch(
-        process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-          "admin/getHomeZoneAppliances",
-        requestOptions
-      )
-        .then((response) => response.json())
-        .then((result) => {
-          // console.warn(result);
-          setData(result.data);
-        })
-        .catch((error) => console.log("error", error));
-    };
+  //     await fetch(
+  //       process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+  //         "admin/getHomeZoneAppliances",
+  //       requestOptions
+  //     )
+  //       .then((response) => response.json())
+  //       .then((result) => {
+  //         // console.warn(result);
+  //         setData(result.data);
+  //       })
+  //       .catch((error) => console.log("error", error));
+  //   };
 
-    getData();
-  }, []);
+  //   getData();
+  // }, []);
 
   return (
     <div className="block md:block lg:hidden xl:hidden">
@@ -74,13 +74,13 @@ const RoundedCategoryCard = () => {
                   )}&features=${JSON.stringify(el.features)}`,
                 }}
               >
-                <div className="flex flex-col items-center">
+                <div className="flex flex-col items-center py-1">
                   {/* <img
                     src={process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.image}
                     alt=""
                     className="w-16 rounded-full h-16 object-cover"
                   /> */}
-                  <p className="w-16 my-0.5 text-center text-[12px] tracking-wide font-bold whitespace-nowrap overflow-hidden overflow-ellipsis">
+                  <p className="w-24 my-0.5 text-center text-[12px] tracking-wide font-bold">
                     {el.title
                       .toLowerCase()
                       .split(" ")

@@ -73,17 +73,19 @@ const CategoryBar = ({ data, loading }) => {
       }}
     >
       {loading && (
-        <div className="hidden md:hidden lg:block xl:block shadow-sm bg-white">
-          <div className="flex flex-wrap justify-center gap-x-20 gap-y-2 xl:gap-[70px] border-b error-message bg-transparent">
+        <div className="hidden md:hidden lg:block xl:block bg-white">
+          <div className="flex flex-wrap justify-center gap-x-20 gap-y-2 xl:gap-[70px] error-message bg-transparent">
             <Menu
               onClick={onClick}
               style={{
-                width: "100%",
+                width: "100vw",
                 display: "flex",
                 justifyContent: "center",
-                gap: 20,
+                gap: 10,
                 backgroundColor: "transparent",
-                margin: -2,
+                // margin: -2,
+                overflowY: "scroll",
+                msOverflowY: "hidden",
               }}
               mode="horizontal"
               className="error-message"

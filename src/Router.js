@@ -5,7 +5,6 @@ import { Route, Routes } from "react-router-dom";
 import Home from "./Container/Home/Home";
 import SingleCategoryPage from "./Container/Pages/Category/SingleCategoryPage";
 import SingleProductPage from "./Container/Pages/SingleProductPage/SingleProductPage";
-import ProductListing from "./Container/Pages/Products/ProductListing";
 import Cart from "./Container/Pages/Cart/Cart";
 import CheckOut from "./Container/Pages/CheckOut/CheckOut";
 import Address from "./Container/Pages/CheckOut/Address";
@@ -18,20 +17,32 @@ import { UserContext } from "./Context/UserContext";
 import UpdateProfile from "./Container/Pages/Dashboard/UpdateProfile";
 import OrderHistory from "./Container/Pages/Dashboard/OrderHistory";
 import PrivacyPolicy from "./Container/Pages/PrivacyPolicy";
-import Search from "./Container/Pages/Search/Search";
 import WishList from "./Container/Pages/Wishlist/WishList";
 import ContactUs from "./Container/Pages/ContactUs";
 import SubCategoryPage from "./Container/Pages/Category/SubCategoryPage";
 import OrderDetail from "./Container/Pages/Dashboard/OrderDetail";
-import { ConfigProvider } from "antd";
+import { ConfigProvider, Modal } from "antd";
 import Store from "./Container/Pages/Vendor/Store";
 import { CartContext } from "./Context/CartContext";
 import TrackOrder from "./Container/Home/TrackOrder";
+import Login from "./Container/Pages/Auth/Login";
+import Register from "./Container/Pages/Auth/Register";
+import OurCatlogue from "./Container/Home/Catlog/OurCatlogue";
 
 function AppRoutes() {
   const [isLogin, setIsLogin] = useState(
     localStorage.getItem("CID") ? true : false
   );
+
+  const [loginModal, setLoginModal] = useState(false);
+  const [showLogin, setShowLogin] = useState(true);
+  const handleRegister = () => {
+    setShowLogin(false);
+  };
+
+  const handleLogin = () => {
+    setShowLogin(true);
+  };
 
   const [cartCount, setCartCount] = useState("");
   const [wishlistCount, setWishlistCount] = useState("");
@@ -62,6 +73,9 @@ function AppRoutes() {
 
   useEffect(() => {
     getCartCount();
+    setTimeout(() => {
+      setLoginModal(true);
+    }, 8000);
   }, [isLogin]);
 
   return (
@@ -90,6 +104,14 @@ function AppRoutes() {
                   }
                 />
                 <Route
+                  path="/dorfees-catlogue"
+                  element={
+                    <React.Suspense>
+                      <OurCatlogue />
+                    </React.Suspense>
+                  }
+                />
+                <Route
                   path="/category/:slug"
                   element={
                     <React.Suspense>
@@ -102,14 +124,6 @@ function AppRoutes() {
                   element={
                     <React.Suspense>
                       <SubCategoryPage />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/product-list/:slug"
-                  element={
-                    <React.Suspense>
-                      <ProductListing />
                     </React.Suspense>
                   }
                 />
@@ -249,17 +263,38 @@ function AppRoutes() {
                     </React.Suspense>
                   }
                 />
-                <Route
-                  path="/search/:slug"
-                  element={
-                    <React.Suspense>
-                      <Search />
-                    </React.Suspense>
-                  }
-                />
               </Routes>
             </Layout>
           </ConfigProvider>
+          <Modal
+            open={loginModal}
+            onCancel={() => setLoginModal(false)}
+            footer={null}
+            maskStyle={
+              {
+                // backgroundColor: "rgba(255, 255, 255, 0.8)",
+              }
+            }
+            wrapClassName="reservation_modal"
+            closable={false}
+            width={800}
+          >
+            <div className="parent-container">
+              {showLogin ? (
+                <Login
+                  onRegister={handleRegister}
+                  closeModal={() => setLoginModal(false)}
+                  setIsLogin={setIsLogin}
+                />
+              ) : (
+                <Register
+                  onLogin={handleLogin}
+                  closeModal={() => setLoginModal(false)}
+                  setIsLogin={setIsLogin}
+                />
+              )}
+            </div>
+          </Modal>
         </CartContext.Provider>
       </UserContext.Provider>
     </>

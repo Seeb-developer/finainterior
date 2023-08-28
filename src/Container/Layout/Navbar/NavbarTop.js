@@ -535,7 +535,9 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                       <div className="text-sm flex flex-col items-center relative">
                         <div className="w-7 h-7 rounded-full text-white bg-[#FFE342]" />
                         <p className="text-[20px] font-bold text-center absolute top-1 text-[#027100]">
-                          {customerName.slice(0, 1)}
+                          {customerName.length > 0
+                            ? customerName.slice(0, 1)
+                            : "P"}
                         </p>
                         <figcaption className="text-xs font-semibold text-center text-black tracking-widest">
                           profile
@@ -611,7 +613,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
                 <div key={i}>
                   <button
                     onClick={() => {
-                      Navigate(`/category/${el.slug}`);
+                      Navigate(`/sub-category/${el.slug}`);
                       setOpen(false);
                     }}
                     className="py-2 flex justify-between items-center cursor-pointer hover:bg-gray-100 w-full"

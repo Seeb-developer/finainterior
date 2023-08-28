@@ -157,7 +157,7 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
             <div className="w-full bg-white">
               <div className="px-6 space-y-4 md:space-y-6 pt-10">
                 <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
-                  Login Via OTP {otpNumber}
+                  Login / Register Via OTP {otpNumber}
                 </h1>
                 <p className="font-semibold text-gray-700">
                   Track your order, create wishlist & more

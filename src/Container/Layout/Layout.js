@@ -5,7 +5,6 @@ import Footer from "./Footer/Footer";
 import MobileFooter from "./Footer/MobileFooter";
 import RoundedCategoryCard from "../../Components/Category/RoundedCategoryCard";
 import { UserContext } from "../../Context/UserContext";
-import { MdCall } from "react-icons/md";
 import { TfiArrowTopRight } from "react-icons/tfi";
 import { WhatsappIcon } from "react-share";
 import { Link } from "react-router-dom";
@@ -14,7 +13,7 @@ import Navbar from "./Navbar/Navbar";
 import "./Layout.css";
 import { useState } from "react";
 import { useEffect } from "react";
-// import CategoryFooter from "./Footer/CategoryFooter";
+import Container from "../Container";
 
 const Layout = ({ children }) => {
   const { isLogin, setIsLogin } = useContext(UserContext);
@@ -115,12 +114,12 @@ const Layout = ({ children }) => {
           </div>
           <div className="bg-white p-1.5 shadow-xl rounded-l-md border-t border-l border-b border-gray-400">
             <Link to="tel:+919371885000" className="cursor-pointer">
-              <Link
-                to="tel:+919371885000"
+              <div
+                // to="tel:+919371885000"
                 className="flex justify-center gap-1 items-center"
               >
                 <img src="/call-icon.gif" className="w-7 h-7" />
-              </Link>
+              </div>
               <p className="text-xs text-center text-black">
                 Customize <br /> Furniture
               </p>
@@ -147,7 +146,14 @@ const Layout = ({ children }) => {
         cartCount={cartCount}
         wishlistCount={wishlistCount}
       />
-      {isVendorStore ? false : <CategoryBar data={data} loading={loading} />}
+      {isVendorStore ? (
+        false
+      ) : (
+        <Container>
+          <CategoryBar data={data} loading={loading} />
+        </Container>
+      )}
+      <hr />
       <div className="sticky top-0 z-[100]">
         {categoryAppear && (
           <div className="appearing-animate">
@@ -160,7 +166,12 @@ const Layout = ({ children }) => {
             {isVendorStore ? (
               false
             ) : (
-              <CategoryBar data={data} loading={loading} />
+              <>
+                <Container>
+                  <CategoryBar data={data} loading={loading} />
+                </Container>
+                <hr />
+              </>
             )}
           </div>
         )}
@@ -169,7 +180,7 @@ const Layout = ({ children }) => {
         </div>
       </div>
       <div className="shadow-md">
-        <RoundedCategoryCard />
+        <RoundedCategoryCard data={data} />
       </div>
       {children}
       <Footer />

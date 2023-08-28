@@ -12,6 +12,7 @@ import Container from "../Container";
 import MainPageFeatures from "./MainPageFeatures";
 import CategoryFooter from "../Layout/Footer/CategoryFooter";
 import Catlog from "./Catlog/Catlog";
+import SectDescription from "../../Components/Heading/SectDescription";
 
 const Home = () => {
   const { isLogin } = useContext(UserContext);
@@ -154,6 +155,8 @@ const Home = () => {
       <MainPageFeatures />
       <Catlog />
       {/* <MainPageTestimonials /> */}
+      <Heading spanHeading={`Top Bargains`} />
+      <SectDescription SectDescription="Big savings, stylish spaces: explore 'Top Bargains' for your dream home interiors." />
       <TopBargains
         bestDealData={bestDealData}
         skeletonForBestDealArray={skeletonForBestDealArray}

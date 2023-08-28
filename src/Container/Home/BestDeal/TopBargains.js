@@ -41,8 +41,6 @@ const BestDeal2 = ({
     <div className="my-5 md:my-5 lg:my-10 xl:my-10" ref={BestDealRef}>
       {isIntersecting && (
         <>
-          <Heading spanHeading={`Top Bargains ${slug ? `For ${slug}` : ""}`} />
-          <SectDescription SectDescription="Big savings, stylish spaces: explore 'Top Bargains' for your dream home interiors." />
           <div>
             {SkeletonLoad ? (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-x-1 md:gap-x-1 gap-y-1 md:gap-y-8 mt-2">
@@ -54,7 +52,10 @@ const BestDeal2 = ({
                     >
                       <GiSofa style={{ fontSize: 100, color: "#bfbfbf" }} />
                     </Skeleton.Node>
-                    <Skeleton active={true} className="mt-2 dorfee-media-listing-card" />
+                    <Skeleton
+                      active={true}
+                      className="mt-2 dorfee-media-listing-card"
+                    />
                   </div>
                 ))}
               </div>
