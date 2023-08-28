@@ -259,6 +259,11 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
                           {LoginError}
                         </div>
                       )}
+                      <div className="flex justify-center">
+                        <button className="text-[#027100] text-sm font-semibold">
+                          Resend otp ({30} sec)
+                        </button>
+                      </div>
                       <Button
                         type="submit"
                         btnText={
@@ -274,7 +279,7 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
                     </div>
                   )}
                   <div className="flex justify-center my-20">
-                  {/* <hr /> */}
+                    {/* <hr /> */}
                     {/* Don’t have an account yet?{" "}
                     <button
                       onClick={onRegister}

@@ -74,7 +74,9 @@ function AppRoutes() {
   useEffect(() => {
     getCartCount();
     setTimeout(() => {
-      setLoginModal(true);
+      if (isLogin !== true) {
+        setLoginModal(true);
+      }
     }, 8000);
   }, [isLogin]);
 
