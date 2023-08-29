@@ -17,6 +17,7 @@ import { UserContext } from "./Context/UserContext";
 import UpdateProfile from "./Container/Pages/Dashboard/UpdateProfile";
 import OrderHistory from "./Container/Pages/Dashboard/OrderHistory";
 import PrivacyPolicy from "./Container/Pages/PrivacyPolicy";
+import TermsAndConditions from "./Container/Pages/TermsAndConditions";
 import WishList from "./Container/Pages/Wishlist/WishList";
 import ContactUs from "./Container/Pages/ContactUs";
 import SubCategoryPage from "./Container/Pages/Category/SubCategoryPage";
@@ -254,6 +255,14 @@ function AppRoutes() {
                   element={
                     <React.Suspense>
                       <PrivacyPolicy />
+                    </React.Suspense>
+                  }
+                />
+                <Route
+                  path="/terms-and-condition"
+                  element={
+                    <React.Suspense>
+                      <TermsAndConditions />
                     </React.Suspense>
                   }
                 />

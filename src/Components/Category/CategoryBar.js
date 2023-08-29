@@ -74,14 +74,14 @@ const CategoryBar = ({ data, loading }) => {
     >
       {loading && (
         <div className="hidden md:hidden lg:block xl:block bg-white">
-          <div className="flex flex-wrap justify-center gap-x-20 gap-y-2 xl:gap-[70px] error-message bg-transparent">
+          <div className="flex flex-wrap justify-center gap-x-20 gap-y-2 xl:gap-[70px] error-message bg-transparent mt-3">
             <Menu
               onClick={onClick}
               style={{
-                width: "100vw",
+                width: "3200px",
                 display: "flex",
                 justifyContent: "center",
-                gap: 10,
+                gap: 0,
                 backgroundColor: "transparent",
                 // margin: -2,
                 overflowY: "scroll",

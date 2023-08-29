@@ -37,28 +37,35 @@ const Footer = () => {
               <ul className="text-sm flex flex-col space-y-3">
                 <li className="flex items-baseline">
                   <Link to="/about-us">
-                    <p className="text-gray-100 inline-block w-full hover:text-[#027100]">
+                    <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">
                       About Us
                     </p>
                   </Link>
                 </li>
                 <li className="flex items-baseline">
                   <Link to="/contact-us">
-                    <p className="text-gray-100 inline-block w-full hover:text-[#027100]">
+                    <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">
                       Contact us
                     </p>
                   </Link>
                 </li>
                 <li className="flex items-baseline">
                   <Link to="/privacy-policy">
-                    <p className="text-gray-100 inline-block w-full hover:text-[#027100]">
+                    <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">
                       Privacy Policy
+                    </p>
+                  </Link>
+                </li>
+                <li className="flex items-baseline">
+                  <Link to="/terms-and-condition">
+                    <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">
+                      terms & conditions
                     </p>
                   </Link>
                 </li>
                 {/* <li className="flex items-baseline">
                   <Link to="/blog">
-                  <p className="text-gray-100 inline-block w-full hover:text-[#027100]">
+                  <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">
                     Blog
                   </p>
                   </Link>
@@ -80,14 +87,14 @@ const Footer = () => {
                   {isLogin ? (
                     <Link
                       to="/dashboard"
-                      className="text-gray-100 inline-block w-full hover:text-[#027100]"
+                      className="text-gray-100 inline-block w-full hover:text-[#FFE342]"
                     >
                       Dashboard
                     </Link>
                   ) : (
                     <div
                       onClick={() => setLoginModal(true)}
-                      className="text-gray-100 inline-block w-full hover:text-[#027100]"
+                      className="text-gray-100 inline-block w-full hover:text-[#FFE342]"
                     >
                       Dashboard
                     </div>
@@ -98,14 +105,14 @@ const Footer = () => {
                   {isLogin ? (
                     <Link
                       to="/recent-orders"
-                      className="text-gray-100 inline-block w-full hover:text-[#027100]"
+                      className="text-gray-100 inline-block w-full hover:text-[#FFE342]"
                     >
                       Recent Orders
                     </Link>
                   ) : (
                     <div
                       onClick={() => setLoginModal(true)}
-                      className="text-gray-100 inline-block w-full hover:text-[#027100]"
+                      className="text-gray-100 inline-block w-full hover:text-[#FFE342]"
                     >
                       Recent Orders
                     </div>

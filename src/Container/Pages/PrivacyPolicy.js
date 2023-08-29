@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { MdPrivacyTip } from "react-icons/md";
+import { Link } from "react-router-dom";
 
 const PrivacyPolicy = () => {
   useEffect(() => {
@@ -8,6 +8,7 @@ const PrivacyPolicy = () => {
 
   return (
     <>
+      {/* Privacy Policy */}
       <div className="my-10">
         <div className="flex flex-col max-w-5xl mx-auto overflow-hidden rounded">
           <img
@@ -18,148 +19,152 @@ const PrivacyPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl text-center">
-              Dorfee Policy:
+                Dorfee Privacy Policy:
               </p>
             </div>
             <div className="bg-white w-full flex flex-col gap-5">
               <div className="flex flex-col gap-1">
-                <p className="text-sm text-gray-600 font-semibold">
-                  At Dorfee.com, we highly value the trust you place in us
-                  and are committed to protecting your privacy and personal
-                  information. This Privacy Policy explains in detail how we
-                  collect, use, store, and safeguard your data when you interact
-                  with our website and make purchases from us. By using our
-                  website and providing your personal information, you consent
-                  to the practices described in this policy.
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  At Dorfee, we value your privacy and are committed to
+                  protecting your personal information. This Privacy Policy
+                  explains how we collect, use, disclose, and safeguard your
+                  data when you access and use our ecommerce website and
+                  services. By using Dorfee, you consent to the practices
+                  described in this policy.
                 </p>
                 <h1 className="font-bold font-serif">
-                  1. Information Collection and Usage:
+                  1. Information Collection:
                 </h1>
-                <p className="text-sm text-gray-600 font-semibold">
-                  a. Personal Information: When you create an account, place an
-                  order, or engage in any transaction with us, we collect
-                  various types of personal information necessary to process and
-                  fulfill your orders. This includes your name, email address,
-                  phone number, shipping address, and payment information. We
-                  use this information to facilitate smooth order processing,
-                  communicate with you about your orders, provide customer
-                  support, and keep you informed about our products, services,
-                  and promotions.
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  a. Personal Information: When you create an account or make a
+                  purchase on Dorfee, we may collect personal information such
+                  as your name, email address, shipping address, and payment
+                  details.
                 </p>
-                <p className="text-sm text-gray-600 font-semibold">
-                  b. Cookies and Similar Technologies: We use cookies, web
-                  beacons, and other similar technologies to gather information
-                  about your browsing behavior on our website. Cookies help us
-                  enhance your user experience by remembering your preferences,
-                  offering personalized product recommendations, and
-                  understanding how you interact with our site. You can manage
-                  your cookie preferences through your browser settings.{" "}
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  b. Usage Data: We automatically collect certain information
+                  about your device and how you interact with our website,
+                  including IP address, browser type, and pages visited.
                 </p>
-                <p className="text-sm text-gray-600 font-semibold">
-                  c. Log Data: Our servers automatically record certain
-                  information when you visit our website. This log data includes
-                  your IP address, browser type, referring/exit pages, date and
-                  time of your visit, and the pages you view. We use this
-                  information for analyzing user behavior, identifying trends,
-                  and improving the performance and functionality of our
-                  website.{" "}
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  c. Cookies and Similar Technologies: Dorfee uses cookies and
+                  similar technologies to enhance your browsing experience and
+                  analyze usage patterns. You can manage cookie preferences
+                  through your browser settings.{" "}
                 </p>
               </div>
               <div className="flex flex-col gap-1">
-                <h1 className="font-bold font-serif">2. Data Security:</h1>
-                <p className="text-sm text-gray-600 font-semibold">
-                  We take the security of your personal information seriously
-                  and implement appropriate technical and organizational
-                  measures to protect it from unauthorized access, disclosure,
-                  alteration, or destruction. Our website uses Secure Socket
-                  Layer (SSL) technology to encrypt data during transmission,
-                  and we regularly review and update our security practices to
-                  ensure your data is safe.
+                <h1 className="font-bold font-serif">2. Use of Information:</h1>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  a. Order Fulfillment: We use your personal information to
+                  process and fulfill your orders, deliver products, and provide
+                  customer support.
+                </p>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  b. Website Improvement: Usage data helps us understand how our
+                  website is used, enabling us to improve its performance,
+                  functionality, and user experience.{" "}
+                </p>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  c. Marketing Communication: With your consent, we may send you
+                  promotional emails or updates about our products, services,
+                  and special offers. You can opt-out of marketing
+                  communications at any time.{" "}
+                </p>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  d. Legal Compliance: We may use your information to comply
+                  with legal obligations and enforce our terms and conditions.{" "}
                 </p>
               </div>
               <div className="flex flex-col gap-1">
-                <h1 className="font-bold font-serif">
-                  3. Third-Party Services:
-                </h1>
-                <p className="text-sm text-gray-600 font-semibold">
-                  To provide you with a seamless shopping experience, we may
-                  engage reputable third-party service providers for certain
-                  operational functions, such as payment processing, shipping,
-                  analytics, and marketing. These service providers will have
-                  access to the personal information necessary to perform their
-                  tasks but are strictly prohibited from using it for any other
-                  purposes.
+                <h1 className="font-bold font-serif">3. Data Sharing : </h1>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  a. Third-Party Service Providers: We may share your
+                  information with trusted third-party service providers to
+                  assist us in operating our website and services (e.g., payment
+                  processors, shipping companies).
+                </p>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  b. Business Transfers: In the event of a merger, acquisition,
+                  or sale of Dorfee, your information may be transferred as part
+                  of the transaction.{" "}
+                </p>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  c. Legal Requirements: We may disclose your information if
+                  required by law or to protect our rights, safety, or the
+                  rights and safety of others.{" "}
                 </p>
               </div>
               <div className="flex flex-col gap-1">
-                <h1 className="font-bold font-serif">4. Children's Privacy:</h1>
-                <p className="text-sm text-gray-600 font-semibold">
-                Dorfee.com is not intended for children under the age of
-                  13, and we do not knowingly collect personal information from
-                  minors. If we become aware that we have inadvertently obtained
-                  data from a child, we will promptly delete it from our
-                  records.
+                <h1 className="font-bold font-serif">4. Data Security:</h1>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  a. Dorfee employs industry-standard security measures to
+                  protect your personal information from unauthorized access,
+                  alteration, or disclosure.
+                </p>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  b. While we take reasonable precautions, no data transmission
+                  over the internet is completely secure. We cannot guarantee
+                  the absolute security of your information.{" "}
                 </p>
               </div>
               <div className="flex flex-col gap-1">
-                <h1 className="font-bold font-serif">
-                  5. Your Choices and Rights:
-                </h1>
-                <p className="text-sm text-gray-600 font-semibold">
-                  You have the right to access, update, correct, or delete the
-                  personal information we hold about you. If you wish to
-                  exercise these rights or have any concerns about your data,
-                  please contact our customer support team. You also have the
-                  option to opt-out of receiving promotional communications from
-                  us by following the unsubscribe instructions provided in our
-                  emails.
-                </p>
-              </div>
-              <div className="flex flex-col gap-1">
-                <h1 className="font-bold font-serif">6. Data Retention:</h1>
-                <p className="text-sm text-gray-600 font-semibold">
-                  We will retain your personal information for as long as
-                  necessary to fulfill the purposes outlined in this policy,
-                  unless a longer retention period is required or permitted by
-                  law.
+                <h1 className="font-bold font-serif">5. Children's Privacy:</h1>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  Dorfee is not intended for use by children under the age of
+                  18. We do not knowingly collect personal information from
+                  individuals under 18 years old. If you are a parent or
+                  guardian and believe your child has provided us with their
+                  data, please contact us to have it removed.
                 </p>
               </div>
               <div className="flex flex-col gap-1">
                 <h1 className="font-bold font-serif">
-                  7. Updates to the Policy:
+                  6. Links to Third-Party Websites:
                 </h1>
-                <p className="text-sm text-gray-600 font-semibold">
-                  We may update this Privacy Policy periodically to reflect
-                  changes in our practices, technology, or legal requirements.
-                  Any significant updates will be communicated to you through
-                  prominent notices on our website or via email.
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  Our website may contain links to third-party sites. We are not
+                  responsible for the privacy practices or content of these
+                  sites. We encourage you to review the privacy policies of any
+                  external sites you visit.
+                </p>
+              </div>
+              <div className="flex flex-col gap-1">
+                <h1 className="font-bold font-serif">7. Your Rights:</h1>
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  You have the right to access, update, correct, and delete your
+                  personal information. You can exercise these rights by logging
+                  into your account or contacting us at [Contact Email/Phone].
+                  We will respond to your requests within a reasonable
+                  timeframe.
                 </p>
               </div>
               <div className="flex flex-col gap-1">
                 <h1 className="font-bold font-serif">
-                  8. International Data Transfers:
+                  8. Changes to Privacy Policy:
                 </h1>
-                <p className="text-sm text-gray-600 font-semibold">
-                  If you are accessing our website or services from outside the
-                  United States, please be aware that your personal information
-                  may be transferred to, processed, and stored in countries with
-                  different data protection laws. By using our services, you
-                  consent to the transfer of your data to countries outside your
-                  country of residence.
-                </p>
-                <p className="text-sm text-gray-600 font-semibold">
-                  If you have any questions or concerns about our Privacy Policy
-                  or the handling of your personal information, please do not
-                  hesitate to contact us. Your privacy is of utmost importance
-                  to us, and we are dedicated to ensuring your data is handled
-                  responsibly and in compliance with applicable data protection
-                  laws.
+                <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
+                  We may update this Privacy Policy from time to time to reflect
+                  changes in our practices or for other operational, legal, or
+                  regulatory reasons. The revised policy will be effective
+                  immediately upon posting on our website.
                 </p>
               </div>
+              <p className="text-sm text-[#027100] font-semibold">
+                If you have any questions or concerns regarding our Privacy
+                Policy, please contact us at{" "}
+                <Link
+                  to="mailto:contact@dorfee.com"
+                  className="underline italic text-red-900"
+                >
+                  contact@dorfee.com
+                </Link>
+              </p>
             </div>
           </div>
         </div>
       </div>
+      {/* Product Warranty Policy */}
       <div className="my-10">
         <div className="flex flex-col max-w-5xl mx-auto overflow-hidden rounded">
           <img
@@ -170,7 +175,7 @@ const PrivacyPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl text-center">
-              Dorfee Product Warranty Policy:
+                Dorfee Product Warranty Policy:
               </p>
             </div>
             <div className="">
@@ -269,8 +274,8 @@ const PrivacyPolicy = () => {
                 <div className="flex flex-col gap-1">
                   <h1 className="font-bold font-serif">6. Exclusions:</h1>
                   <p className="text-sm text-gray-600 font-semibold">
-                    To the extent permitted by law, Dorfee.com disclaims
-                    all other warranties, expressed or implied, including any
+                    To the extent permitted by law, Dorfee.com disclaims all
+                    other warranties, expressed or implied, including any
                     warranty of merchantability or fitness for a particular
                     purpose. Our liability is limited to the repair or
                     replacement of defective products as outlined in this
@@ -293,9 +298,8 @@ const PrivacyPolicy = () => {
                     claim, please contact our customer support team. We are
                     dedicated to providing you with outstanding service and
                     ensuring your satisfaction with our products. Your trust in
-                    Dorfee.com is of utmost importance to us, and we are
-                    here to support you throughout your ownership of our
-                    furniture.
+                    Dorfee.com is of utmost importance to us, and we are here to
+                    support you throughout your ownership of our furniture.
                   </p>
                 </div>
               </div>
@@ -303,6 +307,7 @@ const PrivacyPolicy = () => {
           </div>
         </div>
       </div>
+      {/* Dorfee Return And Refund Policy */}
       <div className="my-10">
         <div className="flex flex-col max-w-5xl mx-auto overflow-hidden rounded">
           <img
@@ -313,14 +318,14 @@ const PrivacyPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl">
-              Dorfee Return and Refund Policy:
+                Dorfee Return and Refund Policy:
               </p>
             </div>
             <div className="bg-white p-5 w-full flex flex-col gap-5">
               <div className="flex flex-col gap-1">
                 <p className="text-sm text-gray-600 font-semibold">
-                  At Dorfee.com, we want you to be completely satisfied
-                  with your furniture purchase. We understand that sometimes a
+                  At Dorfee.com, we want you to be completely satisfied with
+                  your furniture purchase. We understand that sometimes a
                   product may not meet your expectations or may arrive with an
                   issue. To ensure a hassle-free shopping experience, we have a
                   transparent and customer-friendly Return and Refund Policy.

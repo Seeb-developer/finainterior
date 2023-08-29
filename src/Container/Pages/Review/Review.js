@@ -188,7 +188,7 @@ const Review = ({ slug }) => {
                 </div>
                 <div>
                   <h1 className="text-7xl text-center">
-                    {AverageRating ? AverageRating.avg : 0}
+                    {AverageRating ? parseInt(AverageRating.avg) : 0}
                   </h1>
                   <ReactStars
                     value={AverageRating ? parseInt(AverageRating.avg) : 0}
@@ -270,7 +270,7 @@ const Review = ({ slug }) => {
               >
                 <MdOutlineRateReview />
                 More customer review (
-                {customerReviews ? parseInt(customerReviews.length) - 3 : 0})
+                {customerReviews ? parseInt(customerReviews.length) : 0})
                 <BsArrowRight />
               </button>
             </div>

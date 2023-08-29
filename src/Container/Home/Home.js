@@ -164,7 +164,7 @@ const Home = () => {
       />
       <RecentlyVisited />
       <CategoryFooter />
-      <RecentlyVisited2 ProductsPerView={10} />
+      {isLogin === true ? <RecentlyVisited2 ProductsPerView={10} /> : false}
     </Container>
   );
 };
