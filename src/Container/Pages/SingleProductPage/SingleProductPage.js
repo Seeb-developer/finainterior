@@ -335,6 +335,17 @@ const SingleProductPage = () => {
                             className="object-cover cursor-pointer max-w-[360px] max-h-[360px] md:max-w-[580px] md:max-h-[580px] lg:max-w-[580px] lg:max-h-[580px] xl:max-w-[580px] xl:max-h-[580px] absolute left-[50%] top-[50%] transform translate-x-[-50%] translate-y-[-50%]"
                             onClick={() => setImagePreviewOpen(true)}
                           />
+                          {/* <div>
+                            <iframe
+                              width="100%"
+                              height="315"
+                              src="https://www.youtube.com/embed/onIeIeYRjNU?si=F95pOo0bamnDxuvu"
+                              title="YouTube video player"
+                              frameborder="0"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                              allowfullscreen
+                            ></iframe>
+                          </div> */}
                         </SwiperSlide>
                       ))}
                     </Swiper>
@@ -359,8 +370,7 @@ const SingleProductPage = () => {
                             <img
                               src={`${process.env.REACT_APP_HAPS_MEDIA_BASE_URL}${image.path_128x128}`}
                               alt=""
-                              className={`p-0.5                           
-                           cursor-pointer max-w-[85px] max-h-[85px] md:max-w-[100px] md:max-h-[100px] absolute left-[50%] top-[50%] transform translate-x-[-50%] translate-y-[-50%]
+                              className={`p-0.5 cursor-pointer max-w-[85px] max-h-[85px] md:max-w-[100px] md:max-h-[100px] absolute left-[50%] top-[50%] transform translate-x-[-50%] translate-y-[-50%]
                           `}
                             />
                           </div>

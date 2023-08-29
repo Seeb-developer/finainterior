@@ -4,7 +4,7 @@ import MobileCarousal from "./MobileCarousal";
 
 const CategoryPageCarousal = ({ SubCategoryBanners, SkeletonLoad }) => {
   return (
-    <div>
+    <div className="error-message">
       <div className="hidden md:block lg:block xl:block mt-1">
         <div className="flex justify-center gap-3 px-3 md:px-20 lg:px-20 xl:px-10">
           <Carousal
