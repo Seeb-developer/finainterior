@@ -57,9 +57,16 @@ const Footer = () => {
                   </Link>
                 </li>
                 <li className="flex items-baseline">
+                  <Link to="/shipping-policy">
+                    <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">
+                      Shipping Policy
+                    </p>
+                  </Link>
+                </li>
+                <li className="flex items-baseline">
                   <Link to="/terms-and-condition">
                     <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">
-                      terms & conditions
+                      Terms & Conditions
                     </p>
                   </Link>
                 </li>

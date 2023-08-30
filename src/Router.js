@@ -29,6 +29,7 @@ import TrackOrder from "./Container/Home/TrackOrder";
 import Login from "./Container/Pages/Auth/Login";
 import Register from "./Container/Pages/Auth/Register";
 import OurCatlogue from "./Container/Home/Catlog/OurCatlogue";
+import ShippingPolicy from "./Container/Pages/ShippingPolicy";
 
 function AppRoutes() {
   const [isLogin, setIsLogin] = useState(
@@ -263,6 +264,14 @@ function AppRoutes() {
                   element={
                     <React.Suspense>
                       <TermsAndConditions />
+                    </React.Suspense>
+                  }
+                />
+                <Route
+                  path="/shipping-policy"
+                  element={
+                    <React.Suspense>
+                      <ShippingPolicy />
                     </React.Suspense>
                   }
                 />
