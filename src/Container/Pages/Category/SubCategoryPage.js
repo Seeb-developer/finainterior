@@ -5,6 +5,7 @@ import BestDeal2 from "../../Home/BestDeal/BestDeal2";
 import CategoryPageCarousal from "../../../Components/Carousal/CategoryPageCarousal";
 import Heading from "../../../Components/Heading/Heading";
 import Container from "../../Container";
+import TopBargains from "../../Home/BestDeal/TopBargains";
 
 const SubCategoryPage = () => {
   let { slug } = useParams();
