@@ -23,6 +23,7 @@ const SubCategoryPage = () => {
   );
 
   const [SubCategoryData, setSubCategoryData] = useState("");
+  const [SelectedSubCategoryData, setSelectedSubCategoryData] = useState([]);
   const [Banners, setBanners] = useState([]);
 
   const getSubCategoryPageData = async () => {
@@ -42,6 +43,7 @@ const SubCategoryPage = () => {
         // console.log(result);
         if (result.status === 200) {
           setSubCategoryData(result);
+          setSelectedSubCategoryData(result.HomeZone_Sub_Category[0].slug);
           setBanners(result.Banners);
           getBestDeals(result.Data.id);
           setSkeletonLoad(false);
@@ -79,6 +81,12 @@ const SubCategoryPage = () => {
     getSubCategoryPageData();
   }, [key]);
 
+  // const capitalizedText =
+  //   SelectedSubCategoryData &&
+  //   SelectedSubCategoryData.split("-")
+  //     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+  //     .join(" ");
+
   return (
     <Container>
       <CategoryPageCarousal
@@ -90,9 +98,25 @@ const SubCategoryPage = () => {
         <Heading spanHeading={SubCategoryData && SubCategoryData.Data.slug} />
         <SubCategoryCards
           data={SubCategoryData.HomeZone_Sub_Category}
+          SelectedSubCategoryData={SelectedSubCategoryData}
+          setSelectedSubCategoryData={setSelectedSubCategoryData}
           skeletonArray={skeletonArray}
           SkeletonLoad={SkeletonLoad}
           className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-x-[30px] md:gap-x-[50px] lg:gap-x-[100px] xl:gap-x-[100px] gap-y-4 cursor-pointer"
+        />
+      </div>
+      <div className="p-2">
+        <p className="text-xl md:text-2xl lg:text-3xl font-extrabold text-gray-800">
+          {slug
+            .split("-")
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(" ")}
+        </p>
+        <hr className="my-2" />
+        <TopBargains
+          bestDealData={BestDealData}
+          skeletonForBestDealArray={skeletonForBestDealArray}
+          SkeletonLoad={SkeletonLoad}
         />
       </div>
       <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20" />

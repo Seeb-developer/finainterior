@@ -45,6 +45,10 @@ const TrackOrder = () => {
         .then((result) => {
           // console.log(result);
           if (result.status === 200) {
+            const targetDiv = document.getElementById("scroll-here");
+            if (targetDiv) {
+              targetDiv.scrollIntoView({ behavior: "smooth" });
+            }
             setOrderDetails(result);
             setOrderTimeline(result.order.timeline);
             setCurrent(result.order.timeline.length - 1);
@@ -98,7 +102,7 @@ const TrackOrder = () => {
         <Heading spanHeading="Track Your Odrer" />
       </div>
       {/* <hr /> */}
-      <div className="mt-2 flex flex-col md:flex-col lg:flex-row items-center gap-2">
+      <div className="mt-2 flex flex-col md:flex-col lg:flex-row items-center gap-2 mx-2">
         <div className="w-full md:w-full lg:w-[50%] flex justify-center">
           <img src="/track.jpg" />
         </div>
@@ -115,12 +119,12 @@ const TrackOrder = () => {
           )}
           <div>
             <label
-              for="input-group-1"
-              class="block mb-2 text-sm font-semibold tracking-wider text-gray-900"
+              htmlFor="input-group-1"
+              className="block mb-2 text-sm font-semibold tracking-wider text-gray-900"
             >
               Tarck Your Order
             </label>
-            <div className="relative mb-6">
+            <div className="relative">
               <div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
                 <BsTruck className="text-[#000]" size={25} />
               </div>
@@ -132,8 +136,12 @@ const TrackOrder = () => {
                 onChange={(e) => setOrderID(e.target.value)}
               />
             </div>
+            <p className="text-xs mt-1 font-[600] text-gray-600 tracking-widest">
+              Enter your order ID. So we can track your order details.{" "}
+              <span className="text-[#027100]">(e.g - DOR2023...)</span>
+            </p>
             <button
-              className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+              className="p-2 mt-5 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
               onClick={getAllOrderDetails}
             >
               {isLoading ? (
@@ -147,7 +155,7 @@ const TrackOrder = () => {
           </div>
         </div>
       </div>
-      <div className="mt-5">
+      <div className="mt-5 mx-2" id="scroll-here">
         <h1 className="text-xl md:text-2xl font-extrabold text-gray-800 my-5">
           Order Details :
         </h1>
@@ -300,7 +308,10 @@ const TrackOrder = () => {
                       OrderDetails.product.map((el, i) => {
                         return (
                           <div className="flex gap-4" key={i}>
-                            <Link to={`/single-product/${el.id}`} target="_blank">
+                            <Link
+                              to={`/single-product/${el.id}`}
+                              target="_blank"
+                            >
                               <img
                                 src={
                                   process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
