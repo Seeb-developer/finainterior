@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import ProductListingCard from "../../../Components/Product/ProductListingCard";
 import Loader from "../../../Components/Loader/Loader";
-import { Modal, message } from "antd";
+import { Empty, Modal, message } from "antd";
 import CategoryPaginaton from "./CategoryPaginaton";
 import Filter from "./Filter";
 import MobileFilter from "./MobileFilter";
@@ -324,19 +324,27 @@ const SingleCategoryPage = () => {
               </div>
             </div>
             <hr className="border-t border-gray-500 block my-1 md:my-3 mx-3" />
-            <ProductListingCard
-              ProductCardData={ProductCardData}
-              handleDeleteWishlist={handleDeleteWishlist}
-              handleHeartClick={handleHeartClick}
-              categorySlug={slug}
-              skeletonArray={skeletonArray}
-              SkeletonLoad={SkeletonLoad}
-            />
-            <CategoryPaginaton
-              pageNumber={pageNumber}
-              totalPages={totalPages}
-              handlePageChange={handlePageChange}
-            />
+            {ProductCardData && ProductCardData.length > 0 ? (
+              <>
+                <ProductListingCard
+                  ProductCardData={ProductCardData}
+                  handleDeleteWishlist={handleDeleteWishlist}
+                  handleHeartClick={handleHeartClick}
+                  categorySlug={slug}
+                  skeletonArray={skeletonArray}
+                  SkeletonLoad={SkeletonLoad}
+                />
+                <CategoryPaginaton
+                  pageNumber={pageNumber}
+                  totalPages={totalPages}
+                  handlePageChange={handlePageChange}
+                />
+              </>
+            ) : (
+              <div className="flex justify-center my-20 md:my-40 lg:my-80">
+                <Empty />
+              </div>
+            )}
           </div>
           {/* <div className="h-1/2 border-l border-gray-500 my-10" /> */}
         </div>

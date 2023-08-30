@@ -212,10 +212,10 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
             >
               arrange free
             </Link> */}
-            <Link to="/" className="relative md:absolute lg:absolute top-2">
+            <Link to="/" className="relative md:absolute lg:absolute top-1">
               <img
                 src="/green-logo.png"
-                className="w-[150px] h-[56px] md:w-48 md:h-20"
+                className="w-[150px] h-[56px] md:w-40 md:h-[60px]"
               />
             </Link>
           </div>

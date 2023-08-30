@@ -163,7 +163,7 @@ const Home = () => {
         SkeletonLoad={SkeletonLoad}
       />
       <RecentlyVisited />
-      <CategoryFooter />
+      <CategoryFooter Category={data} />
       {isLogin === true ? <RecentlyVisited2 ProductsPerView={10} /> : false}
     </Container>
   );

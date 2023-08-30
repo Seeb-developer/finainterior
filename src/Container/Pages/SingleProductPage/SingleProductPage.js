@@ -389,6 +389,7 @@ const SingleProductPage = () => {
                       (by {el.brand_name})
                     </p>
                     <Link
+                    target="_blank"
                       to={`/vendor-store/${el.brand_slug}`}
                       className="text-xs underline text-gray-500 tracking-wider"
                     >

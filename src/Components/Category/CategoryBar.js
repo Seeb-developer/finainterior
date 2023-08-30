@@ -44,7 +44,7 @@ const CategoryBar = ({ data, loading }) => {
           className="capitalize text-sm tracking-wider font-semibold text-black cursor-pointer hover:text-black"
           key={i}
         >
-          <p className="transition-all ease-in-out duration-500 border border-transparent hover:bg-gray-200 p-1.5 m-1.5 rounded-md text-black hover:text-[#000]">
+          <p className="transition-all ease-in-out duration-500 border border-transparent hover:bg-gray-200 p-1 m-1 rounded-md text-black hover:text-[#000]">
             {el.title
               .toLowerCase()
               .split(" ")
@@ -74,7 +74,7 @@ const CategoryBar = ({ data, loading }) => {
     >
       {loading && (
         <div className="hidden md:hidden lg:block xl:block bg-white">
-          <div className="flex flex-wrap justify-center gap-x-20 gap-y-2 xl:gap-[70px] error-message bg-transparent mt-3">
+          <div className="flex flex-wrap justify-center gap-x-20 gap-y-2 xl:gap-[70px] error-message bg-transparent">
             <Menu
               onClick={onClick}
               style={{
@@ -83,7 +83,7 @@ const CategoryBar = ({ data, loading }) => {
                 justifyContent: "center",
                 gap: 0,
                 backgroundColor: "transparent",
-                // margin: -2,
+                margin: -2,
                 overflowY: "scroll",
                 msOverflowY: "hidden",
               }}

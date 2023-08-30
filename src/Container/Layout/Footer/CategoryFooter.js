@@ -3,143 +3,33 @@ import Container from "../../Container";
 import Heading from "../../../Components/Heading/Heading";
 import { Link } from "react-router-dom";
 
-const CategoryFooter = () => {
-  const [Category, setCategory] = useState([]);
+const CategoryFooter = ({ Category }) => {
+  // const [Category, setCategory] = useState([]);
 
-  const getOurProducts = async () => {
-    var requestOptions = {
-      method: "GET",
-      redirect: "follow",
-    };
+  // const getOurProducts = async () => {
+  //   var requestOptions = {
+  //     method: "GET",
+  //     redirect: "follow",
+  //   };
 
-    await fetch(
-      "https://main-backend.hapspro.com/admin/getHomeZoneAppliances",
-      requestOptions
-    )
-      .then((response) => response.json())
-      .then((result) => {
-        console.log(result);
-        setCategory(result.data);
-      })
-      .catch((error) => console.log("error", error));
-  };
+  //   await fetch(
+  //     "https://main-backend.hapspro.com/admin/getHomeZoneAppliances",
+  //     requestOptions
+  //   )
+  //     .then((response) => response.json())
+  //     .then((result) => {
+  //       console.log(result);
+  //       setCategory(result.data);
+  //     })
+  //     .catch((error) => console.log("error", error));
+  // };
 
-  useEffect(() => {
-    getOurProducts();
-  }, []);
+  // useEffect(() => {
+  //   getOurProducts();
+  // }, []);
 
   return (
     <div className="my-10">
-      {/* <footer className="bg-white dark:bg-gray-900">
-        <div className="mx-auto w-full">
-          <div className="grid grid-cols-2 gap-8 py-6 px-4 lg:py-8 md:grid-cols-4">
-            <div>
-              <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
-                Company
-              </h2>
-              <ul className="text-gray-500 dark:text-gray-400 font-medium">
-                <li className="mb-4">
-                  <a href="/" className=" hover:underline">
-                    About
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Careers
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Brand Center
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Blog
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
-                Help center
-              </h2>
-              <ul className="text-gray-500 dark:text-gray-400 font-medium">
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Discord Server
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Twitter
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Facebook
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Contact Us
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
-                Legal
-              </h2>
-              <ul className="text-gray-500 dark:text-gray-400 font-medium">
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Privacy Policy
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Licensing
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Terms &amp; Conditions
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
-                Download
-              </h2>
-              <ul className="text-gray-500 dark:text-gray-400 font-medium">
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    iOS
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Android
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    Windows
-                  </a>
-                </li>
-                <li className="mb-4">
-                  <a href="/" className="hover:underline">
-                    MacOS
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </footer> */}
-      {/* <Heading spanHeading={"Our Products"} /> */}
       <h1 className="text-4xl font-bold text-center">Our Products</h1>
       {Category &&
         Category.map((el, i) => {
@@ -165,7 +55,7 @@ const CategoryFooter = () => {
                           subCat.image
                         }
                         alt="Not Avialable"
-                        className={`rounded-xl transition-transform duration-700 hover:scale-105 w-[110px] h-[110px] md:w-[140px] md:h-[140px] object-contain bg-gray-200`}
+                        className={`rounded-xl transition-transform duration-700 hover:scale-105 w-[110px] h-[110px] md:w-[140px] md:h-[140px] object-contain`}
                       />
                       <p className="font-bold text-center pt-0 md:pt-1 text-xs md:text-md lg:text-md xl:text-md">
                         {subCat.title === null ? "" : subCat.title}
