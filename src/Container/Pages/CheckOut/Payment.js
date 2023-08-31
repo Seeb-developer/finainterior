@@ -4,7 +4,6 @@ import { IoReturnUpBackOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import { LoadingOutlined } from "@ant-design/icons";
 import { Spin } from "antd";
-import RecentlyVisited2 from "../../Home/RecentlyVisited/RecentlyVisited2";
 
 const antIcon = (
   <LoadingOutlined
@@ -49,23 +48,20 @@ const Payment = ({ AddressId, address, CouponValue }) => {
     };
 
     await fetch(
-      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "payment/make",
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "payment/razorpay-initiate",
       requestOptions
     )
       .then((response) => response.json())
       .then((result) => {
-        // console.log(result);
         if (result.status === 200) {
-          // setOrderID(result.razorpay_order.razorpay_order_id);
           const options = {
-            key: "rzp_test_x1txud4JuUUSel",
+            key: "rzp_test_eTfaszfoCN5VRr",
             amount: "50000",
             currency: "INR",
-            name: "Haps Pro", //your business name
+            name: "Dorfee",
             description: "Test Transaction",
-            image: "/logo.png",
-            order_id: result.razorpay_order.razorpay_order_id, //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
-            // callback_url: "localhost:3000/success",
+            image: "/green-logo.png",
+            order_id: result.order_id,
             redirect: true,
             callback_url: "https://backend.hapspro.com/payment/verify",
             handler: function (response) {
@@ -88,10 +84,6 @@ const Payment = ({ AddressId, address, CouponValue }) => {
       .catch((error) => console.log("error", error));
 
     console.log(response);
-
-    // setTimeout(() => {
-    //   setIsLoading(false);
-    // }, 8000);
   };
 
   const handleCreateOrder = async () => {
