@@ -2,15 +2,40 @@ import React, { useEffect, useState } from "react";
 import Dashboard from "./Dashboard";
 import { useNavigate } from "react-router-dom";
 import InputArea from "../CheckOut/InputArea";
+import { message } from "antd";
+import SyncLoader from "react-spinners/SyncLoader";
+
+const override = {
+  display: "flex",
+  justifyContent: "center",
+  margin: "0 auto",
+  borderColor: "red",
+};
 
 const UpdateProfile = () => {
   let Navigate = useNavigate();
 
+  const [messageApi, contextHolder] = message.useMessage();
+  const success = () => {
+    messageApi.open({
+      type: "success",
+      content: "Profile Update Succesfully",
+    });
+  };
+
   const [CustomerData, setCustomerData] = useState([]);
+  const [loading, setloading] = useState(true);
 
   const getCustomerData = async () => {
+    setloading(true);
+    var myHeaders = new Headers();
+    myHeaders.append(
+      "Authorization",
+      `Bearer ${localStorage.getItem("token")}`
+    );
     var requestOptions = {
       method: "GET",
+      headers: myHeaders,
       redirect: "follow",
     };
 
@@ -22,10 +47,13 @@ const UpdateProfile = () => {
       .then((response) => response.json())
       .then((result) => {
         console.log(result);
-        setCustomerData(result.data);
-        setName(result.data[0]["name"]);
-        setEmail(result.data[0]["email"]);
-        setContact(result.data[0]["mobile_no"]);
+        if (result.status === 200) {
+          setCustomerData(result.data);
+          setName(result.data[0]["name"]);
+          setEmail(result.data[0]["email"]);
+          setContact(result.data[0]["mobile_no"]);
+          setloading(false);
+        }
       })
       .catch((error) => console.log("error", error));
   };
@@ -57,6 +85,10 @@ const UpdateProfile = () => {
     } else {
       var myHeaders = new Headers();
       myHeaders.append("Content-Type", "application/json");
+      myHeaders.append(
+        "Authorization",
+        `Bearer ${localStorage.getItem("token")}`
+      );
 
       var raw = JSON.stringify({
         name: name,
@@ -79,7 +111,7 @@ const UpdateProfile = () => {
         .then((response) => response.json())
         .then((result) => {
           console.log(result);
-          Navigate("/dashboard");
+          success();
         })
         .catch((error) => console.log("error", error));
     }
@@ -87,6 +119,7 @@ const UpdateProfile = () => {
 
   return (
     <Dashboard>
+      {contextHolder}
       <div className="max-w-screen-2xl">
         <div className="">
           <div className="">
@@ -98,6 +131,21 @@ const UpdateProfile = () => {
           </div>
         </div>
         <hr className="border border-black" />
+        {loading && (
+          <div className="my-5 flex items-center gap-4">
+            <SyncLoader
+              color={"#027100"}
+              loading={true}
+              // cssOverride={override}
+              size={5}
+              aria-label="Loading Spinner"
+              data-testid="loader"
+            />
+            <p className="text-sm font-semibold tracking-wide text-[#027100]">
+              Fetching your details...
+            </p>
+          </div>
+        )}
         <form className="mx-2 md:mx-2 lg:mx-20 xl:mx-20 mt-10">
           <div className="lg:mt-6 mt-4 bg-white">
             <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 gap-6">

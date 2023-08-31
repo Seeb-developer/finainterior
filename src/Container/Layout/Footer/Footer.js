@@ -126,7 +126,7 @@ const Footer = () => {
                   )}
                 </li>
                 <li className="flex items-baseline">
-                  <Link to="/shipping-policy">
+                  <Link to="/blogs">
                     <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">
                       Blogs
                     </p>

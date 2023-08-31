@@ -30,6 +30,8 @@ import Login from "./Container/Pages/Auth/Login";
 import Register from "./Container/Pages/Auth/Register";
 import OurCatlogue from "./Container/Home/Catlog/OurCatlogue";
 import ShippingPolicy from "./Container/Pages/ShippingPolicy";
+import BlogListing from "./Container/Pages/Blog/BlogListing";
+import BlogDetailing from "./Container/Pages/Blog/BlogDetailing";
 
 function AppRoutes() {
   const [isLogin, setIsLogin] = useState(
@@ -272,6 +274,22 @@ function AppRoutes() {
                   element={
                     <React.Suspense>
                       <ShippingPolicy />
+                    </React.Suspense>
+                  }
+                />
+                <Route
+                  path="/blogs"
+                  element={
+                    <React.Suspense>
+                      <BlogListing />
+                    </React.Suspense>
+                  }
+                />
+                <Route
+                  path="/blog-detailing-page/:slug"
+                  element={
+                    <React.Suspense>
+                      <BlogDetailing />
                     </React.Suspense>
                   }
                 />
