@@ -62,6 +62,7 @@ const SingleProductPage = () => {
 
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [CategorySlug, setCategorySlug] = useState("");
   useEffect(() => {
     document.body.classList.toggle("overflow-hidden", loading);
 
@@ -96,6 +97,7 @@ const SingleProductPage = () => {
         console.log(result);
         if (result.status === 200) {
           setProductDetails(result.data);
+          setCategorySlug(result.data[0].category_slug);
           // setLoading(false);
         } else {
           // setLoading(false);
@@ -389,7 +391,7 @@ const SingleProductPage = () => {
                       (by {el.brand_name})
                     </p>
                     <Link
-                    target="_blank"
+                      target="_blank"
                       to={`/vendor-store/${el.brand_slug}`}
                       className="text-xs underline text-gray-500 tracking-wider"
                     >
@@ -678,7 +680,7 @@ const SingleProductPage = () => {
             );
           })}
           <DetailTabs productDetails={productDetails} />
-          <SimilarProducts slug={slug} />
+          <SimilarProducts slug={CategorySlug} />
           <div className="">
             <Review slug={slug} />
           </div>

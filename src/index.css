@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300&family=Source+Serif+4:opsz,wght@8..60,500&display=swap');
+.prompt-font {
+  font-family: 'Prompt', sans-serif;
+}
 
 body,
 html {
@@ -385,11 +389,9 @@ html {
   }
 }
 
-
-
 .swiper-button-next,
 .swiper-button-prev {
-  color: #000 !important;
+  color: #027100 !important;
   /* Replace with your desired color */
 }
 
@@ -434,7 +436,6 @@ html {
 }
 
 @keyframes bounce {
-
   0%,
   100% {
     transform: translateY(-25%);

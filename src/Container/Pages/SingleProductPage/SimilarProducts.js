@@ -13,7 +13,7 @@ import { Divider, Skeleton } from "antd";
 import Heart from "react-heart";
 import { AiFillStar } from "react-icons/ai";
 import { GiSofa } from "react-icons/gi";
-import "./SingleProductPage.css"
+import "./SingleProductPage.css";
 
 const CardData = [
   {
@@ -134,7 +134,7 @@ const TopSellingCard = ({ slug }) => {
 
     fetch(
       process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-        `product/getSimillarProducts/3-seater-sofa`,
+        `product/getSimillarProducts/${slug}`,
       requestOptions
     )
       .then((response) => response.json())

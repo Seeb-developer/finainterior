@@ -9,12 +9,11 @@ import { Link } from "react-router-dom";
 import { SwiperSlide } from "swiper/react";
 import { Swiper } from "swiper/react";
 
-// Import Swiper styles
 import "swiper/css";
-import "swiper/css/pagination";
+import "swiper/css/navigation";
 
 // import required modules
-import { Pagination } from "swiper/modules";
+import { Navigation } from "swiper/modules";
 
 const CategoryCards = ({
   className,
@@ -23,11 +22,12 @@ const CategoryCards = ({
   SkeletonLoad,
   SelectedSubCategoryData,
   setSelectedSubCategoryData,
+  getAllProducts,
 }) => {
   return (
-    <div className="flex justify-center items-center gap-10 my-5">
+    <div className="flex justify-center items-center gap-10 ">
       {SkeletonLoad ? (
-        <div className={`${className}`}>
+        <div className={`${className} my-10`}>
           {skeletonArray.map((index) => (
             <div key={index} className="flex justify-center relative">
               <Skeleton.Avatar
@@ -46,66 +46,75 @@ const CategoryCards = ({
         <Swiper
           // slidesPerView={3}
           // spaceBetween={30}
-          pagination={{
-            clickable: true,
-          }}
-          modules={[Pagination]}
+          navigation={true}
+          modules={[Navigation]}
           className="mySwiper"
           breakpoints={{
             350: {
-              slidesPerView: 2,
+              slidesPerView: data.length <= 2 ? data.length : 2,
               spaceBetween: 20,
             },
             640: {
-              slidesPerView: 2,
+              slidesPerView: data.length <= 2 ? data.length : 2,
               spaceBetween: 20,
             },
             768: {
-              slidesPerView: 4,
-              spaceBetween: 40,
+              slidesPerView: 3,
+              spaceBetween: 30,
             },
             1804: {
-              slidesPerView: data.length <= 8 ? data.length : 8,
+              slidesPerView: data.length <= 6 ? data.length : 6,
               spaceBetween: 30,
             },
           }}
         >
           {data.map((el, i) => (
-            <SwiperSlide key={i}>
-              <div className="flex flex-col justify-center">
-                <Link target="_blank" to={`/category/${el.slug}`} className="">
-                  <div className="flex flex-col justify-center">
-                    <button
-                      onClick={() => setSelectedSubCategoryData(el.slug)}
-                      className={`${
-                        SelectedSubCategoryData === el.slug
-                          ? "border border-[#027100] rounded-full bg-[#027100] transition-transform duration-700"
-                          : ""
-                      } relative flex justify-center`}
-                    >
+            <SwiperSlide
+              key={i}
+              className="w-1/2 bg-[#FFE342] rounded-lg my-8 mx-2"
+            >
+              <div className="flex flex-col justify-center my-2">
+                {/* <Link target="_blank" to={`/category/${el.slug}`} className=""> */}
+                <div className="flex flex-col justify-center">
+                  <div className={`flex justify-center`}>
+                    <div className="relative cursor-pointer">
                       <img
                         src={
                           process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.image
                         }
                         alt="Not Available"
-                        className={`rounded-[100%] transition-transform duration-700  w-[160px] h-[160px]`}
+                        onClick={() => getAllProducts(el.slug)}
+                        className={`rounded-[100%] transition-transform ease-in-out duration-700 w-[120px] h-[120px] ${
+                          SelectedSubCategoryData === el.slug
+                            ? "border-8 border-[#027100] rounded-full transition-all ease-in-out error-message duration-700 flex"
+                            : ""
+                        }`}
                       />
-                    </button>
-                    <figcaption className="font-bold text-center pt-1 text-xs md:text-md lg:text-md xl:text-md">
-                      {el.title === null ? "" : el.title}
-                    </figcaption>
+                      <div
+                        className={`absolute top-2 right-4 ${
+                          SelectedSubCategoryData === el.slug
+                            ? "block"
+                            : "hidden"
+                        }`}
+                      >
+                        <ImCheckboxChecked
+                          size={24}
+                          className="bg-[#027100] text-[#ffe342] rounded-full border-2 border-[#027100]"
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <div
-                    className={`absolute top-2 right-4 ${
-                      SelectedSubCategoryData === el.slug ? "block" : "hidden"
-                    }`}
+                  <figcaption
+                    className={`${
+                      SelectedSubCategoryData === el.slug
+                        ? "text-[#027100]"
+                        : "text-[#000]"
+                    } font-bold text-center pt-1 text-xs md:text-base lg:text-base xl:text-base`}
                   >
-                    <ImCheckboxChecked
-                      size={24}
-                      className="bg-[#027100] text-[#ffe342] rounded-md border border-[#027100]"
-                    />
-                  </div>
-                </Link>
+                    {el.title === null ? "" : el.title}
+                  </figcaption>
+                </div>
+                {/* </Link> */}
               </div>
             </SwiperSlide>
           ))}

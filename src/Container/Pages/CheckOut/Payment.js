@@ -63,7 +63,8 @@ const Payment = ({ AddressId, address, CouponValue }) => {
             image: "/green-logo.png",
             order_id: result.order_id,
             redirect: true,
-            callback_url: "https://backend.hapspro.com/payment/verify",
+            callback_url: "https://main-backend.hapspro.com/payment/verify",
+            
             handler: function (response) {
               console.log(response);
             },

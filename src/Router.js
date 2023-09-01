@@ -32,6 +32,7 @@ import OurCatlogue from "./Container/Home/Catlog/OurCatlogue";
 import ShippingPolicy from "./Container/Pages/ShippingPolicy";
 import BlogListing from "./Container/Pages/Blog/BlogListing";
 import BlogDetailing from "./Container/Pages/Blog/BlogDetailing";
+import PaymentVerification from "./Container/Pages/CheckOut/PaymentVerification";
 
 function AppRoutes() {
   const [isLogin, setIsLogin] = useState(
@@ -162,6 +163,14 @@ function AppRoutes() {
                   element={
                     <React.Suspense>
                       <CheckOut />
+                    </React.Suspense>
+                  }
+                />
+                <Route
+                  path="/payment-verify"
+                  element={
+                    <React.Suspense>
+                      <PaymentVerification />
                     </React.Suspense>
                   }
                 />

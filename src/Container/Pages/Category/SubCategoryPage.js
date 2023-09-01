@@ -6,6 +6,8 @@ import CategoryPageCarousal from "../../../Components/Carousal/CategoryPageCarou
 import Heading from "../../../Components/Heading/Heading";
 import Container from "../../Container";
 import TopBargains from "../../Home/BestDeal/TopBargains";
+import { Divider } from "antd";
+import Banner from "../../Home/Banner/Banner";
 
 const SubCategoryPage = () => {
   let { slug } = useParams();
@@ -43,7 +45,12 @@ const SubCategoryPage = () => {
         // console.log(result);
         if (result.status === 200) {
           setSubCategoryData(result);
-          setSelectedSubCategoryData(result.HomeZone_Sub_Category[0].slug);
+          // setSelectedSubCategoryData(
+          //   SelectedSubCategoryData
+          //     ? SelectedSubCategoryData
+          //     : result.HomeZone_Sub_Category[0].slug
+          // );
+          getAllProducts(result.HomeZone_Sub_Category[0].slug);
           setBanners(result.Banners);
           getBestDeals(result.Data.id);
           setSkeletonLoad(false);
@@ -77,8 +84,30 @@ const SubCategoryPage = () => {
       .catch((error) => console.log("error", error));
   };
 
+  const [OfferBanner, setOfferBanner] = useState();
+  const getBanners = async () => {
+    var requestOptions = {
+      method: "GET",
+      redirect: "follow",
+    };
+
+    await fetch(
+      "https://main-backend.hapspro.com/Offers/getOffersById/16",
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        // console.warn(result);
+        if (result.status === 200) {
+          setOfferBanner(result.offers);
+        }
+      })
+      .catch((error) => console.log("error", error));
+  };
+
   useEffect(() => {
     getSubCategoryPageData();
+    getBanners();
   }, [key]);
 
   // const capitalizedText =
@@ -87,6 +116,46 @@ const SubCategoryPage = () => {
   //     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
   //     .join(" ");
 
+  const [ProductCardData, setProductCardData] = useState([]);
+
+  const getAllProducts = async (id) => {
+    setSkeletonLoad(true);
+    setSelectedSubCategoryData(id);
+    var myHeaders = new Headers();
+    myHeaders.append("Content-Type", "application/json");
+
+    var raw = JSON.stringify({
+      customer_id: localStorage.getItem("CID"),
+    });
+
+    var requestOptions = {
+      method: "POST",
+      headers: myHeaders,
+      body: raw,
+      redirect: "follow",
+    };
+
+    await fetch(
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+        `product/getProductByHomeCategoryId/${id}`,
+
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        // console.log(result);
+        if (result.status === 200) {
+          setProductCardData(result.data);
+          setSkeletonLoad(false);
+        }
+      })
+      .catch((error) => console.log("error", error));
+  };
+
+  // useEffect(() => {
+  //   getAllProducts();
+  // }, [key, SelectedSubCategoryData]);
+
   return (
     <Container>
       <CategoryPageCarousal
@@ -94,32 +163,41 @@ const SubCategoryPage = () => {
         SkeletonLoad={SkeletonLoad}
       />
       <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20 mt-5" />
-      <div className="my-10">
-        <Heading spanHeading={SubCategoryData && SubCategoryData.Data.slug} />
-        <SubCategoryCards
-          data={SubCategoryData.HomeZone_Sub_Category}
-          SelectedSubCategoryData={SelectedSubCategoryData}
-          setSelectedSubCategoryData={setSelectedSubCategoryData}
-          skeletonArray={skeletonArray}
-          SkeletonLoad={SkeletonLoad}
-          className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-x-[30px] md:gap-x-[50px] gap-y-4 cursor-pointer"
-        />
-      </div>
-      <div className="p-2">
-        <p className="text-xl md:text-2xl lg:text-3xl font-extrabold text-gray-800">
-          {slug
-            .split("-")
-            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(" ")}
+      <Heading
+        className="prompt-font tracking-widest"
+        spanHeading={SubCategoryData && SubCategoryData.Data.slug}
+      />
+      <div className="flex justify-center">
+        <p className="w-full md:w-1/2 text-sm md:text-base text-center">
+          Discover a world of elegance and functionality for your home with our
+          meticulously crafted interior products, designed to reflect your
+          unique taste and elevate your living experience.
         </p>
-        <hr className="my-2" />
+      </div>
+      <div className="sticky top-20 z-10 bg-white">
+        <div className="">
+          <SubCategoryCards
+            data={SubCategoryData.HomeZone_Sub_Category}
+            SelectedSubCategoryData={SelectedSubCategoryData}
+            setSelectedSubCategoryData={setSelectedSubCategoryData}
+            getAllProducts={(slug) => getAllProducts(slug)}
+            skeletonArray={skeletonArray}
+            SkeletonLoad={SkeletonLoad}
+            className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-x-[30px] md:gap-x-[50px] gap-y-4 cursor-pointer"
+          />
+        </div>
+        <div id="scroll-here" />
+      </div>
+      <Divider className="border-t border-gray-200" />
+      <div className="p-2">
         <TopBargains
-          bestDealData={BestDealData}
+          bestDealData={ProductCardData}
           skeletonForBestDealArray={skeletonForBestDealArray}
           SkeletonLoad={SkeletonLoad}
         />
       </div>
       <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20" />
+      <Banner bannerImage={OfferBanner} className="mx-2 xl:mx-0" />
       <BestDeal2
         bestDealData={BestDealData}
         skeletonForBestDealArray={skeletonForBestDealArray}

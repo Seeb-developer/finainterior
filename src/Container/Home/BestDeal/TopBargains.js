@@ -7,7 +7,7 @@ import Heart from "react-heart";
 import { AiFillStar } from "react-icons/ai";
 import { Link } from "react-router-dom";
 import { GiSofa } from "react-icons/gi";
-import { Skeleton } from "antd";
+import { Empty, Skeleton } from "antd";
 
 const BestDeal2 = ({
   slug,
@@ -61,7 +61,7 @@ const BestDeal2 = ({
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-1 md:gap-x-4 gap-y-1 md:gap-y-4 mt-2">
-                {bestDealData &&
+                {bestDealData.length > 0 ? (
                   bestDealData.map((el, i) => {
                     return (
                       <div
@@ -174,7 +174,12 @@ const BestDeal2 = ({
                         </div>
                       </div>
                     );
-                  })}
+                  })
+                ) : (
+                  <div className="flex justify-center my-10 md:my-20">
+                    <Empty />
+                  </div>
+                )}
               </div>
             )}
           </div>
