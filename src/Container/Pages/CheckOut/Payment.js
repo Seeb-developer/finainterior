@@ -26,6 +26,44 @@ const Payment = ({ AddressId, address, CouponValue }) => {
     Navigate(-1);
   };
 
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [contact, setContact] = useState("");
+
+  const getCustomerData = async () => {
+    var myHeaders = new Headers();
+    myHeaders.append(
+      "Authorization",
+      `Bearer ${localStorage.getItem("token")}`
+    );
+    var requestOptions = {
+      method: "GET",
+      headers: myHeaders,
+      redirect: "follow",
+    };
+
+    await fetch(
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+        `customer/getCustomerById/${localStorage.getItem("CID")}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        console.log(result);
+        if (result.status === 200) {
+          // setCustomerData(result.data);
+          setName(result.data[0]["name"]);
+          setEmail(result.data[0]["email"]);
+          setContact(result.data[0]["mobile_no"]);
+        }
+      })
+      .catch((error) => console.log("error", error));
+  };
+
+  useEffect(() => {
+    getCustomerData();
+  }, []);
+
   const [paymentMethod, setPaymentMethod] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -55,7 +93,7 @@ const Payment = ({ AddressId, address, CouponValue }) => {
       .then((result) => {
         if (result.status === 200) {
           const options = {
-            key: "rzp_test_eTfaszfoCN5VRr",
+            key: process.env.REACT_APP_RAZORPAY_ID,
             amount: "50000",
             currency: "INR",
             name: "Dorfee",
@@ -63,15 +101,15 @@ const Payment = ({ AddressId, address, CouponValue }) => {
             image: "/green-logo.png",
             order_id: result.order_id,
             redirect: true,
-            callback_url: "https://main-backend.hapspro.com/payment/verify",
-            
+            callback_url:
+              process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "payment/verify",
             handler: function (response) {
               console.log(response);
             },
             prefill: {
-              name: "Abdullah Banrkar",
-              email: "abdullahhaps@gmail.com",
-              contact: "7767078446",
+              name: name,
+              email: email,
+              contact: contact,
             },
             theme: {
               color: "#000",
@@ -125,6 +163,13 @@ const Payment = ({ AddressId, address, CouponValue }) => {
 
   return (
     <div className="error-message mt-2 md:mt-5 lg:mt-10 xl:mt-10">
+      {/* {console.log(name)}
+      {console.log({
+        Name: name,
+        Email: email,
+        Contact: contact,
+        abdullah bandarkar
+      })} */}
       <h3 className="font-semibold text-gray-700 p-3 tracking-wider">
         Select Payment Method
       </h3>

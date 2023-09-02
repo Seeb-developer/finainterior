@@ -92,7 +92,7 @@ const SubCategoryPage = () => {
     };
 
     await fetch(
-      "https://main-backend.hapspro.com/Offers/getOffersById/16",
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "Offers/getOffersById/16",
       requestOptions
     )
       .then((response) => response.json())

@@ -26,6 +26,11 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
   const [mobileNoError, setMobileNoError] = useState("");
   const [otpNumber, setotpNumber] = useState("");
 
+  // Register
+  const [showRegister, setshowRegister] = useState(false);
+  const [UserName, setUserName] = useState("");
+  const [UserNameError, setUserNameError] = useState("");
+
   const handleSendOTP = (e) => {
     e.preventDefault();
     setLoginError("");
@@ -62,8 +67,11 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
             setshowOtpInput(true);
             setMobileNoError("");
             setIsLoading(false);
-          } else {
-            setLoginError(result.error);
+          } else if (result.status === 404) {
+            // setLoginError(result.error);
+            setIsLoading(false);
+            setshowMobileInput(false);
+            setshowRegister(true);
           }
         })
         .catch((error) => console.log("error", error));
@@ -122,9 +130,10 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
           setIsLoading(false);
         } else if (result.status === 404) {
           setLoginError(result.error);
-          alert("kl");
+          setIsLoading(false);
         } else if (result.status === 401) {
           setOtpError(result.error);
+          setIsLoading(false);
         }
       })
       .catch((error) => console.log("error", error));
@@ -144,6 +153,54 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
       handleLogin();
     }
   }, [otp]);
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    await setIsLoading(true);
+    setUserNameError("");
+    if (UserName === "") {
+      setUserNameError("please enter your name");
+    } else {
+      var myHeaders = new Headers();
+      myHeaders.append("Content-Type", "application/json");
+      myHeaders.append("Cookie", "ci_session=0g1n78u77acik2rema53dq5ag2qf0t7u");
+
+      var raw = JSON.stringify({
+        name: UserName,
+        email: "",
+        mobile_no: mobileNo,
+        password: "",
+        otp: "",
+        is_logged_in: "1",
+        status: "1",
+      });
+
+      var requestOptions = {
+        method: "POST",
+        headers: myHeaders,
+        body: raw,
+        redirect: "follow",
+      };
+
+      await fetch(
+        process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "customer/register",
+        requestOptions
+      )
+        .then((response) => response.json())
+        .then((result) => {
+          console.log(result);
+          if (result.status === 200) {
+            // onLogin();
+            setshowRegister(false);
+            setshowOtpInput(true);
+          } else if (result.status === 400) {
+            setIsLoading(false);
+          }
+        })
+        .catch((error) => console.log("error", error));
+    }
+    setIsLoading(false);
+  };
 
   return (
     <div className="flex flex-col md:flex-row lg:flex-row xl:flex-row error-message">
@@ -202,12 +259,48 @@ const Login = ({ setIsLogin, onRegister, closeModal }) => {
                             <Spin indicator={antIcon} className="text-black" /> // Display the spinner when isLoading is true
                           ) : (
                             <span className="flex justify-center text-center tracking-wider">
-                              Get OTP
+                              Next
                             </span>
                           )
                         }
                         className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300  border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
                         onClick={handleSendOTP}
+                      />
+                    </div>
+                  )}
+                  {showRegister && (
+                    <div className="error-message flex flex-col gap-4">
+                      <div>
+                        <label
+                          htmlFor="email"
+                          className="block text-sm font-medium text-gray-900"
+                        >
+                          Enter Full Name
+                        </label>
+                        <input
+                          type="text"
+                          name="Mobile No"
+                          id="Mobile"
+                          className={`bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg otp-input focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5`}
+                          placeholder="Enter your full name"
+                          value={UserName}
+                          onChange={(e) => setUserName(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <Button
+                        type="submit"
+                        btnText={
+                          isLoading ? (
+                            <Spin indicator={antIcon} className="text-black" /> // Display the spinner when isLoading is true
+                          ) : (
+                            <span className="flex justify-center text-center tracking-wider">
+                              Next
+                            </span>
+                          )
+                        }
+                        className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300  border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                        onClick={handleRegister}
                       />
                     </div>
                   )}

@@ -96,6 +96,10 @@ const SingleProductPage = () => {
       .then((result) => {
         console.log(result);
         if (result.status === 200) {
+          // console.log('images data',result.data[0].images)
+          let images = result.data[0].images;
+          images.sort(sortImages);
+          result.data[0].images = images;
           setProductDetails(result.data);
           setCategorySlug(result.data[0].category_slug);
           // setLoading(false);
@@ -109,6 +113,14 @@ const SingleProductPage = () => {
       setLoading(false);
     }, 1000);
   };
+
+  // images sort function
+function sortImages(a,b) {
+  // console.log('aaaaa',a);
+  if(a.image_index > b.image_index) return 1;
+  if(a.image_index < b.image_index) return -1;
+  return 0;
+}
 
   useEffect(() => {
     window.scroll(0, 0);
@@ -326,6 +338,7 @@ const SingleProductPage = () => {
                       onSlideChange={handleMainSlideChange}
                     >
                       {/* Render your main slides */}
+                      {console.log("check",el.images)}
                       {el.images.map((image, i) => (
                         <SwiperSlide
                           key={i}
