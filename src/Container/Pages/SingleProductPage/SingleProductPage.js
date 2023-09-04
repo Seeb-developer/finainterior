@@ -27,6 +27,7 @@ import Lightbox from "react-spring-lightbox";
 import ModalHeader from "./ModalHeader";
 import { CartContext } from "../../../Context/CartContext";
 import MainPageFeatures from "../../Home/MainPageFeatures";
+import { LoginContext } from "../../../Context/LoginContext";
 
 const SingleProductPage = () => {
   const { slug } = useParams();
@@ -36,8 +37,9 @@ const SingleProductPage = () => {
 
   const { isLogin, setIsLogin } = useContext(UserContext);
   const { cartCount, setCartCount } = useContext(CartContext);
+  const { loginModal, setLoginModal } = useContext(LoginContext);
 
-  const [loginModal, setLoginModal] = useState(false);
+  // const [loginModal, setLoginModal] = useState(false);
   const [showLogin, setShowLogin] = useState(true);
 
   const handleRegister = () => {
@@ -94,7 +96,7 @@ const SingleProductPage = () => {
     )
       .then((response) => response.json())
       .then((result) => {
-        console.log(result);
+        // console.log(result);
         if (result.status === 200) {
           // console.log('images data',result.data[0].images)
           let images = result.data[0].images;
@@ -115,12 +117,12 @@ const SingleProductPage = () => {
   };
 
   // images sort function
-function sortImages(a,b) {
-  // console.log('aaaaa',a);
-  if(a.image_index > b.image_index) return 1;
-  if(a.image_index < b.image_index) return -1;
-  return 0;
-}
+  function sortImages(a, b) {
+    // console.log('aaaaa',a);
+    if (a.image_index > b.image_index) return 1;
+    if (a.image_index < b.image_index) return -1;
+    return 0;
+  }
 
   useEffect(() => {
     window.scroll(0, 0);
@@ -338,7 +340,6 @@ function sortImages(a,b) {
                       onSlideChange={handleMainSlideChange}
                     >
                       {/* Render your main slides */}
-                      {console.log("check",el.images)}
                       {el.images.map((image, i) => (
                         <SwiperSlide
                           key={i}
@@ -701,7 +702,7 @@ function sortImages(a,b) {
         </div>
       )}
       <ToastContainer />
-      <Modal
+      {/* <Modal
         open={loginModal}
         onCancel={() => setLoginModal(false)}
         footer={null}
@@ -729,7 +730,7 @@ function sortImages(a,b) {
             />
           )}
         </div>
-      </Modal>
+      </Modal> */}
     </>
   );
 };

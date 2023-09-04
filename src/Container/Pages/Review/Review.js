@@ -9,11 +9,13 @@ import Login from "../Auth/Login";
 import Register from "../Auth/Register";
 import { UserContext } from "../../../Context/UserContext";
 import { BsArrowRight } from "react-icons/bs";
+import { LoginContext } from "../../../Context/LoginContext";
 
 const Review = ({ slug }) => {
   const { isLogin, setIsLogin } = useContext(UserContext);
+  const { loginModal, setLoginModal } = useContext(LoginContext);
 
-  const [loginModal, setLoginModal] = useState(false);
+  // const [loginModal, setLoginModal] = useState(false);
   const [showLogin, setShowLogin] = useState(true);
 
   // Review Modal
@@ -100,7 +102,6 @@ const Review = ({ slug }) => {
       setLoginModal(true);
     }
   };
-
 
   return (
     <div className="p-2 mx-0 md:mx-10 lg:mx-10 xl:mx-20 my-10">
@@ -279,7 +280,7 @@ const Review = ({ slug }) => {
           )}
         </div>
       </div>
-      <Modal
+      {/* <Modal
         open={loginModal}
         onCancel={() => setLoginModal(false)}
         footer={null}
@@ -307,7 +308,7 @@ const Review = ({ slug }) => {
             />
           )}
         </div>
-      </Modal>
+      </Modal> */}
       <Modal
         title={
           <div className="flex justify-between items-center mt-8 mx-1 md:mx-5 lg:mx-5">

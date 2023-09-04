@@ -14,7 +14,7 @@ const WishListCardData = ({
   ProductCardData,
   handleDeleteWishlist,
   skeletonArray,
-  SkeletonLoad
+  SkeletonLoad,
 }) => {
   let Navigate = useNavigate();
 
@@ -41,7 +41,7 @@ const WishListCardData = ({
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-1 md:gap-x-4 gap-y-1 md:gap-y-4 mt-2 my-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-1 md:gap-x-4 gap-y-1 md:gap-y-4 mt-2 my-10 relative">
           {contextHolder}
           {ProductCardData.length > 0 ? (
             ProductCardData.map((el, i) => {
@@ -161,19 +161,21 @@ const WishListCardData = ({
               );
             })
           ) : (
-            <div className="text-center flex flex-col gap-5">
-              <p className="font-bold text-gray-600 tracking-wider font-serif">
-                Your wishlist is empty.....!
-              </p>
-              <p className="font-semibold text-gray-700 tracking-wider font-sans">
-                Fill your wishlist with exciting possibilities and discover the
-                perfect items that inspire and fulfill your desires.
-              </p>
-              <Button
-                btnText="Continue Shopping"
-                className="font-sans font-medium rounded-md"
-                onClick={() => Navigate("/")}
-              />
+            <div className="flex justify-center h-[316px] w-full">
+              <div className="text-center flex flex-col gap-5 absolute top-[30%] right-0 md:right-[23%]">
+                <p className="font-bold text-[#027100] tracking-wider font-serif text-xl">
+                  Your wishlist is empty.....!
+                </p>
+                <p className="font-semibold text-gray-700 tracking-wider text-center">
+                  Fill your wishlist with exciting possibilities and discover
+                  the perfect items that inspire and fulfill your desires.
+                </p>
+                <Button
+                  btnText="Continue Shopping"
+                  className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                  onClick={() => Navigate("/")}
+                />
+              </div>
             </div>
           )}
         </div>

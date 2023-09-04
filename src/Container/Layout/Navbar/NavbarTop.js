@@ -14,7 +14,13 @@ import Register from "../../Pages/Auth/Register";
 import { CgProfile } from "react-icons/cg";
 import { GoPrimitiveDot } from "react-icons/go";
 
-const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
+const NavbarTop = ({
+  isLogin,
+  setIsLogin,
+  cartCount,
+  wishlistCount,
+  setLoginModal,
+}) => {
   const [open, setOpen] = useState(false);
   const divRef = useRef(null);
   let Navigate = useNavigate();
@@ -62,7 +68,7 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
     };
   }, []);
 
-  const [loginModal, setLoginModal] = useState(false);
+  // const [loginModal, setLoginModal] = useState(false);
   const [showLogin, setShowLogin] = useState(true);
 
   const handleRegister = () => {
@@ -569,36 +575,6 @@ const NavbarTop = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
           </div>
         </div>
       </div>
-
-      <Modal
-        open={loginModal}
-        onCancel={() => setLoginModal(false)}
-        footer={null}
-        maskStyle={
-          {
-            // backgroundColor: "rgba(255, 255, 255, 0.8)",
-          }
-        }
-        wrapClassName="reservation_modal"
-        closable={false}
-        width={800}
-      >
-        <div className="parent-container">
-          {showLogin ? (
-            <Login
-              onRegister={handleRegister}
-              closeModal={() => setLoginModal(false)}
-              setIsLogin={setIsLogin}
-            />
-          ) : (
-            <Register
-              onLogin={handleLogin}
-              closeModal={() => setLoginModal(false)}
-              setIsLogin={setIsLogin}
-            />
-          )}
-        </div>
-      </Modal>
       <Drawer
         title={<div className="drawer-title">Dorfee</div>}
         placement="right"

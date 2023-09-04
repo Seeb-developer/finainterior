@@ -14,10 +14,12 @@ import "./Layout.css";
 import { useState } from "react";
 import { useEffect } from "react";
 import Container from "../Container";
+import { LoginContext } from "../../Context/LoginContext";
 
 const Layout = ({ children }) => {
   const { isLogin, setIsLogin } = useContext(UserContext);
   const { cartCount, wishlistCount } = useContext(CartContext);
+  const { loginModal, setLoginModal } = useContext(LoginContext);
 
   const [goToTopButton, setgoToTopButton] = useState(false);
   const [categoryAppear, setcategoryAppear] = useState(false);
@@ -145,6 +147,8 @@ const Layout = ({ children }) => {
         setIsLogin={setIsLogin}
         cartCount={cartCount}
         wishlistCount={wishlistCount}
+        setLoginModal={setLoginModal}
+        loginModal={loginModal}
       />
       {isVendorStore ? (
         false
@@ -189,6 +193,7 @@ const Layout = ({ children }) => {
         setIsLogin={setIsLogin}
         cartCount={cartCount}
         wishlistCount={wishlistCount}
+        setLoginModal={setLoginModal}
       />
     </div>
   );

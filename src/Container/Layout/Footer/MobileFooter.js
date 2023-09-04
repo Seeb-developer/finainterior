@@ -6,8 +6,13 @@ import Login from "../../Pages/Auth/Login";
 import Register from "../../Pages/Auth/Register";
 import { GoPrimitiveDot } from "react-icons/go";
 
-const MobileFooter = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
-  const [loginModal, setLoginModal] = useState(false);
+const MobileFooter = ({
+  isLogin,
+  setIsLogin,
+  cartCount,
+  wishlistCount,
+  setLoginModal,
+}) => {
   const [showLogin, setShowLogin] = useState(true);
 
   const handleRegister = () => {
@@ -102,35 +107,6 @@ const MobileFooter = ({ isLogin, setIsLogin, cartCount, wishlistCount }) => {
           </button>
         )}
       </div>
-      <Modal
-        open={loginModal}
-        onCancel={() => setLoginModal(false)}
-        footer={null}
-        maskStyle={
-          {
-            // backgroundColor: "rgba(255, 255, 255, 0.8)",
-          }
-        }
-        wrapClassName="reservation_modal"
-        closable={false}
-        width={800}
-      >
-        <div className="parent-container">
-          {showLogin ? (
-            <Login
-              onRegister={handleRegister}
-              closeModal={() => setLoginModal(false)}
-              setIsLogin={setIsLogin}
-            />
-          ) : (
-            <Register
-              onLogin={handleLogin}
-              closeModal={() => setLoginModal(false)}
-              setIsLogin={setIsLogin}
-            />
-          )}
-        </div>
-      </Modal>
     </div>
   );
 };

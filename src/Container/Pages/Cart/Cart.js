@@ -289,7 +289,7 @@ const Cart = () => {
                                   {parseInt(el.quantity) === 1 ? (
                                     <button
                                       onClick={() =>
-                                        handleRemoveCartItems(el.id)
+                                        handleRemoveCartItems(el)
                                       }
                                     >
                                       <RiDeleteBin6Line
@@ -373,7 +373,7 @@ const Cart = () => {
               </div>
             </div>
           </div>
-          <Container>
+          <Container className="my-5">
             <RecentlyVisited2 ProductsPerView={5} />
           </Container>
         </div>

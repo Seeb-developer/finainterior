@@ -25,6 +25,7 @@ import OrderDetail from "./Container/Pages/Dashboard/OrderDetail";
 import { ConfigProvider, Modal } from "antd";
 import Store from "./Container/Pages/Vendor/Store";
 import { CartContext } from "./Context/CartContext";
+import { LoginContext } from "./Context/LoginContext";
 import TrackOrder from "./Container/Home/TrackOrder";
 import Login from "./Container/Pages/Auth/Login";
 import Register from "./Container/Pages/Auth/Register";
@@ -92,227 +93,229 @@ function AppRoutes() {
         <CartContext.Provider
           value={{ cartCount, setCartCount, wishlistCount, setWishlistCount }}
         >
-          <ConfigProvider
-            theme={{
-              token: {
-                colorPrimary: "#027100",
-              },
-            }}
-          >
-            <Layout>
-              <Routes>
-                <Route
-                  exact
-                  path="/"
-                  element={
-                    <React.Suspense>
-                      <Home />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/dorfees-catlogue"
-                  element={
-                    <React.Suspense>
-                      <OurCatlogue />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/category/:slug"
-                  element={
-                    <React.Suspense>
-                      <SingleCategoryPage />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/sub-category/:slug"
-                  element={
-                    <React.Suspense>
-                      <SubCategoryPage />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/single-product/:slug"
-                  element={
-                    <React.Suspense>
-                      <SingleProductPage />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/vendor-store/:slug"
-                  element={
-                    <React.Suspense>
-                      <Store />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/cart"
-                  element={
-                    <React.Suspense>
-                      <Cart />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/checkout"
-                  element={
-                    <React.Suspense>
-                      <CheckOut />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/payment-verify"
-                  element={
-                    <React.Suspense>
-                      <PaymentVerification />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/address"
-                  element={
-                    <React.Suspense>
-                      <Address />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/update-address"
-                  element={
-                    <React.Suspense>
-                      <UpdateAddress />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/success"
-                  element={
-                    <React.Suspense>
-                      <Success />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/dashboard"
-                  element={
-                    <React.Suspense>
-                      <Dashboard />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/update-profile"
-                  element={
-                    <React.Suspense>
-                      <UpdateProfile />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/recent-orders"
-                  element={
-                    <React.Suspense>
-                      <OrderHistory />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/orders-detail/:slug"
-                  element={
-                    <React.Suspense>
-                      <OrderDetail />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/review"
-                  element={
-                    <React.Suspense>
-                      <Review />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/about-us"
-                  element={
-                    <React.Suspense>
-                      <AboutUs />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/contact-us"
-                  element={
-                    <React.Suspense>
-                      <ContactUs />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/track-your-order"
-                  element={
-                    <React.Suspense>
-                      <TrackOrder />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/privacy-policy"
-                  element={
-                    <React.Suspense>
-                      <PrivacyPolicy />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/terms-and-condition"
-                  element={
-                    <React.Suspense>
-                      <TermsAndConditions />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/shipping-policy"
-                  element={
-                    <React.Suspense>
-                      <ShippingPolicy />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/blogs"
-                  element={
-                    <React.Suspense>
-                      <BlogListing />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/blog-detailing-page/:slug"
-                  element={
-                    <React.Suspense>
-                      <BlogDetailing />
-                    </React.Suspense>
-                  }
-                />
-                <Route
-                  path="/wishlist"
-                  element={
-                    <React.Suspense>
-                      <WishList />
-                    </React.Suspense>
-                  }
-                />
-              </Routes>
-            </Layout>
-          </ConfigProvider>
+          <LoginContext.Provider value={{ loginModal, setLoginModal }}>
+            <ConfigProvider
+              theme={{
+                token: {
+                  colorPrimary: "#027100",
+                },
+              }}
+            >
+              <Layout>
+                <Routes>
+                  <Route
+                    exact
+                    path="/"
+                    element={
+                      <React.Suspense>
+                        <Home />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/dorfees-catlogue"
+                    element={
+                      <React.Suspense>
+                        <OurCatlogue />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/category/:slug"
+                    element={
+                      <React.Suspense>
+                        <SingleCategoryPage />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/sub-category/:slug"
+                    element={
+                      <React.Suspense>
+                        <SubCategoryPage />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/single-product/:slug"
+                    element={
+                      <React.Suspense>
+                        <SingleProductPage />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/vendor-store/:slug"
+                    element={
+                      <React.Suspense>
+                        <Store />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/cart"
+                    element={
+                      <React.Suspense>
+                        <Cart />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/checkout"
+                    element={
+                      <React.Suspense>
+                        <CheckOut />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/payment-verify"
+                    element={
+                      <React.Suspense>
+                        <PaymentVerification />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/address"
+                    element={
+                      <React.Suspense>
+                        <Address />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/update-address"
+                    element={
+                      <React.Suspense>
+                        <UpdateAddress />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/success"
+                    element={
+                      <React.Suspense>
+                        <Success />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/dashboard"
+                    element={
+                      <React.Suspense>
+                        <Dashboard />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/update-profile"
+                    element={
+                      <React.Suspense>
+                        <UpdateProfile />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/recent-orders"
+                    element={
+                      <React.Suspense>
+                        <OrderHistory />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/orders-detail/:slug"
+                    element={
+                      <React.Suspense>
+                        <OrderDetail />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/review"
+                    element={
+                      <React.Suspense>
+                        <Review />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/about-us"
+                    element={
+                      <React.Suspense>
+                        <AboutUs />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/contact-us"
+                    element={
+                      <React.Suspense>
+                        <ContactUs />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/track-your-order"
+                    element={
+                      <React.Suspense>
+                        <TrackOrder />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/privacy-policy"
+                    element={
+                      <React.Suspense>
+                        <PrivacyPolicy />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/terms-and-condition"
+                    element={
+                      <React.Suspense>
+                        <TermsAndConditions />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/shipping-policy"
+                    element={
+                      <React.Suspense>
+                        <ShippingPolicy />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/blogs"
+                    element={
+                      <React.Suspense>
+                        <BlogListing />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/blog-detailing-page/:slug"
+                    element={
+                      <React.Suspense>
+                        <BlogDetailing />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/wishlist"
+                    element={
+                      <React.Suspense>
+                        <WishList />
+                      </React.Suspense>
+                    }
+                  />
+                </Routes>
+              </Layout>
+            </ConfigProvider>
+          </LoginContext.Provider>
           <Modal
             open={loginModal}
             onCancel={() => setLoginModal(false)}
