@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Heading from "../../../Components/Heading/Heading";
 // import SectDescription from "../../../Components/Heading/SectDescription";
 import Card from "../Card/Card";
@@ -23,6 +23,8 @@ const CategoryCards = ({
   SelectedSubCategoryData,
   setSelectedSubCategoryData,
   getAllProducts,
+  setSubCategoryName,
+  scrollToSection
 }) => {
   return (
     <div className="flex justify-center items-center gap-10 ">
@@ -71,7 +73,7 @@ const CategoryCards = ({
           {data.map((el, i) => (
             <SwiperSlide
               key={i}
-              className="w-1/2 bg-[#FFE342] rounded-lg my-8 mx-2"
+              className="w-1/2 bg-[#FFE342] rounded-lg my-2 md:my-8 mx-2"
             >
               <div className="flex flex-col justify-center my-2">
                 {/* <Link target="_blank" to={`/category/${el.slug}`} className=""> */}
@@ -83,8 +85,12 @@ const CategoryCards = ({
                           process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.image
                         }
                         alt="Not Available"
-                        onClick={() => getAllProducts(el.slug)}
-                        className={`rounded-[100%] transition-transform ease-in-out duration-700 w-[120px] h-[120px] ${
+                        onClick={() => {
+                          getAllProducts(el.slug);
+                          setSubCategoryName(el.title);
+                          scrollToSection()
+                        }}
+                        className={`rounded-[100%] transition-transform ease-in-out duration-700 w-[100px] h-[100px] md:w-[120px] md:h-[120px] ${
                           SelectedSubCategoryData === el.slug
                             ? "border-8 border-[#027100] rounded-full transition-all ease-in-out error-message duration-700 flex"
                             : ""

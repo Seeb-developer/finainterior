@@ -1,27 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { WhatsappIcon, WhatsappShareButton } from "react-share";
-import { UserContext } from "../../../Context/UserContext";
-import { useContext } from "react";
 import { useState } from "react";
-import Login from "../../Pages/Auth/Login";
-import Register from "../../Pages/Auth/Register";
-import { Modal } from "antd";
 
-const Footer = () => {
-  const { isLogin, setIsLogin } = useContext(UserContext);
-
-  const [loginModal, setLoginModal] = useState(false);
+const Footer = ({ isLogin, setIsLogin, setLoginModal }) => {
   const [showLogin, setShowLogin] = useState(true);
-
-  const handleRegister = () => {
-    setShowLogin(false);
-  };
-
-  const handleLogin = () => {
-    setShowLogin(true);
-  };
-
   const whatsAppUrl = "https://www.dorfee.com";
   const WhatsApptitle = "Check out this cool website!";
 
@@ -101,7 +84,7 @@ const Footer = () => {
                   ) : (
                     <div
                       onClick={() => setLoginModal(true)}
-                      className="text-gray-100 inline-block w-full hover:text-[#FFE342]"
+                      className="text-gray-100 inline-block w-full hover:text-[#FFE342] cursor-pointer"
                     >
                       Dashboard
                     </div>
@@ -119,7 +102,7 @@ const Footer = () => {
                   ) : (
                     <div
                       onClick={() => setLoginModal(true)}
-                      className="text-gray-100 inline-block w-full hover:text-[#FFE342]"
+                      className="text-gray-100 inline-block w-full hover:text-[#FFE342] cursor-pointer"
                     >
                       Recent Orders
                     </div>
@@ -249,35 +232,6 @@ const Footer = () => {
           </p>
         </div>
       </div>
-      <Modal
-        open={loginModal}
-        onCancel={() => setLoginModal(false)}
-        footer={null}
-        maskStyle={
-          {
-            // backgroundColor: "rgba(255, 255, 255, 0.8)",
-          }
-        }
-        wrapClassName="reservation_modal"
-        closable={false}
-        width={800}
-      >
-        <div className="parent-container">
-          {showLogin ? (
-            <Login
-              onRegister={handleRegister}
-              closeModal={() => setLoginModal(false)}
-              setIsLogin={setIsLogin}
-            />
-          ) : (
-            <Register
-              onLogin={handleLogin}
-              closeModal={() => setLoginModal(false)}
-              setIsLogin={setIsLogin}
-            />
-          )}
-        </div>
-      </Modal>
     </div>
   );
 };

@@ -41,6 +41,7 @@ function AppRoutes() {
   );
 
   const [loginModal, setLoginModal] = useState(false);
+  const [LoginPopup, setLoginPopup] = useState(0);
   const [showLogin, setShowLogin] = useState(true);
   const handleRegister = () => {
     setShowLogin(false);
@@ -80,10 +81,13 @@ function AppRoutes() {
   useEffect(() => {
     getCartCount();
     setTimeout(() => {
-      if (isLogin !== true) {
+      if (isLogin !== true && LoginPopup === 0) {
         setLoginModal(true);
       }
     }, 8000);
+    if (loginModal === true) {
+      setLoginPopup(1);
+    }
   }, [isLogin]);
 
   return (

@@ -166,6 +166,8 @@ const Layout = ({ children }) => {
               setIsLogin={setIsLogin}
               cartCount={cartCount}
               wishlistCount={wishlistCount}
+              setLoginModal={setLoginModal}
+              loginModal={loginModal}
             />
             {isVendorStore ? (
               false
@@ -187,7 +189,11 @@ const Layout = ({ children }) => {
         <RoundedCategoryCard data={data} />
       </div>
       {children}
-      <Footer />
+      <Footer
+        isLogin={isLogin}
+        setIsLogin={setIsLogin}
+        setLoginModal={setLoginModal}
+      />
       <MobileFooter
         isLogin={isLogin}
         setIsLogin={setIsLogin}

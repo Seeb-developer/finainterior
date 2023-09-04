@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import SubCategoryCards from "../../Home/CategoryCards/SubCategoryCards";
 import BestDeal2 from "../../Home/BestDeal/BestDeal2";
@@ -45,6 +45,7 @@ const SubCategoryPage = () => {
         // console.log(result);
         if (result.status === 200) {
           setSubCategoryData(result);
+          setSubCategoryName(result.HomeZone_Sub_Category[0].title);
           // setSelectedSubCategoryData(
           //   SelectedSubCategoryData
           //     ? SelectedSubCategoryData
@@ -117,6 +118,7 @@ const SubCategoryPage = () => {
   //     .join(" ");
 
   const [ProductCardData, setProductCardData] = useState([]);
+  const [SubCategoryName, setSubCategoryName] = useState("");
 
   const getAllProducts = async (id) => {
     setSkeletonLoad(true);
@@ -152,9 +154,17 @@ const SubCategoryPage = () => {
       .catch((error) => console.log("error", error));
   };
 
-  // useEffect(() => {
-  //   getAllProducts();
-  // }, [key, SelectedSubCategoryData]);
+  const sectionRef = useRef(null);
+
+  const scrollToSection = () => {
+    if (sectionRef.current) {
+      const sectionPosition = sectionRef.current.offsetTop;
+      window.scrollTo({
+        top: sectionPosition,
+        behavior: "smooth", // Optional: Add smooth scrolling effect
+      });
+    }
+  };
 
   return (
     <Container>
@@ -162,19 +172,21 @@ const SubCategoryPage = () => {
         SubCategoryBanners={Banners}
         SkeletonLoad={SkeletonLoad}
       />
-      <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20 mt-5" />
-      <Heading
-        className="prompt-font tracking-widest"
-        spanHeading={SubCategoryData && SubCategoryData.Data.slug}
-      />
-      <div className="flex justify-center">
-        <p className="w-full md:w-1/2 text-sm md:text-base text-center">
-          Discover a world of elegance and functionality for your home with our
-          meticulously crafted interior products, designed to reflect your
-          unique taste and elevate your living experience.
-        </p>
+      {/* <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20 mt-5" /> */}
+      <div className="mt-4">
+        <Heading
+          className="prompt-font tracking-widest "
+          spanHeading={SubCategoryData && SubCategoryData.Data.slug}
+        />
+        <div className="flex justify-center">
+          <p className="w-full md:w-1/2 text-sm md:text-base text-center">
+            Discover a world of elegance and functionality for your home with
+            our meticulously crafted interior products, designed to reflect your
+            unique taste and elevate your living experience.
+          </p>
+        </div>
       </div>
-      <div className="sticky top-20 z-10 bg-white">
+      <div className="sticky top-[110px] md:top-20 z-10 bg-white">
         <div className="">
           <SubCategoryCards
             data={SubCategoryData.HomeZone_Sub_Category}
@@ -183,13 +195,18 @@ const SubCategoryPage = () => {
             getAllProducts={(slug) => getAllProducts(slug)}
             skeletonArray={skeletonArray}
             SkeletonLoad={SkeletonLoad}
+            setSubCategoryName={setSubCategoryName}
+            scrollToSection={scrollToSection}
             className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-x-[30px] md:gap-x-[50px] gap-y-4 cursor-pointer"
           />
         </div>
         <div id="scroll-here" />
       </div>
       <Divider className="border-t border-gray-200" />
-      <div className="p-2">
+      <div className="p-2" ref={sectionRef}>
+        <h1 className="text-xl md:text-2xl font-semibold">
+          {SubCategoryName} :
+        </h1>
         <TopBargains
           bestDealData={ProductCardData}
           skeletonForBestDealArray={skeletonForBestDealArray}
