@@ -34,6 +34,7 @@ import ShippingPolicy from "./Container/Pages/ShippingPolicy";
 import BlogListing from "./Container/Pages/Blog/BlogListing";
 import BlogDetailing from "./Container/Pages/Blog/BlogDetailing";
 import PaymentVerification from "./Container/Pages/CheckOut/PaymentVerification";
+import GetQuote from "./Container/Pages/GetQuote";
 
 function AppRoutes() {
   const [isLogin, setIsLogin] = useState(
@@ -225,6 +226,14 @@ function AppRoutes() {
                     element={
                       <React.Suspense>
                         <OrderHistory />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/get-quote"
+                    element={
+                      <React.Suspense>
+                        <GetQuote />
                       </React.Suspense>
                     }
                   />

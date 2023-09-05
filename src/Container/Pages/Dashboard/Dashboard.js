@@ -42,6 +42,8 @@ const Dashboard = ({ children }) => {
     }, 1000);
   };
 
+  const url = window.location.href;
+
   return (
     <div>
       {loading ? (
@@ -60,7 +62,7 @@ const Dashboard = ({ children }) => {
           <div className="py-8 lg:py-10 flex flex-col lg:flex-row w-full">
             <div className="flex-shrink-0 w-full lg:w-80 mr-7 lg:mr-10  xl:mr-10 ">
               <div className="bg-white p-3 sm:p-4 lg:p-6 sticky top-32 border-r h-full border-gray-200">
-                {/* <span className="p-2 my-2 flex font-serif items-center rounded-md hover:bg-gray-50 w-full text-gray-600 hover:text-black">
+                {/* <span className="p-2 my-2 flex font-serif items-center rounded-md w-full text-gray-600 hover:text-black">
                   <IoGridOutline
                     className="flex-shrink-0 h-4 w-4"
                     aria-hidden="true"
@@ -71,40 +73,61 @@ const Dashboard = ({ children }) => {
                     </p>
                   </Link>
                 </span> */}
-                <span className="p-2 my-2 flex items-center rounded-md hover:bg-gray-50 w-full text-gray-600 hover:text-black">
+                <div
+                  className={`${
+                    url.includes("orders")
+                      ? "bg-[#ffe342] text-[#027100]"
+                      : "text-gray-600 hover:text-black"
+                  } p-2 my-2 flex items-center rounded-md w-full text-gray-600 hover:text-black`}
+                >
                   <IoListOutline
-                    className="flex-shrink-0 h-4 w-4 md:w-5 md:h-5"
+                    className={`${
+                      url.includes("orders")
+                        ? "text-[#027100]"
+                        : "text-gray-600 hover:text-black"
+                    } flex-shrink-0 h-4 w-4 md:w-5 md:h-5`}
                     aria-hidden="true"
                   />
                   <Link to="/recent-orders">
-                    <p className="inline-flex items-center justify-between ml-2 text-sm md:text-base lg:text-lg font-semibold tracking-wide w-full text-gray-600 hover:text-black">
+                    <p
+                      className={`${
+                        url.includes("orders")
+                          ? "text-[#027100]"
+                          : "text-gray-600 hover:text-black"
+                      } inline-flex items-center justify-between ml-2 text-sm md:text-base lg:text-lg font-semibold tracking-wide w-full `}
+                    >
                       My Orders
                     </p>
                   </Link>
-                </span>
-                <span className="p-2 my-2 flex items-center rounded-md hover:bg-gray-50 w-full text-gray-600 hover:text-black">
+                </div>
+                <span
+                  className={`${
+                    url.includes("profile")
+                      ? "bg-[#ffe342] text-[#027100]"
+                      : "text-gray-600 hover:text-black"
+                  } p-2 my-2 flex items-center rounded-md w-full text-gray-600 hover:text-black`}
+                >
                   <IoSettingsOutline
-                    className="flex-shrink-0 h-4 w-4 md:w-5 md:h-5"
+                    className={`${
+                      url.includes("profile")
+                        ? "text-[#027100]"
+                        : "text-gray-600 hover:text-black"
+                    } flex-shrink-0 h-4 w-4 md:w-5 md:h-5`}
                     aria-hidden="true"
                   />
                   <Link to="/update-profile">
-                    <p className="inline-flex items-center justify-between ml-2 text-sm md:text-base lg:text-lg font-semibold tracking-wide w-full text-gray-600 hover:text-black">
+                    <p
+                      className={`${
+                        url.includes("profile")
+                          ? "text-[#027100]"
+                          : "text-gray-600 hover:text-black"
+                      } inline-flex items-center justify-between ml-2 text-sm md:text-base lg:text-lg font-semibold tracking-wide w-full `}
+                    >
                       Update Profile
                     </p>
                   </Link>
                 </span>
-                {/* <span className="p-2 my-2 flex items-center rounded-md hover:bg-gray-50 w-full text-gray-600 hover:text-black">
-                  <HiOutlineDocumentText
-                    className="flex-shrink-0 h-4 w-4"
-                    aria-hidden="true"
-                  />
-                  <Link to="/update-password">
-                    <p className="inline-flex items-center justify-between ml-2 text-sm font-medium w-full text-gray-600 hover:text-black">
-                      Change Password
-                    </p>
-                  </Link>
-                </span> */}
-                <span className="p-2 flex items-center rounded-md hover:bg-gray-50 w-full text-gray-600 hover:text-black">
+                <span className="p-2 flex items-center rounded-md w-full text-gray-600 hover:text-black">
                   <span className="mr-2">
                     <IoLockOpenOutline className="flex-shrink-0 h-4 w-4 md:w-5 md:h-5" />
                   </span>

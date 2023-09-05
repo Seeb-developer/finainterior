@@ -23,6 +23,13 @@ const UpdateProfile = () => {
     });
   };
 
+  const error = (msg) => {
+    messageApi.open({
+      type: "error",
+      content: msg,
+    });
+  };
+
   const [CustomerData, setCustomerData] = useState([]);
   const [loading, setloading] = useState(true);
 
@@ -111,7 +118,12 @@ const UpdateProfile = () => {
         .then((response) => response.json())
         .then((result) => {
           console.log(result);
-          success();
+          if (result.status === 200) {
+            success();
+          } else if (result.status === 400) {
+            setContactError(result.error.validation.mobile_no);
+            setEmailError(result.error.validation.email);
+          }
         })
         .catch((error) => console.log("error", error));
     }
@@ -201,7 +213,7 @@ const UpdateProfile = () => {
               <button
                 onClick={handleUpdateProfile}
                 type="submit"
-                className="md:text-sm leading-5 inline-flex items-center cursor-pointer transition ease-in-out duration-300 font-medium text-center justify-center border-0 border-transparent rounded-md placeholder-white focus-visible:outline-none focus:outline-none bg-black text-white px-5 md:px-6 lg:px-8 py-2 md:py-3 lg:py-3 hover:text-white h-12 mt-1 text-sm lg:text-sm w-full sm:w-auto"
+                className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-[#027100] border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
               >
                 Update Profile
               </button>
