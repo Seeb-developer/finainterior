@@ -163,10 +163,13 @@ const OrderDetail = () => {
                 </h1>
               </div>
               <Divider />
-              <div className="flex flex-col md:flex-col lg:flex-row justify-between items-center">
+              <div className="flex flex-col md:flex-col lg:flex-row justify-start md:justify-start lg:justify-between items-center">
                 <div>
                   <h1 className="text-gray-800 text-base tracking-wide font-bold">
-                    Order ID # {slug}
+                    Order ID #{" "}
+                    <span className="text-[#027100]">
+                      {OrderDetails && OrderDetails.order.razorpay_order_id}
+                    </span>
                   </h1>
                   <h1 className="text-gray-800 text-base tracking-wide font-bold">
                     Order Date :{" "}
@@ -177,10 +180,12 @@ const OrderDetail = () => {
                     </span>
                   </h1>
                 </div>
-                {OrderDetails && OrderDetails.order.status === "-1" ? (
+                {OrderDetails &&
+                OrderDetails.order.status === "-1" &&
+                OrderDetail.order.status === "2" ? (
                   false
                 ) : (
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col md:flex-col lg:flex-row items-center gap-2">
                     <button
                       onClick={() => setshowTracking(!showTracking)}
                       className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
@@ -220,6 +225,22 @@ const OrderDetail = () => {
                         index <= current ? orderTimeline[index].timeline : "",
                     }))}
                   />
+                  {OrderDetails && parseInt(OrderDetails.order.status) < 2 ? (
+                    <p className="text-red-500 font-semibold">
+                      Note: Please note that once your order has been
+                      dispatched, it cannot be canceled.
+                    </p>
+                  ) : (
+                    false
+                  )}
+                  {OrderDetails && parseInt(OrderDetails.order.status) >= 2 ? (
+                    <p className="text-[#027100] font-semibold">
+                      Your order has been dispatched, it is en route to you, and
+                      cancellation is no longer possible.
+                    </p>
+                  ) : (
+                    false
+                  )}
                 </div>
               )}
               <Divider />

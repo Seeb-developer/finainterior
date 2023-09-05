@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Divider, Skeleton, Steps, Spin } from "antd";
 import { LoadingOutlined } from "@ant-design/icons";
 import { Link } from "react-router-dom";
+import { MdOutlineDangerous } from "react-icons/md";
 
 const antIcon = <LoadingOutlined style={{ fontSize: 24 }} spin />;
 
@@ -21,6 +22,8 @@ const TrackOrder = () => {
   const [current, setCurrent] = useState(0);
 
   const skeletonArray = Array.from({ length: 5 }, (_, index) => index);
+
+  const [WrongOrderID, setWrongOrderID] = useState(false);
 
   const getAllOrderDetails = async () => {
     setInputError("");
@@ -38,7 +41,7 @@ const TrackOrder = () => {
 
       await fetch(
         process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-          `product/getOrder/${OrderID}`,
+          `product/track-order/${OrderID}`,
         requestOptions
       )
         .then((response) => response.json())
@@ -53,6 +56,10 @@ const TrackOrder = () => {
             setOrderTimeline(result.order.timeline);
             setCurrent(result.order.timeline.length - 1);
             setCustomerInvoiceLink(result.order.invoice_path);
+            setSkeletonLoad(false);
+            setIsLoading(false);
+          } else if (result.status === 404) {
+            setOrderDetails(false);
             setSkeletonLoad(false);
             setIsLoading(false);
           }
@@ -160,7 +167,7 @@ const TrackOrder = () => {
           Order Details :
         </h1>
         <hr />
-        {OrderDetails && (
+        {OrderDetails ? (
           <>
             {SkeletonLoad ? (
               <div className="">
@@ -201,7 +208,10 @@ const TrackOrder = () => {
                 <div className="flex flex-col md:flex-col lg:flex-row justify-between items-center">
                   <div>
                     <h1 className="text-gray-800 text-base tracking-wide font-bold">
-                      Order ID #50
+                      Order ID #{" "}
+                      <span className="text-[#027100]">
+                        {OrderDetails && OrderDetails.order.razorpay_order_id}
+                      </span>
                     </h1>
                     <h1 className="text-gray-800 text-base tracking-wide font-bold">
                       Order Date :{" "}
@@ -379,6 +389,15 @@ const TrackOrder = () => {
               </div>
             )}
           </>
+        ) : (
+          <div className="my-10">
+            <div className="flex justify-center">
+              <div>
+                <MdOutlineDangerous className="text-5xl md:text-7xl text-red-600" />
+              </div>
+            </div>
+            <p className="text-center">Please check your order ID. You may have enter incorrect Order Id.</p>
+          </div>
         )}
       </div>
     </Container>
