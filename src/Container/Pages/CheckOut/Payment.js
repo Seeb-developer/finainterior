@@ -96,7 +96,7 @@ const Payment = ({ AddressId, address, CouponValue }) => {
             key: process.env.REACT_APP_RAZORPAY_ID,
             amount: "50000",
             currency: "INR",
-            name: "Dorfee",
+            name: "Arrange Free",
             description: "Test Transaction",
             image: "/green-logo.png",
             order_id: result.order_id,

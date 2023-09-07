@@ -118,7 +118,7 @@ function AppRoutes() {
                     }
                   />
                   <Route
-                    path="/dorfees-catlogue"
+                    path="/arrange-free-catlogue"
                     element={
                       <React.Suspense>
                         <OurCatlogue />

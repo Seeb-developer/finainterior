@@ -374,13 +374,13 @@ const OrderDetail = () => {
                 </li>
                 <div className="flex justify-center">
                   <p className="mt-5 w-full tracking-wider text-sm font-semibold text-gray-700 text-justify">
-                    Welcome to Our Dedicated and Innovative Team at Dorfee! Our
+                    Welcome to Our Dedicated and Innovative Team at Arrange Free! Our
                     passion for excellence drives us to tirelessly pursue our
                     company's goals and provide you with an unparalleled
                     furniture buying experience. With a strong work ethic as our
                     foundation, each member of our team is committed to ensuring
                     your satisfaction through our hard work, attention to
-                    detail, and the highest quality of service. At Dorfee, we
+                    detail, and the highest quality of service. At Arrange Free, we
                     take pride in our team's innovative spirit, constantly
                     seeking fresh and creative solutions to make furniture
                     buying a seamless and exciting journey for you. Our
@@ -390,7 +390,7 @@ const OrderDetail = () => {
                     dedicated to turning your dreams into reality. With a
                     customer-centric approach, we're not merely furnishing
                     spaces – we're crafting comfortable and inspiring
-                    environments that you'll cherish. Join us at Dorfee and
+                    environments that you'll cherish. Join us at Arrange Free and
                     experience a team that's truly passionate about making
                     furniture buying easy and enjoyable for you.
                   </p>

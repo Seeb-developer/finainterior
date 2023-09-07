@@ -19,17 +19,17 @@ const PrivacyPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl text-center">
-                Dorfee Privacy Policy:
+                Arrange Free Privacy Policy:
               </p>
             </div>
             <div className="bg-white w-full flex flex-col gap-5">
               <div className="flex flex-col gap-1">
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
-                  At Dorfee, we value your privacy and are committed to
+                  At Arrange Free, we value your privacy and are committed to
                   protecting your personal information. This Privacy Policy
                   explains how we collect, use, disclose, and safeguard your
                   data when you access and use our ecommerce website and
-                  services. By using Dorfee, you consent to the practices
+                  services. By using Arrange Free, you consent to the practices
                   described in this policy.
                 </p>
                 <h1 className="font-bold font-serif">
@@ -37,7 +37,7 @@ const PrivacyPolicy = () => {
                 </h1>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
                   a. Personal Information: When you create an account or make a
-                  purchase on Dorfee, we may collect personal information such
+                  purchase on Arrange Free, we may collect personal information such
                   as your name, email address, shipping address, and payment
                   details.
                 </p>
@@ -47,7 +47,7 @@ const PrivacyPolicy = () => {
                   including IP address, browser type, and pages visited.
                 </p>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
-                  c. Cookies and Similar Technologies: Dorfee uses cookies and
+                  c. Cookies and Similar Technologies: Arrange Free uses cookies and
                   similar technologies to enhance your browsing experience and
                   analyze usage patterns. You can manage cookie preferences
                   through your browser settings.{" "}
@@ -86,7 +86,7 @@ const PrivacyPolicy = () => {
                 </p>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
                   b. Business Transfers: In the event of a merger, acquisition,
-                  or sale of Dorfee, your information may be transferred as part
+                  or sale of Arrange Free, your information may be transferred as part
                   of the transaction.{" "}
                 </p>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
@@ -98,7 +98,7 @@ const PrivacyPolicy = () => {
               <div className="flex flex-col gap-1">
                 <h1 className="font-bold font-serif">4. Data Security:</h1>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
-                  a. Dorfee employs industry-standard security measures to
+                  a. Arrange Free employs industry-standard security measures to
                   protect your personal information from unauthorized access,
                   alteration, or disclosure.
                 </p>
@@ -111,7 +111,7 @@ const PrivacyPolicy = () => {
               <div className="flex flex-col gap-1">
                 <h1 className="font-bold font-serif">5. Children's Privacy:</h1>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
-                  Dorfee is not intended for use by children under the age of
+                  Arrange Free is not intended for use by children under the age of
                   18. We do not knowingly collect personal information from
                   individuals under 18 years old. If you are a parent or
                   guardian and believe your child has provided us with their
@@ -154,10 +154,10 @@ const PrivacyPolicy = () => {
                 If you have any questions or concerns regarding our Privacy
                 Policy, please contact us at{" "}
                 <Link
-                  to="mailto:contact@dorfee.com"
+                  to="mailto:contact@Arrange Free.com"
                   className="underline italic text-red-900"
                 >
-                  contact@dorfee.com
+                  contact@Arrange Free.com
                 </Link>
               </p>
             </div>
@@ -175,14 +175,14 @@ const PrivacyPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl text-center">
-                Dorfee Product Warranty Policy:
+                Arrange Free Product Warranty Policy:
               </p>
             </div>
             <div className="">
               <div className="bg-white p-5 w-full flex flex-col gap-5">
                 <div className="flex flex-col gap-1">
                   <p className="text-sm text-gray-600 font-semibold">
-                    At Dorfee.com, we are committed to delivering furniture
+                    At Arrange Free.com, we are committed to delivering furniture
                     products of the highest quality to our valued customers. We
                     take great pride in the craftsmanship and materials used in
                     our products, and we stand behind their durability and
@@ -274,7 +274,7 @@ const PrivacyPolicy = () => {
                 <div className="flex flex-col gap-1">
                   <h1 className="font-bold font-serif">6. Exclusions:</h1>
                   <p className="text-sm text-gray-600 font-semibold">
-                    To the extent permitted by law, Dorfee.com disclaims all
+                    To the extent permitted by law, Arrange Free.com disclaims all
                     other warranties, expressed or implied, including any
                     warranty of merchantability or fitness for a particular
                     purpose. Our liability is limited to the repair or
@@ -298,7 +298,7 @@ const PrivacyPolicy = () => {
                     claim, please contact our customer support team. We are
                     dedicated to providing you with outstanding service and
                     ensuring your satisfaction with our products. Your trust in
-                    Dorfee.com is of utmost importance to us, and we are here to
+                    Arrange Free.com is of utmost importance to us, and we are here to
                     support you throughout your ownership of our furniture.
                   </p>
                 </div>
@@ -307,7 +307,7 @@ const PrivacyPolicy = () => {
           </div>
         </div>
       </div>
-      {/* Dorfee Return And Refund Policy */}
+      {/* Arrange Free Return And Refund Policy */}
       <div className="my-10">
         <div className="flex flex-col max-w-5xl mx-auto overflow-hidden rounded">
           <img
@@ -318,13 +318,13 @@ const PrivacyPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl">
-                Dorfee Return and Refund Policy:
+                Arrange Free Return and Refund Policy:
               </p>
             </div>
             <div className="bg-white p-5 w-full flex flex-col gap-5">
               <div className="flex flex-col gap-1">
                 <p className="text-sm text-gray-600 font-semibold">
-                  At Dorfee.com, we want you to be completely satisfied with
+                  At Arrange Free.com, we want you to be completely satisfied with
                   your furniture purchase. We understand that sometimes a
                   product may not meet your expectations or may arrive with an
                   issue. To ensure a hassle-free shopping experience, we have a

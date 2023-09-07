@@ -49,7 +49,7 @@ const OurCatlogue = () => {
             <span>
               Visit{" "}
               <span className="font-extrabold text-3xl text-[#027100] tracking-widest">
-                Dorfee's
+                Arrange Free's
               </span>{" "}
               Products
             </span>

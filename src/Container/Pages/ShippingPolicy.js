@@ -18,7 +18,7 @@ const ShippingPolicy = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl text-center">
-                Dorfee's Shipping Policies :
+                Arrange Free's Shipping Policies :
               </p>
             </div>
             <div className="bg-white w-full flex flex-col gap-5">
@@ -28,7 +28,7 @@ const ShippingPolicy = () => {
                 </h1>
                 <h1 className="font-bold text-lg">1. Shipping Methods:</h1>
                 <p className="text-sm text-gray-700  tracking-wide text-justify">
-                  Dorfee offers a variety of shipping methods to ensure that
+                  Arrange Free offers a variety of shipping methods to ensure that
                   your furniture reaches you in the most convenient and timely
                   manner. The available shipping options include:
                 </p>

@@ -226,7 +226,7 @@ const Footer = ({ isLogin, setIsLogin, setLoginModal }) => {
                 rel="noopener noreferrer"
                 className="text-[#FFE342]"
               >
-                Dorfee
+                arrangefree
               </span>
             </Link>
             , All rights reserved.

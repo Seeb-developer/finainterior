@@ -93,7 +93,7 @@ const BlogListing = () => {
                   Blogs
                 </span>
                 <h2 className="text-4xl font-semibold text-gray-100 leading-tight">
-                  Latest on Dorfee.
+                  Latest on Arrange Free.
                 </h2>
               </div>
             </a>

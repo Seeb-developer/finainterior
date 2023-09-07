@@ -1,10 +1,8 @@
-import { Modal } from "antd";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { FaHeart, FaShoppingCart, FaUser } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import Login from "../../Pages/Auth/Login";
-import Register from "../../Pages/Auth/Register";
 import { GoPrimitiveDot } from "react-icons/go";
+import { FaTruck } from "react-icons/fa";
 
 const MobileFooter = ({
   isLogin,
@@ -29,6 +27,15 @@ const MobileFooter = ({
     <div>
       <div className="flex flex-col h-full justify-between align-middle bg-black rounded cursor-pointer overflow-y-scroll flex-grow scrollbar-hide w-full"></div>
       <div className="lg:hidden bg-black fixed z-30 bottom-0 flex items-center justify-between w-full h-16 px-5 sm:px-10">
+        <Link
+          to="/track-your-order"
+          className="flex flex-col items-center relative"
+        >
+          <FaTruck className="text-[#fff]" size={25} />
+          {/* <figcaption className="text-xs font-semibold text-[#000] tracking-widest text-center">
+            Track Order
+          </figcaption> */}
+        </Link>
         {isLogin ? (
           <div className="relative">
             <Link

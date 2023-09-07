@@ -516,7 +516,7 @@ const SingleProductPage = () => {
                       <p className="flex">
                         <BsArrowRightCircleFill className="mt-1" />
                         <span className="font-semibold text-sm ml-2">
-                          New to Dorfee? Get Rs 2000 Off Your First Purchase!
+                          New to ArrangeFree? Get Rs 2000 Off Your First Purchase!
                           {/* Launch Sale -{" "} */}
                           <br />
                           <span className="text-gray-700">

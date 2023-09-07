@@ -20,14 +20,14 @@ const TermsAndConditions = () => {
           <div className="p-6 pb-12 m-4 mx-auto -mt-16  sm:px-10 sm:mx-12 lg:rounded-md bg-white rounded-lg shadow-lg">
             <div className="space-y-2">
               <p className="mb-4 text-2xl font-semibold sm:text-3xl text-center">
-                Terms and Conditions for Dorfee Ecommerce Website:{" "}
+                Terms and Conditions for Arrange Free Ecommerce Website:{" "}
               </p>
             </div>
             <div className="bg-white w-full flex flex-col gap-5">
               <div className="flex flex-col gap-1">
                 <h1 className="font-bold font-serif">1. Introduction:</h1>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
-                  Welcome to Dorfee! These terms and conditions govern your use
+                  Welcome to Arrange Free! These terms and conditions govern your use
                   of our ecommerce website and the services we provide. By
                   accessing and using our website, you agree to comply with
                   these terms. If you do not agree with any part of these terms,
@@ -38,7 +38,7 @@ const TermsAndConditions = () => {
                 <h1 className="font-bold font-serif">2. User Accounts:</h1>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
                   a. You must be at least 18 years old to create an account on
-                  Dorfee.
+                  Arrange Free.
                 </p>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
                   b. You are responsible for maintaining the confidentiality of
@@ -123,8 +123,8 @@ const TermsAndConditions = () => {
                   7. Intellectual Property:
                 </h1>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
-                  a. All content on Dorfee, including but not limited to logos,
-                  images, and text, is the property of Dorfee or its licensors.
+                  a. All content on Arrange Free, including but not limited to logos,
+                  images, and text, is the property of Arrange Free or its licensors.
                 </p>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
                   b. You may not use, reproduce, or distribute any content from
@@ -137,7 +137,7 @@ const TermsAndConditions = () => {
                 </h1>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
                   a. You agree not to engage in any illegal, unauthorized, or
-                  abusive activities on Dorfee.
+                  abusive activities on Arrange Free.
                 </p>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
                   b. You must not attempt to interfere with the proper
@@ -157,7 +157,7 @@ const TermsAndConditions = () => {
                   10. Limitation of Liability:
                 </h1>
                 <p className="text-sm text-gray-700 font-semibold tracking-wide text-justify">
-                  a. Dorfee and its affiliates shall not be liable for any
+                  a. Arrange Free and its affiliates shall not be liable for any
                   direct, indirect, incidental, or consequential damages arising
                   from the use or inability to use our services.
                 </p>
@@ -187,7 +187,7 @@ const TermsAndConditions = () => {
                 </p>
               </div>
               <p className="text-sm text-[#027100] font-semibold">
-                By using Dorfee, you acknowledge that you have read, understood,
+                By using Arrange Free, you acknowledge that you have read, understood,
                 and agreed to these terms and conditions. If you have any
                 questions or concerns, please contact us at{" "}
                 <Link to="mailto:contact@dorfee.com" className="underline italic text-red-900">contact@dorfee.com</Link>

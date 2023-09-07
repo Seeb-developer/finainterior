@@ -576,7 +576,7 @@ const NavbarTop = ({
         </div>
       </div>
       <Drawer
-        title={<div className="drawer-title">Dorfee</div>}
+        title={<div className="drawer-title">Arrange Free</div>}
         placement="right"
         onClose={onClose}
         open={open}
