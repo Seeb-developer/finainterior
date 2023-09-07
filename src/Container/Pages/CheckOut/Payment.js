@@ -112,7 +112,7 @@ const Payment = ({ AddressId, address, CouponValue }) => {
               contact: contact,
             },
             theme: {
-              color: "#000",
+              color: "#027100",
             },
           };
           const rzp = new Razorpay(options);
@@ -168,7 +168,7 @@ const Payment = ({ AddressId, address, CouponValue }) => {
         Name: name,
         Email: email,
         Contact: contact,
-        abdullah bandarkar
+        
       })} */}
       <h3 className="font-semibold text-gray-700 p-3 tracking-wider">
         Select Payment Method

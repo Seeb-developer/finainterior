@@ -18,28 +18,22 @@ import { Navigation } from "swiper/modules";
 const CategoryCards = ({
   className,
   data,
-  skeletonArray,
+  SubCategorySkeletonArray,
   SkeletonLoad,
   SelectedSubCategoryData,
-  setSelectedSubCategoryData,
   getAllProducts,
   setSubCategoryName,
-  scrollToSection
 }) => {
   return (
-    <div className="flex justify-center items-center gap-10 ">
+    <div className="flex justify-center items-center gap-10 mx-0 md:mx-40 lg:mx-64">
       {SkeletonLoad ? (
         <div className={`${className} my-10`}>
-          {skeletonArray.map((index) => (
+          {SubCategorySkeletonArray.map((index) => (
             <div key={index} className="flex justify-center relative">
               <Skeleton.Avatar
                 active={true}
                 style={{ height: 160, width: 160 }}
                 shape={"circle"}
-              />
-              <GiSofa
-                className="absolute top-9"
-                style={{ fontSize: 100, color: "#bfbfbf" }}
               />
             </div>
           ))}
@@ -73,7 +67,7 @@ const CategoryCards = ({
           {data.map((el, i) => (
             <SwiperSlide
               key={i}
-              className="w-1/2 bg-[#FFE342] rounded-lg my-2 md:my-8 mx-2"
+              className="w-1/2 bg-[#FFF] rounded-lg my-2 md:my-8 mx-2"
             >
               <div className="flex flex-col justify-center my-2">
                 {/* <Link target="_blank" to={`/category/${el.slug}`} className=""> */}
@@ -88,7 +82,6 @@ const CategoryCards = ({
                         onClick={() => {
                           getAllProducts(el.slug);
                           setSubCategoryName(el.title);
-                          scrollToSection()
                         }}
                         className={`rounded-[100%] transition-transform ease-in-out duration-700 w-[100px] h-[100px] md:w-[120px] md:h-[120px] ${
                           SelectedSubCategoryData === el.slug
@@ -97,7 +90,7 @@ const CategoryCards = ({
                         }`}
                       />
                       <div
-                        className={`absolute top-2 right-4 ${
+                        className={`absolute top-2 right-2 ${
                           SelectedSubCategoryData === el.slug
                             ? "block"
                             : "hidden"

@@ -19,6 +19,7 @@ const SubCategoryPage = () => {
 
   const [SkeletonLoad, setSkeletonLoad] = useState(true);
   const skeletonArray = Array.from({ length: 8 }, (_, index) => index);
+  const SubCategorySkeletonArray = Array.from({ length: 5 }, (_, index) => index);
   const skeletonForBestDealArray = Array.from(
     { length: 10 },
     (_, index) => index
@@ -120,8 +121,10 @@ const SubCategoryPage = () => {
   const [ProductCardData, setProductCardData] = useState([]);
   const [SubCategoryName, setSubCategoryName] = useState("");
 
+  const [ProductSkeletonLoad, setProductSkeletonLoad] = useState(true);
+
   const getAllProducts = async (id) => {
-    setSkeletonLoad(true);
+    setProductSkeletonLoad(true);
     setSelectedSubCategoryData(id);
     var myHeaders = new Headers();
     myHeaders.append("Content-Type", "application/json");
@@ -148,22 +151,10 @@ const SubCategoryPage = () => {
         // console.log(result);
         if (result.status === 200) {
           setProductCardData(result.data);
-          setSkeletonLoad(false);
+          setProductSkeletonLoad(false);
         }
       })
       .catch((error) => console.log("error", error));
-  };
-
-  const sectionRef = useRef(null);
-
-  const scrollToSection = () => {
-    if (sectionRef.current) {
-      const sectionPosition = sectionRef.current.offsetTop;
-      window.scrollTo({
-        top: sectionPosition,
-        behavior: "smooth", // Optional: Add smooth scrolling effect
-      });
-    }
   };
 
   return (
@@ -193,24 +184,23 @@ const SubCategoryPage = () => {
             SelectedSubCategoryData={SelectedSubCategoryData}
             setSelectedSubCategoryData={setSelectedSubCategoryData}
             getAllProducts={(slug) => getAllProducts(slug)}
-            skeletonArray={skeletonArray}
+            SubCategorySkeletonArray={SubCategorySkeletonArray}
             SkeletonLoad={SkeletonLoad}
             setSubCategoryName={setSubCategoryName}
-            scrollToSection={scrollToSection}
             className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-x-[30px] md:gap-x-[50px] gap-y-4 cursor-pointer"
           />
         </div>
         <div id="scroll-here" />
       </div>
-      <Divider className="border-t border-gray-200" />
-      <div className="p-2" ref={sectionRef}>
+      <div className="p-2">
         <h1 className="text-xl md:text-2xl font-semibold">
           {SubCategoryName} :
         </h1>
+        <Divider />
         <TopBargains
           bestDealData={ProductCardData}
           skeletonForBestDealArray={skeletonForBestDealArray}
-          SkeletonLoad={SkeletonLoad}
+          SkeletonLoad={ProductSkeletonLoad}
         />
       </div>
       <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20" />
