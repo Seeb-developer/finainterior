@@ -237,7 +237,8 @@ const SingleCategoryPage = () => {
     };
 
     await fetch(
-      `https://main-backend.hapspro.com/general/getFiltersParams?slug=${slug}&`,
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+        `general/getFiltersParams?slug=${slug}&`,
       requestOptions
     )
       .then((response) => response.json())
