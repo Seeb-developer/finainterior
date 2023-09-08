@@ -3,6 +3,7 @@ import { BiFilterAlt } from "react-icons/bi";
 import { FaRupeeSign } from "react-icons/fa";
 import { AiTwotoneStar } from "react-icons/ai";
 import { TbBrandAbstract, TbShoppingCartDiscount } from "react-icons/tb";
+import { Link } from "react-router-dom";
 
 const PriceArray = [
   "10k - 30k",
@@ -11,7 +12,7 @@ const PriceArray = [
   "1 Lakh - 2 Lakh",
 ];
 
-const Filter = ({ BrandName, setBrand, Brand, setPrice }) => {
+const Filter = ({ BrandName, setBrand, Brand, setPrice, SubCategoryName }) => {
   const [Rating, setRating] = useState("");
   const [Offer, setOffer] = useState("");
 
@@ -38,31 +39,16 @@ const Filter = ({ BrandName, setBrand, Brand, setPrice }) => {
       <form className="mt-4 border-gray-200 px-3">
         <h3 className="sr-only">Categories</h3>
         <ul role="list" className="px-2 py-3 font-medium text-gray-900">
-          <li>
-            <a href="/" className="block px-2 py-2">
-              Totes
-            </a>
-          </li>
-          <li>
-            <a href="/" className="block px-2 py-2">
-              Backpacks
-            </a>
-          </li>
-          <li>
-            <a href="/" className="block px-2 py-2">
-              Travel Bags
-            </a>
-          </li>
-          <li>
-            <a href="/" className="block px-2 py-2">
-              Hip Bags
-            </a>
-          </li>
-          <li>
-            <a href="/" className="block px-2 py-2">
-              Laptop Sleeves
-            </a>
-          </li>
+          {SubCategoryName &&
+            SubCategoryName.map((el, i) => {
+              return (
+                <li key={i}>
+                  <Link to={`/category/${el.slug}`} className="block px-2 py-2">
+                    {el.title}
+                  </Link>
+                </li>
+              );
+            })}
         </ul>
         <div className="border-t border-gray-200 px-4 py-6">
           <h3 className="-mx-2 -my-3 flow-root">

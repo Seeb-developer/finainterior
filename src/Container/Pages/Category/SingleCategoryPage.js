@@ -45,8 +45,10 @@ const SingleCategoryPage = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const { slug } = useParams();
+  const { slug, param1 } = useParams();
   const location = useLocation();
+
+  console.log(slug);
 
   const key = `${slug}-${location.pathname}`;
   const [loading, setLoading] = useState(true);
@@ -222,27 +224,33 @@ const SingleCategoryPage = () => {
   const formattedData = formatData(slug);
 
   const [BrandName, setBrandName] = useState([]);
+  const [SubCategoryName, setSubCategoryName] = useState([]);
 
-  const getAllBrand = async () => {
+  const getFilters = async () => {
+    var myHeaders = new Headers();
+    myHeaders.append("Content-Type", "application/json");
+
     var requestOptions = {
       method: "GET",
+      headers: myHeaders,
       redirect: "follow",
     };
 
     await fetch(
-      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "brand/getAllBrand",
+      `https://main-backend.hapspro.com/general/getFiltersParams?slug=${slug}&`,
       requestOptions
     )
       .then((response) => response.json())
       .then((result) => {
-        console.log(result);
-        setBrandName(result.Brand);
+        // console.log(result);
+        setBrandName(result.Brands);
+        setSubCategoryName(result.Sub_Category);
       })
       .catch((error) => console.log("error", error));
   };
 
   useEffect(() => {
-    getAllBrand();
+    getFilters();
   }, []);
 
   return (
@@ -263,6 +271,7 @@ const SingleCategoryPage = () => {
           <div className="hidden md:hidden lg:block w-[20%] my-4">
             <Filter
               BrandName={BrandName}
+              SubCategoryName={SubCategoryName}
               setBrand={setBrand}
               Brand={Brand}
               setPrice={setPrice}

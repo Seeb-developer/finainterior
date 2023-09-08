@@ -167,7 +167,7 @@ const NavbarTop = ({
     };
 
     await fetch(
-      "https://main-backend.hapspro.com/product/getSearchAll",
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "product/getSearchAll",
       requestOptions
     )
       .then((response) => response.json())
@@ -258,7 +258,7 @@ const NavbarTop = ({
                   <input
                     type="text"
                     id="default-search"
-                    className="block w-full p-2 pl-3 text-sm text-gray-900 border border-gray-500 rounded-lg md:rounded-lg lg:rounded-2xl xl:rounded-2xl bg-gray-50 focus:outline-none"
+                    className="block w-full p-2 pl-3 text-sm text-[#027100] font-semibold border border-gray-500 rounded-lg md:rounded-lg lg:rounded-2xl xl:rounded-2xl bg-gray-50 focus:outline-none"
                     placeholder="Search Sofa, Rug, Center Table..."
                     value={searchValue}
                     onChange={handleOnChange}

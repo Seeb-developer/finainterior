@@ -62,7 +62,7 @@ const BestDeal2 = ({
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-1 md:gap-x-4 gap-y-1 md:gap-y-4 mt-2">
                 {bestDealData.length > 0 ? (
-                  bestDealData.map((el, i) => {
+                  bestDealData.slice(0, 10).map((el, i) => {
                     return (
                       <div
                         className="relative shadow-md rounded-2xl flex justify-center mx-1 md:mx-1 xl:mx-0"

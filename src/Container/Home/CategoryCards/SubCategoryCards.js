@@ -25,7 +25,7 @@ const CategoryCards = ({
   setSubCategoryName,
 }) => {
   return (
-    <div className="flex justify-center items-center gap-10 mx-0 md:mx-40 lg:mx-64">
+    <div className="flex justify-center items-center gap-10 px-0 md:px-40 lg:px-64">
       {SkeletonLoad ? (
         <div className={`${className} my-10`}>
           {SubCategorySkeletonArray.map((index) => (
@@ -56,20 +56,20 @@ const CategoryCards = ({
             },
             768: {
               slidesPerView: 3,
-              spaceBetween: 30,
+              spaceBetween: 10,
             },
             1804: {
-              slidesPerView: data.length <= 6 ? data.length : 6,
-              spaceBetween: 30,
+              slidesPerView: data.length <= 5 ? data.length : 5,
+              spaceBetween: 10,
             },
           }}
         >
           {data.map((el, i) => (
             <SwiperSlide
               key={i}
-              className="w-1/2 bg-[#FFF] rounded-lg my-2 md:my-8 mx-2"
+              className="w-1/2 bg-[#FFF] rounded-lg my-2 md:my-0 md:mt-7 mx-2"
             >
-              <div className="flex flex-col justify-center my-2">
+              <div className="flex flex-col justify-center my-1">
                 {/* <Link target="_blank" to={`/category/${el.slug}`} className=""> */}
                 <div className="flex flex-col justify-center">
                   <div className={`flex justify-center`}>
@@ -81,7 +81,10 @@ const CategoryCards = ({
                         alt="Not Available"
                         onClick={() => {
                           getAllProducts(el.slug);
-                          setSubCategoryName(el.title);
+                          setSubCategoryName({
+                            name: el.title,
+                            slug: el.slug,
+                          });
                         }}
                         className={`rounded-[100%] transition-transform ease-in-out duration-700 w-[100px] h-[100px] md:w-[120px] md:h-[120px] ${
                           SelectedSubCategoryData === el.slug
@@ -108,9 +111,18 @@ const CategoryCards = ({
                       SelectedSubCategoryData === el.slug
                         ? "text-[#027100]"
                         : "text-[#000]"
-                    } font-bold text-center pt-1 text-xs md:text-base lg:text-base xl:text-base`}
+                    } font-bold text-center pt-1 text-xs md:text-sm capitalize`}
                   >
-                    {el.title === null ? "" : el.title}
+                    {el.title === null
+                      ? ""
+                      : el.title
+                          .toLowerCase()
+                          .split(" ")
+                          .map(
+                            (word) =>
+                              word.charAt(0).toUpperCase() + word.slice(1)
+                          )
+                          .join(" ")}
                   </figcaption>
                 </div>
                 {/* </Link> */}

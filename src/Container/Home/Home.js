@@ -139,10 +139,12 @@ const Home = () => {
     <Container className="mt-2 md:mt-2 lg:mt-0 error-message">
       <LandingCarousal />
       <div className="my-10">
-        <Heading
-          Heading="Step Inside a World of Home Interiors"
-          spanHeading="Browse by Categories"
-        />
+        <h1 className="text-xl md:text-2xl text-center text-gray-800 tracking-wider">
+          Step Inside a World of Home Interiors{" "}
+          <span className="text-xl md:text-2xl font-extrabold text-[#027100]">
+            Browse by Categories
+          </span>
+        </h1>
         <CategoryCards
           linkTo="/sub-category"
           data={data}

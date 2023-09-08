@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import SubCategoryCards from "../../Home/CategoryCards/SubCategoryCards";
 import BestDeal2 from "../../Home/BestDeal/BestDeal2";
 import CategoryPageCarousal from "../../../Components/Carousal/CategoryPageCarousal";
@@ -8,6 +8,7 @@ import Container from "../../Container";
 import TopBargains from "../../Home/BestDeal/TopBargains";
 import { Divider } from "antd";
 import Banner from "../../Home/Banner/Banner";
+import { HiArrowNarrowRight } from "react-icons/hi";
 
 const SubCategoryPage = () => {
   let { slug } = useParams();
@@ -19,7 +20,10 @@ const SubCategoryPage = () => {
 
   const [SkeletonLoad, setSkeletonLoad] = useState(true);
   const skeletonArray = Array.from({ length: 8 }, (_, index) => index);
-  const SubCategorySkeletonArray = Array.from({ length: 5 }, (_, index) => index);
+  const SubCategorySkeletonArray = Array.from(
+    { length: 5 },
+    (_, index) => index
+  );
   const skeletonForBestDealArray = Array.from(
     { length: 10 },
     (_, index) => index
@@ -46,7 +50,10 @@ const SubCategoryPage = () => {
         // console.log(result);
         if (result.status === 200) {
           setSubCategoryData(result);
-          setSubCategoryName(result.HomeZone_Sub_Category[0].title);
+          setSubCategoryName({
+            name: result.HomeZone_Sub_Category[0].title,
+            slug: result.HomeZone_Sub_Category[0].slug,
+          });
           // setSelectedSubCategoryData(
           //   SelectedSubCategoryData
           //     ? SelectedSubCategoryData
@@ -177,7 +184,7 @@ const SubCategoryPage = () => {
           </p>
         </div>
       </div>
-      <div className="sticky top-[110px] md:top-20 z-10 bg-white">
+      <div className="static md:static lg:sticky top-[110px] md:top-20 z-10 bg-white">
         <div className="">
           <SubCategoryCards
             data={SubCategoryData.HomeZone_Sub_Category}
@@ -194,7 +201,7 @@ const SubCategoryPage = () => {
       </div>
       <div className="p-2">
         <h1 className="text-xl md:text-2xl font-semibold">
-          {SubCategoryName} :
+          {SubCategoryName.name} :
         </h1>
         <Divider />
         <TopBargains
@@ -202,8 +209,19 @@ const SubCategoryPage = () => {
           skeletonForBestDealArray={skeletonForBestDealArray}
           SkeletonLoad={ProductSkeletonLoad}
         />
+        <div className="flex justify-center md:justify-center lg:justify-end ">
+          <Link
+            to={`/category/${SubCategoryName.slug}`}
+            className="hover:underline flex gap-2 items-center text-white bg-[#027100] p-1 md:p-1.5 px-10 md:px-24 rounded-full text-xs md:text-base"
+          >
+            View more product of {SubCategoryName.name}
+            <span>
+              <HiArrowNarrowRight />
+            </span>
+          </Link>
+        </div>
       </div>
-      <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20" />
+      <hr className="border-t-[0.5px] border-gray-200 mx-2 md:mx-10 lg:mx-20 xl:mx-20 my-5" />
       <Banner bannerImage={OfferBanner} className="mx-2 xl:mx-0" />
       <BestDeal2
         bestDealData={BestDealData}
