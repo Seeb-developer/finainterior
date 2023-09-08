@@ -58,6 +58,10 @@ const CategoryCards = ({
               slidesPerView: data.length <= 3 ? data.length : 3,
               spaceBetween: 10,
             },
+            1200: {
+              slidesPerView: data.length <= 4 ? data.length : 4,
+              spaceBetween: 10,
+            },
             1804: {
               slidesPerView: data.length <= 5 ? data.length : 5,
               spaceBetween: 10,
