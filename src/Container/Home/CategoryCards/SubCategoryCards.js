@@ -55,7 +55,7 @@ const CategoryCards = ({
               spaceBetween: 20,
             },
             768: {
-              slidesPerView: 3,
+              slidesPerView: data.length <= 3 ? data.length : 3,
               spaceBetween: 10,
             },
             1804: {
@@ -69,7 +69,7 @@ const CategoryCards = ({
               key={i}
               className="w-1/2 bg-[#FFF] rounded-lg my-2 md:my-0 md:mt-7 mx-2"
             >
-              <div className="flex flex-col justify-center my-1">
+              <div className="flex flex-col justify-center my-2">
                 {/* <Link target="_blank" to={`/category/${el.slug}`} className=""> */}
                 <div className="flex flex-col justify-center">
                   <div className={`flex justify-center`}>
