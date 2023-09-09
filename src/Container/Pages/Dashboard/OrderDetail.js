@@ -380,7 +380,7 @@ const OrderDetail = () => {
                           "
                         </p>
                         <p className="ml-auto flex-shrink-0 font-bold text-[#027100]">
-                        ₹{OrderDetails && OrderDetails.order.coupon_details.coupon_type_name}/-
+                        ₹{OrderDetails && OrderDetails.order.coupon_details.discount_amount}/-
                         </p>
                       </div>
                     ) : (
