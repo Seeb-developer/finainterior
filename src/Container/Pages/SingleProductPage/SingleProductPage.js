@@ -509,7 +509,7 @@ const SingleProductPage = () => {
                           <span className="text-gray-700">
                             Use code{" "}
                             <span className="font-bold font-sans text-black text-base">
-                              WEDORFEE
+                              WEARRANGE
                             </span>{" "}
                             during checkout and save big
                           </span>
