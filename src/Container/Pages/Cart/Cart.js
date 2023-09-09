@@ -261,7 +261,7 @@ const Cart = () => {
                               <div className="flex justify-end items-center space-x-2">
                                 <div>
                                   <p className="text-[#027100] text-base md:text-lg lg:text-xl font-semibold tracking-wider">
-                                    ₹{el.discounted_price}
+                                    ₹{Math.floor(el.discounted_price)}
                                   </p>
                                   <p className="strike-through-red text-sm text-gray-900 tracking-wider text-center">
                                     Rs {parseInt(el.actual_price)}/-
