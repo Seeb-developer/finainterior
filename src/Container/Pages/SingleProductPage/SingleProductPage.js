@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AiFillStar } from "react-icons/ai";
-import { IoMdArrowDropright } from "react-icons/io";
 import { BsArrowRightCircleFill } from "react-icons/bs";
 import { FiPlus, FiMinus, FiX } from "react-icons/fi";
 import { AiOutlineShoppingCart } from "react-icons/ai";
@@ -20,8 +19,6 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import DetailTabs from "./DetailTabs";
 import Review from "../Review/Review";
-import Login from "../Auth/Login";
-import Register from "../Auth/Register";
 import { UserContext } from "../../../Context/UserContext";
 import Lightbox from "react-spring-lightbox";
 import ModalHeader from "./ModalHeader";
@@ -35,20 +32,10 @@ const SingleProductPage = () => {
   const key = `${slug}-${location.pathname}`;
   let Navigate = useNavigate();
 
-  const { isLogin, setIsLogin } = useContext(UserContext);
+  const { isLogin } = useContext(UserContext);
   const { cartCount, setCartCount } = useContext(CartContext);
-  const { loginModal, setLoginModal } = useContext(LoginContext);
+  const { setLoginModal } = useContext(LoginContext);
 
-  // const [loginModal, setLoginModal] = useState(false);
-  const [showLogin, setShowLogin] = useState(true);
-
-  const handleRegister = () => {
-    setShowLogin(false);
-  };
-
-  const handleLogin = () => {
-    setShowLogin(true);
-  };
 
   const makeStyle = {
     backgroundColor: "#fff",
@@ -548,7 +535,7 @@ const SingleProductPage = () => {
                               {/* <FiMinus size={20} /> */} -
                             </span>
                           </button>
-                          <p className="font-semibold flex items-center justify-center h-full  transition-colors duration-250 ease-in-out cursor-default flex-shrink-0 text-base text-heading w-8 md:w-20 xl:w-20">
+                          <p className="font-semibold flex items-center justify-center h-full transition-colors duration-250 ease-in-out cursor-default flex-shrink-0 text-base text-heading w-8 md:w-20 xl:w-20">
                             {quantity}
                           </p>
                           <button

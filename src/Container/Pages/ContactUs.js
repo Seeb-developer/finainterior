@@ -297,9 +297,9 @@ const ContactUs = () => {
         <img src="/images/contact/b4.png" alt="" className="w-full" />
       </div> */}
       {/* Banner */}
-      <div className="bg-gradient-to-t from-[#e7eff9] to-[#fff] border py-5 mx-5 md:mx-5 lg:mx-10 xl:mx-10 rounded-2xl">
+      <div className="bg-gradient-to-t from-[#dbdbdb] to-[#fff] border py-5 mx-5 md:mx-5 lg:mx-10 xl:mx-10 rounded-2xl">
         <div className="flex flex-col md:flex-col lg:flex-row xl:flex-row justify-around items-center">
-          <img src="/images/contact/truck.png" alt="" />
+          <img src="/images/contact/truck.jpg" alt="" />
           <div>
             <p className="text-[20px] md:text-[20px] lg:text-[40px] xl:text-[40px] leading-[48px] font-[500] text-center">
               Let’s get in touch and get your

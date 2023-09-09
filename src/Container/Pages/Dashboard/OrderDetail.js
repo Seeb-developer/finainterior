@@ -87,15 +87,22 @@ const OrderDetail = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [MessageError, setMessageError] = useState("");
 
-  const cancelOrder = () => {
+  const cancelValidate = () => {
+    if (Message === "") {
+      setMessageError("Please tell us why you are cancelling this order..");
+    } else {
+      setModalOpen(true);
+    }
+  };
+
+  const cancelOrder = (id) => {
     setIsLoading(true);
-
     var myHeaders = new Headers();
     myHeaders.append("Content-Type", "application/json");
     var raw = JSON.stringify({
-      order_id: slug,
-      status: -1,
+      order_id: id,
       remark: Message,
     });
 
@@ -107,7 +114,7 @@ const OrderDetail = () => {
     };
 
     fetch(
-      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "admin/update-order-status",
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "customer/cancel-order",
       requestOptions
     )
       .then((response) => response.json())
@@ -144,11 +151,11 @@ const OrderDetail = () => {
                 </h1>
                 <h1 className="text-xl md:text-xl lg:text-3xl text-black tracking-wide font-extrabold">
                   Your order is{" "}
-                  {OrderDetails && OrderDetails.order.status === "0" ? (
+                  {OrderDetails && OrderDetails.order.status === "1" ? (
                     <span className="text-[#027100]">Confirmed!</span>
-                  ) : OrderDetails && OrderDetails.order.status === "1" ? (
-                    <span className="text-[#027100]">Dispatched!</span>
                   ) : OrderDetails && OrderDetails.order.status === "2" ? (
+                    <span className="text-[#027100]">Dispatched!</span>
+                  ) : OrderDetails && OrderDetails.order.status === "3" ? (
                     <span className="text-[#027100]">Out for delivery!</span>
                   ) : OrderDetails && OrderDetails.order.status === "-1" ? (
                     <span className="text-red-600">Canceled!</span>
@@ -157,9 +164,13 @@ const OrderDetail = () => {
                   )}
                 </h1>
                 <h1 className="text-gray-700 text-sm md:text-base tracking-wider font-semibold">
-                  {OrderDetails && OrderDetails.order.status === "1"
-                    ? "Your order has been confirmed and will be delivered soon"
-                    : "Your order is being prepared with care. Please stay tuned!"}
+                  {OrderDetails && OrderDetails.order.status === "1" ? (
+                    "Your order has been confirmed and will be delivered soon"
+                  ) : OrderDetails && OrderDetails.order.status === "-1" ? (
+                    <p className="text-red-600">Your Order is cancelled</p>
+                  ) : (
+                    "Your order is being prepared with care. Please stay tuned!"
+                  )}
                 </h1>
               </div>
               <Divider />
@@ -180,18 +191,22 @@ const OrderDetail = () => {
                     </span>
                   </h1>
                 </div>
-                {OrderDetails &&
-                OrderDetails.order.status === "-1" &&
-                OrderDetail.order.status === "2" ? (
+                {(OrderDetails && OrderDetails.order.status === "-1") ||
+                OrderDetails.order.status === "2" ? (
                   false
                 ) : (
                   <div className="flex flex-col md:flex-col lg:flex-row items-center gap-2">
-                    <button
-                      onClick={() => setshowTracking(!showTracking)}
-                      className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
-                    >
-                      Cancel Order
-                    </button>
+                    {(OrderDetails && OrderDetails.order.status === "2") ||
+                    (OrderDetails && OrderDetails.order.status === "-1") ? (
+                      false
+                    ) : (
+                      <button
+                        onClick={() => setshowTracking(!showTracking)}
+                        className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
+                      >
+                        Cancel Order
+                      </button>
+                    )}
                     <button
                       onClick={() =>
                         downloadFile(
@@ -205,7 +220,11 @@ const OrderDetail = () => {
                   </div>
                 )}
               </div>
-              <Divider />
+              {OrderDetails && OrderDetails.order.status === "-1" ? (
+                false
+              ) : (
+                <Divider />
+              )}
               {/* Tracking Bar */}
               {OrderDetails && OrderDetails.order.status === "-1" ? (
                 false
@@ -228,7 +247,7 @@ const OrderDetail = () => {
                   {OrderDetails && parseInt(OrderDetails.order.status) < 2 ? (
                     <p className="text-red-500 font-semibold">
                       Note: Please note that once your order has been
-                      dispatched, it cannot be canceled.
+                      dispatched, it cannot be cancelled.
                     </p>
                   ) : (
                     false
@@ -310,11 +329,16 @@ const OrderDetail = () => {
                             >
                               {el.name}
                             </Link>
-                            <p className="text-xs md:text-sm tracking-wider font-semibold">
-                              ₹ {parseInt(el.actual_price)} /-
-                            </p>
+                            <div className="flex gap-3">
+                              <p className="text-[#027100] text-sm md:text-base tracking-wider font-semibold">
+                                ₹{parseInt(el.discounted_price)}/-
+                              </p>
+                              <p className="text-xs md:text-sm strike-through-red tracking-wider">
+                                ₹{parseInt(el.actual_price)}/-
+                              </p>
+                            </div>
                             <p className="text-xs md:text-base tracking-wider absolute bottom-3">
-                              Quantity :
+                              Quantity :{" "}
                               <span className="font-semibold text-xs md:text-base">
                                 {el.quantity}
                               </span>
@@ -332,7 +356,7 @@ const OrderDetail = () => {
                     <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
                       <p>Subtotal</p>
                       <p className="ml-auto flex-shrink-0 text-gray-500 font-bold">
-                        ₹ {OrderDetails && OrderDetails.order.subtotal}
+                        ₹{OrderDetails && OrderDetails.order.subtotal}/-
                       </p>
                     </div>
                     <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
@@ -344,9 +368,24 @@ const OrderDetail = () => {
                     <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
                       <p>Discount</p>
                       <p className="ml-auto flex-shrink-0 font-bold text-[#027100]">
-                        {OrderDetails && OrderDetails.order.discount}
+                      ₹{OrderDetails && OrderDetails.order.discount}/-
                       </p>
                     </div>
+                    {OrderDetails && OrderDetails.order.coupon_details ? (
+                      <div className="flex gap-16 items-center justify-between py-2 text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
+                        <p>
+                          Coupon applied "
+                          {OrderDetails &&
+                            OrderDetails.order.coupon_details.coupon_code}
+                          "
+                        </p>
+                        <p className="ml-auto flex-shrink-0 font-bold text-[#027100]">
+                        ₹{OrderDetails && OrderDetails.order.coupon_details.coupon_type_name}/-
+                        </p>
+                      </div>
+                    ) : (
+                      false
+                    )}
                     <Divider />
                     <div className="flex gap-16 justify-between items-center text-sm w-full font-semibold text-gray-500 last:border-b-0 last:text-base last:pb-0 tracking-wider">
                       <p>Order Total</p>
@@ -374,25 +413,25 @@ const OrderDetail = () => {
                 </li>
                 <div className="flex justify-center">
                   <p className="mt-5 w-full tracking-wider text-sm font-semibold text-gray-700 text-justify">
-                    Welcome to Our Dedicated and Innovative Team at Arrange Free! Our
-                    passion for excellence drives us to tirelessly pursue our
-                    company's goals and provide you with an unparalleled
-                    furniture buying experience. With a strong work ethic as our
-                    foundation, each member of our team is committed to ensuring
-                    your satisfaction through our hard work, attention to
-                    detail, and the highest quality of service. At Arrange Free, we
-                    take pride in our team's innovative spirit, constantly
-                    seeking fresh and creative solutions to make furniture
-                    buying a seamless and exciting journey for you. Our
-                    dedication goes beyond just delivering furniture; it's about
-                    making your vision come to life. We understand that your
-                    space is a reflection of your personality, and our team is
-                    dedicated to turning your dreams into reality. With a
-                    customer-centric approach, we're not merely furnishing
-                    spaces – we're crafting comfortable and inspiring
-                    environments that you'll cherish. Join us at Arrange Free and
-                    experience a team that's truly passionate about making
-                    furniture buying easy and enjoyable for you.
+                    Welcome to Our Dedicated and Innovative Team at Arrange
+                    Free! Our passion for excellence drives us to tirelessly
+                    pursue our company's goals and provide you with an
+                    unparalleled furniture buying experience. With a strong work
+                    ethic as our foundation, each member of our team is
+                    committed to ensuring your satisfaction through our hard
+                    work, attention to detail, and the highest quality of
+                    service. At Arrange Free, we take pride in our team's
+                    innovative spirit, constantly seeking fresh and creative
+                    solutions to make furniture buying a seamless and exciting
+                    journey for you. Our dedication goes beyond just delivering
+                    furniture; it's about making your vision come to life. We
+                    understand that your space is a reflection of your
+                    personality, and our team is dedicated to turning your
+                    dreams into reality. With a customer-centric approach, we're
+                    not merely furnishing spaces – we're crafting comfortable
+                    and inspiring environments that you'll cherish. Join us at
+                    Arrange Free and experience a team that's truly passionate
+                    about making furniture buying easy and enjoyable for you.
                   </p>
                 </div>
               </div>
@@ -409,11 +448,16 @@ const OrderDetail = () => {
                     defaultValue={""}
                     onChange={(e) => setMessage(e.target.value)}
                   />
+                  {MessageError && (
+                    <div className="font-semibold text-red-600">
+                      {MessageError}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => setModalOpen(true)}
+                  onClick={cancelValidate}
                   className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
                 >
                   Cancel Order
@@ -451,7 +495,7 @@ const OrderDetail = () => {
         </p>
         <div className="flex items-center gap-2 mt-5">
           <button
-            onClick={cancelOrder}
+            onClick={() => cancelOrder(OrderDetails && OrderDetails.order.id)}
             className="p-2 bg-[#FFE342] w-60 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2"
           >
             {isLoading ? (

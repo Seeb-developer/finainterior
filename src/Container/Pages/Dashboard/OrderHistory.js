@@ -78,8 +78,8 @@ const OrderHistory = () => {
           </>
         ) : (
           <React.Fragment>
-            {ReversedData.length > 0 ? (
-              ReversedData.map((el, index) => {
+            {getData.length > 0 ? (
+              getData.map((el, index) => {
                 return (
                   <div
                     className="bg-white mt-2 rounded-md shadow-lg relative"
@@ -91,16 +91,16 @@ const OrderHistory = () => {
                           <p className="text-sm font-bold md:text-sm ">
                             Order ID :{" "}
                           </p>
-                          <p className="text-gray-500 font-serif text-xs md:text-sm">
+                          <p className="text-gray-700 text-xs md:text-sm">
                             {el.id}
                           </p>
                         </div>
                         <div className="flex items-center gap-1">
                           <p className="font-bold text-sm md:text-sm">
-                            Subtotal :{" "}
+                            Total :{" "}
                           </p>
                           <p className="text-gray-800 text-xs md:text-sm">
-                            ₹{el.subtotal}/-
+                            ₹{el.total}/-
                           </p>
                         </div>
                       </div>

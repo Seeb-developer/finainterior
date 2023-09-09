@@ -13,6 +13,9 @@ import MainPageFeatures from "./MainPageFeatures";
 import CategoryFooter from "../Layout/Footer/CategoryFooter";
 import Catlog from "./Catlog/Catlog";
 import SectDescription from "../../Components/Heading/SectDescription";
+import { CartContext } from "../../Context/CartContext";
+import { message } from "antd";
+import { LoginContext } from "../../Context/LoginContext";
 
 const Home = () => {
   const { isLogin } = useContext(UserContext);
@@ -20,6 +23,9 @@ const Home = () => {
   const [data, setData] = useState([]);
   const [SkeletonLoad, setSkeletonLoad] = useState(true);
   const skeletonArray = Array.from({ length: 8 }, (_, index) => index);
+  const { wishlistCount, setWishlistCount } = useContext(CartContext);
+  const [messageApi, contextHolder] = message.useMessage();
+  const { setLoginModal } = useContext(LoginContext);
 
   const getAllCategory = () => {
     setSkeletonLoad(true);
@@ -135,8 +141,74 @@ const Home = () => {
     getBanners();
   }, []);
 
+  const handleHeartClick = async (id) => {
+    if (isLogin === false) {
+      setLoginModal(true);
+    } else {
+      var myHeaders = new Headers();
+      myHeaders.append("Content-Type", "application/json");
+
+      var raw = JSON.stringify({
+        product_id: id,
+        customer_id: localStorage.getItem("CID"),
+      });
+
+      var requestOptions = {
+        method: "POST",
+        headers: myHeaders,
+        body: raw,
+        redirect: "follow",
+      };
+
+      await fetch(
+        process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "wishlist/wishlistcreate",
+        requestOptions
+      )
+        .then((response) => response.json())
+        .then((result) => {
+          console.log(result);
+          if (result.status === 200) {
+            setWishlistCount(parseInt(wishlistCount + 1));
+            getBestDeals();
+            success();
+          }
+        })
+        .catch((error) => console.log("error", error));
+    }
+  };
+  const deleted = () => {
+    messageApi.error("Removed From Wishlist!");
+  };
+  const success = () => {
+    messageApi.success("Added To Wishlist!");
+  };
+  const handleDeleteWishlist = async (el) => {
+    var requestOptions = {
+      method: "DELETE",
+      redirect: "follow",
+    };
+
+    await fetch(
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+        `wishlist/deletewishlist/${el.whishlist_id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        console.log(result);
+        if (result.status === 200) {
+          setWishlistCount(parseInt(wishlistCount - 1));
+          getBestDeals();
+          deleted();
+          // setLoading(false);
+        }
+      })
+      .catch((error) => console.log("error", error));
+  };
+
   return (
     <Container className="mt-2 md:mt-2 lg:mt-0 error-message">
+      {contextHolder}
       <LandingCarousal />
       <div className="my-10">
         <h1 className="text-xl md:text-2xl text-center text-gray-800 tracking-wider">
@@ -163,6 +235,8 @@ const Home = () => {
         bestDealData={bestDealData}
         skeletonForBestDealArray={skeletonForBestDealArray}
         SkeletonLoad={SkeletonLoad}
+        handleHeartClick={handleHeartClick}
+        handleDeleteWishlist={handleDeleteWishlist}
       />
       <RecentlyVisited />
       <CategoryFooter Category={data} />

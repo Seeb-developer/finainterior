@@ -37,7 +37,10 @@ const Address = () => {
 
   const getCustomerData = async () => {
     var myHeaders = new Headers();
-    myHeaders.append("Authorization", 'Bearer ' + localStorage.getItem("token"));
+    myHeaders.append(
+      "Authorization",
+      "Bearer " + localStorage.getItem("token")
+    );
 
     var requestOptions = {
       method: "GET",
@@ -103,6 +106,10 @@ const Address = () => {
       setLoader(false);
     }, 2000);
   };
+
+  useEffect(() => {
+    handleGetMyLocation();
+  }, []);
 
   const [fName, setFName] = useState("");
   const [lName, setLName] = useState("");

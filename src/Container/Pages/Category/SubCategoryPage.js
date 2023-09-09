@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import SubCategoryCards from "../../Home/CategoryCards/SubCategoryCards";
 import BestDeal2 from "../../Home/BestDeal/BestDeal2";
@@ -6,9 +6,13 @@ import CategoryPageCarousal from "../../../Components/Carousal/CategoryPageCarou
 import Heading from "../../../Components/Heading/Heading";
 import Container from "../../Container";
 import TopBargains from "../../Home/BestDeal/TopBargains";
-import { Divider } from "antd";
+import { Divider, message } from "antd";
 import Banner from "../../Home/Banner/Banner";
 import { HiArrowNarrowRight } from "react-icons/hi";
+import { CartContext } from "../../../Context/CartContext";
+import { useContext } from "react";
+import { UserContext } from "../../../Context/UserContext";
+import { LoginContext } from "../../../Context/LoginContext";
 
 const SubCategoryPage = () => {
   let { slug } = useParams();
@@ -17,6 +21,11 @@ const SubCategoryPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [key]);
+
+  const { wishlistCount, setWishlistCount } = useContext(CartContext);
+  const [messageApi, contextHolder] = message.useMessage();
+  const { isLogin } = useContext(UserContext);
+  const { setLoginModal } = useContext(LoginContext);
 
   const [SkeletonLoad, setSkeletonLoad] = useState(true);
   const skeletonArray = Array.from({ length: 8 }, (_, index) => index);
@@ -130,6 +139,7 @@ const SubCategoryPage = () => {
 
   const [ProductSkeletonLoad, setProductSkeletonLoad] = useState(true);
 
+
   const getAllProducts = async (id) => {
     setProductSkeletonLoad(true);
     setSelectedSubCategoryData(id);
@@ -164,8 +174,74 @@ const SubCategoryPage = () => {
       .catch((error) => console.log("error", error));
   };
 
+  const handleHeartClick = async (id) => {
+    if (isLogin === false) {
+      setLoginModal(true);
+    } else {
+      var myHeaders = new Headers();
+      myHeaders.append("Content-Type", "application/json");
+
+      var raw = JSON.stringify({
+        product_id: id,
+        customer_id: localStorage.getItem("CID"),
+      });
+
+      var requestOptions = {
+        method: "POST",
+        headers: myHeaders,
+        body: raw,
+        redirect: "follow",
+      };
+
+      await fetch(
+        process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "wishlist/wishlistcreate",
+        requestOptions
+      )
+        .then((response) => response.json())
+        .then((result) => {
+          console.log(result);
+          if (result.status === 200) {
+            setWishlistCount(parseInt(wishlistCount + 1));
+            getAllProducts(SelectedSubCategoryData);
+            success();
+          }
+        })
+        .catch((error) => console.log("error", error));
+    }
+  };
+  const deleted = () => {
+    messageApi.error("Removed From Wishlist!");
+  };
+  const success = () => {
+    messageApi.success("Added To Wishlist!");
+  };
+  const handleDeleteWishlist = async (el) => {
+    var requestOptions = {
+      method: "DELETE",
+      redirect: "follow",
+    };
+
+    await fetch(
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+        `wishlist/deletewishlist/${el.whishlist_id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((result) => {
+        console.log(result);
+        if (result.status === 200) {
+          setWishlistCount(parseInt(wishlistCount - 1));
+          getAllProducts(SelectedSubCategoryData);
+          deleted();
+          // setLoading(false);
+        }
+      })
+      .catch((error) => console.log("error", error));
+  };
+
   return (
     <Container>
+      {contextHolder}
       <CategoryPageCarousal
         SubCategoryBanners={Banners}
         SkeletonLoad={SkeletonLoad}
@@ -208,6 +284,8 @@ const SubCategoryPage = () => {
           bestDealData={ProductCardData}
           skeletonForBestDealArray={skeletonForBestDealArray}
           SkeletonLoad={ProductSkeletonLoad}
+          handleDeleteWishlist={handleDeleteWishlist}
+          handleHeartClick={handleHeartClick}
         />
         <div className="flex justify-center md:justify-center lg:justify-end ">
           <Link

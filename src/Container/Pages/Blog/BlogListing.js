@@ -72,10 +72,10 @@ const BlogListing = () => {
       ) : (
         <main className="mt-10 mx-2 md:mx-10 lg:mx-20 xl:mx-20 error-message">
           <div className="block md:flex md:space-x-2 px-2 lg:p-0">
-            <a
+            <Link
               className="mb-4 md:mb-0 w-full relative rounded inline-block"
               style={{ height: "24em" }}
-              href="./blog.html"
+              to="/blogs"
             >
               <div
                 className="absolute left-0 bottom-0 w-full h-full z-10"
@@ -96,7 +96,7 @@ const BlogListing = () => {
                   Latest on Arrange Free.
                 </h2>
               </div>
-            </a>
+            </Link>
             {/* <a
               className="w-full md:w-1/3 relative rounded"
               style={{ height: "24em" }}

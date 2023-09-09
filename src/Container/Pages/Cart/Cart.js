@@ -166,9 +166,9 @@ const Cart = () => {
   const handleGoAddress = () => {
     Navigate({
       pathname: "/checkout",
-      search: createSearchParams({
-        CartAmount: subtotal,
-      }).toString(),
+      // search: createSearchParams({
+      // CartAmount: subtotal,
+      // }).toString(),
     });
   };
 
@@ -267,30 +267,21 @@ const Cart = () => {
                                     Rs {parseInt(el.actual_price)}/-
                                   </p>
                                 </div>
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  fill="none"
-                                  viewBox="0 0 24 24"
-                                  strokeWidth="1.5"
-                                  stroke="currentColor"
-                                  className="h-5 w-5 cursor-pointer duration-150 hover:text-red-500"
+                                <button
                                   onClick={() => handleRemoveCartItems(el)}
                                 >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M6 18L18 6M6 6l12 12"
+                                  <RiDeleteBin6Line
+                                    className="text-lg md:text-2xl lg:text-2xl font-semibold mx-1 hover:text-red-500"
+                                    size={18}
                                   />
-                                </svg>
+                                </button>
                               </div>
                               <div className="flex items-center font-bold text-sm mt-3">
                                 <p className="mr-2 tracking-wider">Qty</p>
                                 <div className="flex items-center border text-black border-black rounded-md p-0.5">
                                   {parseInt(el.quantity) === 1 ? (
                                     <button
-                                      onClick={() =>
-                                        handleRemoveCartItems(el)
-                                      }
+                                      onClick={() => handleRemoveCartItems(el)}
                                     >
                                       <RiDeleteBin6Line
                                         className="text-lg md:text-2xl lg:text-2xl font-semibold mx-1 hover:text-red-500"

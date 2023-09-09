@@ -48,7 +48,6 @@ const SingleCategoryPage = () => {
   const { slug, param1 } = useParams();
   const location = useLocation();
 
-  console.log(slug);
 
   const key = `${slug}-${location.pathname}`;
   const [loading, setLoading] = useState(true);
@@ -220,7 +219,7 @@ const SingleCategoryPage = () => {
       })
       .catch((error) => console.log("error", error));
   };
-
+ 
   const formattedData = formatData(slug);
 
   const [BrandName, setBrandName] = useState([]);

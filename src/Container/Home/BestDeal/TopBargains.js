@@ -14,6 +14,8 @@ const BestDeal2 = ({
   bestDealData,
   skeletonForBestDealArray,
   SkeletonLoad,
+  handleDeleteWishlist,
+  handleHeartClick
 }) => {
   const BestDealRef = useRef(null);
   const [isIntersecting, setIsIntersecting] = useState(false);
@@ -154,6 +156,21 @@ const BestDeal2 = ({
                                 </div>
                               </div>
                             </div>
+                          </div>
+                          <div className="mt-0.5 absolute top-2 right-2 md:right-4">
+                            <Heart
+                              isActive={el.is_wishlist === 1 ? true : false}
+                              onClick={() =>
+                                el.is_wishlist === 1
+                                  ? handleDeleteWishlist(el)
+                                  : handleHeartClick(el.id)
+                              }
+                              animationScale={1.25}
+                              style={{ width: 20 }}
+                              className={`${
+                                el.is_wishlist === 1 ? "animate-bounce" : ""
+                              }`}
+                            />
                           </div>
                           {parseInt(el.discounted_percent) === 0 ? (
                             false
