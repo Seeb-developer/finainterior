@@ -367,7 +367,7 @@ const SingleProductPage = () => {
                         >
                           <div
                             className={`relative w-[85px] h-[85px] md:w-[100px] md:h-[100px] border bg-slate-100 flex justify-center ${
-                              activeIndex === i ? "border-2 border-black" : ""
+                              activeIndex === i ? "border-2 border-[#027100]" : ""
                             }`}
                           >
                             <img

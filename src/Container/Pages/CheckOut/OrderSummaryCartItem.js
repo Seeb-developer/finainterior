@@ -105,12 +105,13 @@ const OrderSummaryCartItem = ({
           </div>
           <div className="flex items-center mt-4 py-4 lg:py-4 text-sm w-full font-semibold text-heading last:border-b-0 last:text-base last:pb-0">
             <form className="w-full">
+              
+              <div className="flex flex-col sm:flex-row items-start justify-end relative">
               {CouponNotValid && (
-                <div className="text-red-500 text-xs font-semibold error-message mx-2">
+                <div className="text-red-500 text-xs font-semibold error-message mx-2 absolute left-0 -top-4">
                   {CouponNotValid}
                 </div>
               )}
-              <div className="flex flex-col sm:flex-row items-start justify-end relative">
                 <input
                   type="text"
                   placeholder="Input your coupon code"
@@ -119,11 +120,11 @@ const OrderSummaryCartItem = ({
                 />
                 <button
                   onClick={applyCoupon}
-                  className="p-1.5 bg-[#FFE342] w-28 md:w-40 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-[#027100] hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2 absolute right-1 top-1"
+                  className="p-1.5 bg-[#FFE342] w-28 md:w-40 text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-[#027100] border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2 absolute right-1 top-1"
                   disabled={isLoading === true}
                 >
                   {isLoading ? (
-                    <Spin indicator={antIcon} className="text-white" />
+                    <Spin indicator={antIcon} className="text-[#027100]" />
                   ) : (
                     "Apply"
                   )}

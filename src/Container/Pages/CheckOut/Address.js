@@ -515,7 +515,7 @@ const Address = () => {
                 <div className="flex flex-col md:flex-row lg:flex-row justify-end mt-10">
                   <div className="w-full md:w-60 lg:w-60">
                     <button
-                      className="bg-indigo-50 border tracking-wider border-indigo-100 rounded py-3 text-center text-sm font-medium text-gray-700 hover:text-gray-800 hover:border-gray-300 transition-all flex justify-center font-serif w-full"
+                      className="bg-indigo-50 border tracking-wider border-indigo-100 rounded-full py-3 text-center text-sm font-medium text-gray-700 hover:text-gray-800 hover:border-gray-300 transition-all flex justify-center font-serif w-full"
                       //   onClick={handleBack}
                     >
                       <span className="text-xl mr-2">
@@ -528,7 +528,7 @@ const Address = () => {
                     <button
                       onClick={handleAddAddress}
                       type="submit"
-                      className="bg-black border border-black transition-all hover:scale-110 duration-500 rounded py-3 text-center text-sm font-serif font-medium text-white flex justify-center w-full"
+                      className="p-2 bg-[#FFE342] w-full text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase flex justify-center items-center gap-2" 
                     >
                       <span className="flex justify-center text-center tracking-wider">
                         Confirm
