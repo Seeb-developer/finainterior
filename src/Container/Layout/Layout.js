@@ -15,6 +15,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import Container from "../Container";
 import { LoginContext } from "../../Context/LoginContext";
+import { RxCross1 } from "react-icons/rx";
 
 const Layout = ({ children }) => {
   const { isLogin, setIsLogin } = useContext(UserContext);
@@ -95,8 +96,55 @@ const Layout = ({ children }) => {
   const currentUrl = window.location.href;
   const isVendorStore = currentUrl.includes("vendor-store");
 
+  const [AppLink, setAppLink] = useState(true);
+  const [UserPhone, setUserPhone] = useState("");
+
+  useEffect(() => {
+    const userAgent = navigator.userAgent;
+
+    if (userAgent.match(/iPhone|iPad|iPod/i)) {
+      // User is on an Apple device (iOS)
+      setUserPhone("IPhone");
+      // console.log("This user is using an Apple device (iOS).");
+    } else if (userAgent.match(/Android/i)) {
+      // User is on an Android device
+      // console.log("This user is using an Android device.");
+      setUserPhone("Android");
+    } else {
+      // User is on another type of device or browser
+      // console.log("This user is using a different device or browser.");
+      setUserPhone("Desktop");
+    }
+  }, []);
+
   return (
     <div>
+      {AppLink && (
+        <div className="block md:block lg:hidden p-1 bg-[#027100] rounded-b-sm py-2">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs text-white">
+              Discover the magic of Arrange Free on the Play Store today!
+            </p>
+            <button
+              className="text-xs bg-[#ffe342] p-1 font-semibold rounded-sm"
+              onClick={() =>
+                UserPhone === "Android"
+                  ? window.open(
+                      "https://play.google.com/store/apps/details?id=com.arrange_free"
+                    )
+                  : window.open(
+                      "https://apps.apple.com/in/app/dorfee/id6462861358"
+                    )
+              }
+            >
+              Download
+            </button>
+            <button onClick={() => setAppLink(false)}>
+              <RxCross1 className="text-white" />
+            </button>
+          </div>
+        </div>
+      )}
       <div className="absolute bottom-[30%] right-[72px] z-10">
         <div className="fixed flex flex-col gap-4">
           <div className="bg-white p-2 shadow-xl rounded-l-md border-t border-l border-b border-gray-400  flex justify-center">
