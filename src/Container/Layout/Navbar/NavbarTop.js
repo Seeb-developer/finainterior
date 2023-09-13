@@ -3,16 +3,15 @@ import { Link, useNavigate } from "react-router-dom";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdArrowDropright } from "react-icons/io";
 import { BsTruck } from "react-icons/bs";
-import { Drawer, Dropdown, Modal } from "antd";
+import { Drawer, Dropdown } from "antd";
 import { AiOutlineHeart, AiOutlineShoppingCart } from "react-icons/ai";
 import { ImProfile } from "react-icons/im";
 import { TbPackage } from "react-icons/tb";
 import { RiUserSharedFill } from "react-icons/ri";
 import { FiArrowUpLeft } from "react-icons/fi";
-import Login from "../../Pages/Auth/Login";
-import Register from "../../Pages/Auth/Register";
 import { CgProfile } from "react-icons/cg";
 import { GoPrimitiveDot } from "react-icons/go";
+import { HiOutlineWrenchScrewdriver } from "react-icons/hi2";
 
 const NavbarTop = ({
   isLogin,
@@ -210,6 +209,7 @@ const NavbarTop = ({
     <nav className="relative bg-white">
       <div className="mx-2 md:mx-2 lg:mx-2 xl:mx-10 2xl:mx-14">
         <div className="py-1 md:py-3 grid grid-cols-6 items-center gap-4">
+          {/* Logo */}
           <div className="col-start-1 col-span-5 md:col-span-2 lg:col-span-2">
             {/* <Link
               to=""
@@ -225,7 +225,8 @@ const NavbarTop = ({
               />
             </Link>
           </div>
-          <div className="hidden md:hidden lg:block col-start-3 col-span-2">
+          {/* Search */}
+          <div className="hidden md:hidden lg:block col-start-3 col-span-3">
             <form
               className="w-full relative"
               // onSubmit={GoToSearchPage}
@@ -461,8 +462,21 @@ const NavbarTop = ({
               )}
             </form>
           </div>
-          <div className="hidden md:block lg:block xl:block col col-start-6">
+          {/* Right Links */}
+          <div className="hidden md:block lg:block xl:block col col-start-7">
             <div className="flex justify-end gap-5 ml-2 items-center">
+              <Link
+                to="/arrange-free-home+interior+services"
+                className="flex flex-col items-center relative"
+              >
+                <HiOutlineWrenchScrewdriver
+                  size={25}
+                  className="text-[#027100]"
+                />
+                <p className="text-xs font-semibold text-[#000] tracking-widest">
+                  Interior Services
+                </p>
+              </Link>
               <Link
                 to="/track-your-order"
                 className="flex flex-col items-center relative"
@@ -566,6 +580,7 @@ const NavbarTop = ({
               )}
             </div>
           </div>
+          {/* Hamburger Menu */}
           <div className="block md:block lg:hidden xl:hidden">
             <div className="flex justify-end">
               <button onClick={showDrawer}>

@@ -46,10 +46,10 @@ const MobileFooter = ({
               <FaShoppingCart className="text-white w-6 h-6 drop-shadow-xl" />
             </Link>
             <GoPrimitiveDot
-              className="text-red-600 absolute left-2.5 -top-[7px]"
+              className="text-red-600 absolute left-2.5 -top-[9px]"
               size={25}
             />
-            <p className="text-[10px] font-semibold absolute text-white right-[0px] -top-0.5">
+            <p className="text-[10px] font-semibold absolute text-white right-[0px] -top-1">
               {cartCount}
             </p>
           </div>

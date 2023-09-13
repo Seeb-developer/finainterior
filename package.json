@@ -8,6 +8,7 @@
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "antd": "^5.4.7",
+    "env-cmd": "^10.1.0",
     "js-confetti": "^0.11.0",
     "razorpay": "^2.8.6",
     "react": "^18.2.0",
@@ -20,6 +21,7 @@
     "react-otp-input": "^3.0.2",
     "react-router-dom": "^6.11.1",
     "react-scripts": "5.0.1",
+    "react-scroll": "^1.8.9",
     "react-share": "^4.4.1",
     "react-spinners": "^0.13.8",
     "react-spring-lightbox": "^1.7.1",
@@ -32,7 +34,9 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "start:production": "env-cmd -f .env.production react-scripts start",
     "build": "react-scripts build",
+    "build:production": "env-cmd -f .env.production react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

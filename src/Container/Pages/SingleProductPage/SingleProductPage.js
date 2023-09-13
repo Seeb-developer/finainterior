@@ -333,7 +333,7 @@ const SingleProductPage = () => {
                           className="relative w-[360px] h-[360px] md:w-[580px] md:h-[580px] lg:w-[580px] lg:h-[580px] xl:w-[580px] xl:h-[580px] rounded"
                         >
                           <img
-                            src={`${process.env.REACT_APP_HAPS_MEDIA_BASE_URL}${image.path_900x500}`}
+                            src={`${process.env.REACT_APP_HAPS_MEDIA_BASE_URL}${image.path_580x580}`}
                             alt=""
                             className="object-cover cursor-pointer max-w-[360px] max-h-[360px] md:max-w-[580px] md:max-h-[580px] lg:max-w-[580px] lg:max-h-[580px] xl:max-w-[580px] xl:max-h-[580px] absolute left-[50%] top-[50%] transform translate-x-[-50%] translate-y-[-50%]"
                             onClick={() => setImagePreviewOpen(true)}
@@ -371,7 +371,7 @@ const SingleProductPage = () => {
                             }`}
                           >
                             <img
-                              src={`${process.env.REACT_APP_HAPS_MEDIA_BASE_URL}${image.path_128x128}`}
+                              src={`${process.env.REACT_APP_HAPS_MEDIA_BASE_URL}${image.path_360x360}`}
                               alt=""
                               className={`p-0.5 cursor-pointer max-w-[85px] max-h-[85px] md:max-w-[100px] md:max-h-[100px] absolute left-[50%] top-[50%] transform translate-x-[-50%] translate-y-[-50%]
                           `}
@@ -391,16 +391,17 @@ const SingleProductPage = () => {
                     <p className="text-sm text-gray-700 tracking-wider">
                       (by {el.brand_name})
                     </p>
-                    <Link
-                      target="_blank"
-                      to={`/vendor-store/${el.brand_slug}`}
+                    <div
+                      // target="_blank"
+                      // to={`/vendor-store/${el.brand_slug}`}
                       className="text-xs underline text-gray-500 tracking-wider"
+                      
                     >
                       View more products by{" "}
                       <span className="text-[#027100] font-semibold text-sm">
                         {el.brand_name}
                       </span>
-                    </Link>
+                    </div>
                   </div>
                   {/* Rating & Wishlist section */}
                   <div className="flex items-center gap-2 md:gap-4 lg:gap-4 xl:gap-4">
@@ -618,7 +619,7 @@ const SingleProductPage = () => {
                   images={el.images.map((image) => ({
                     src:
                       process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-                      image.path_900x500,
+                      image.path_1620x1620,
                     loading: "lazy",
                     alt: "Image is not available",
                   }))}

@@ -120,28 +120,36 @@ const Layout = ({ children }) => {
   return (
     <div>
       {AppLink && (
-        <div className="block md:block lg:hidden p-1 bg-[#027100] rounded-b-sm py-2">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-white">
-              Discover the magic of Arrange Free on the Play Store today!
-            </p>
-            <button
-              className="text-xs bg-[#ffe342] p-1 font-semibold rounded-sm"
-              onClick={() =>
-                UserPhone === "Android"
-                  ? window.open(
-                      "https://play.google.com/store/apps/details?id=com.arrange_free"
-                    )
-                  : window.open(
-                      "https://apps.apple.com/in/app/dorfee/id6462861358"
-                    )
-              }
-            >
-              Download
-            </button>
-            <button onClick={() => setAppLink(false)}>
-              <RxCross1 className="text-white" />
-            </button>
+        <div className="block md:block lg:hidden p-1 bg-[#ffe342] rounded-lg py-2 m-1">
+          <div className="flex items-center mx-2">
+            <div className="w-[65%]">
+              <p className="text-sm font-semibold tracking-widest text-[#027100]">
+                Discover More!
+              </p>
+              <p className="text-xs text-[#000] font-semibold">
+                Download Our App From{" "}
+                {UserPhone === "IPhone" ? "App Store" : "Play Store"}!
+              </p>
+            </div>
+            <div className="w-[35%] flex justify-between">
+              <button
+                className="text-xs bg-[#4cc54a] text-white p-1 font-semibold rounded-sm px-5"
+                onClick={() =>
+                  UserPhone === "Android"
+                    ? window.open(
+                        "https://play.google.com/store/apps/details?id=com.arrange_free"
+                      )
+                    : window.open(
+                        "https://apps.apple.com/in/app/dorfee/id6462861358"
+                      )
+                }
+              >
+                Get App
+              </button>
+              <button onClick={() => setAppLink(false)}>
+                <RxCross1 className="text-[#027100]" />
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -190,15 +198,19 @@ const Layout = ({ children }) => {
           </button>
         </div>
       )}
-      <NavbarTop
-        isLogin={isLogin}
-        setIsLogin={setIsLogin}
-        cartCount={cartCount}
-        wishlistCount={wishlistCount}
-        setLoginModal={setLoginModal}
-        loginModal={loginModal}
-      />
-      {isVendorStore ? (
+      {window.location.href.includes("interior") ? (
+        false
+      ) : (
+        <NavbarTop
+          isLogin={isLogin}
+          setIsLogin={setIsLogin}
+          cartCount={cartCount}
+          wishlistCount={wishlistCount}
+          setLoginModal={setLoginModal}
+          loginModal={loginModal}
+        />
+      )}
+      {isVendorStore || window.location.href.includes("interior") ? (
         false
       ) : (
         <Container>
@@ -209,15 +221,19 @@ const Layout = ({ children }) => {
       <div className="sticky top-0 z-[100]">
         {categoryAppear && (
           <div className="appearing-animate">
-            <NavbarTop
-              isLogin={isLogin}
-              setIsLogin={setIsLogin}
-              cartCount={cartCount}
-              wishlistCount={wishlistCount}
-              setLoginModal={setLoginModal}
-              loginModal={loginModal}
-            />
-            {isVendorStore ? (
+            {window.location.href.includes("interior") ? (
+              false
+            ) : (
+              <NavbarTop
+                isLogin={isLogin}
+                setIsLogin={setIsLogin}
+                cartCount={cartCount}
+                wishlistCount={wishlistCount}
+                setLoginModal={setLoginModal}
+                loginModal={loginModal}
+              />
+            )}
+            {isVendorStore || window.location.href.includes("interior") ? (
               false
             ) : (
               <>

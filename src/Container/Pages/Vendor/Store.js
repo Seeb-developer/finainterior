@@ -21,125 +21,6 @@ import TopBargains from "../../Home/BestDeal/TopBargains";
 import CategoryBar from "../../../Components/Category/CategoryBar";
 
 const Store = () => {
-  // let { slug } = useParams();
-  // const [Wishlist, setWishlist] = useState(false);
-  // const [messageApi, contextHolder] = message.useMessage();
-  // const [StoreCategory, setStoreCategory] = useState([]);
-  // const [StoreProducts, setStoreProducts] = useState([]);
-  // const GetStoreDetails = async (status) => {
-  //   setSkeletonLoad(status);
-  //   var requestOptions = {
-  //     method: "GET",
-  //     redirect: "follow",
-  //   };
-
-  //   await fetch(
-  //     process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-  //       `brand/getBrandBySlug/haps-pro`,
-  //     requestOptions
-  //   )
-  //     .then((response) => response.json())
-  //     .then((result) => {
-  //       // console.log(result);
-  //       if (result.status === 200) {
-  //         setStoreCategory(result.data.categories);
-  //         setStoreProducts(result.data.products);
-  //         setSkeletonLoad(false);
-  //       }
-  //     })
-  //     .catch((error) => console.log("error", error));
-  // };
-
-  // useEffect(() => {
-  //   GetStoreDetails(true);
-  // }, []);
-
-  // const handleHeartClick = async (id) => {
-  //   var myHeaders = new Headers();
-  //   myHeaders.append("Content-Type", "application/json");
-
-  //   var raw = JSON.stringify({
-  //     product_id: id,
-  //     customer_id: localStorage.getItem("CID"),
-  //   });
-
-  //   var requestOptions = {
-  //     method: "POST",
-  //     headers: myHeaders,
-  //     body: raw,
-  //     redirect: "follow",
-  //   };
-
-  //   await fetch(
-  //     process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "wishlist/wishlistcreate",
-  //     requestOptions
-  //   )
-  //     .then((response) => response.json())
-  //     .then((result) => {
-  //       console.log(result);
-  //       if (result.status === 200) {
-  //         GetStoreDetails(false);
-  //         success();
-  //       }
-  //     })
-  //     .catch((error) => console.log("error", error));
-  // };
-  // const success = () => {
-  //   messageApi.success("Added To Wishlist!");
-  // };
-  // const deleted = () => {
-  //   messageApi.error("Removed From Wishlist!");
-  // };
-  // const handleDeleteWishlist = async (el) => {
-  //   var requestOptions = {
-  //     method: "DELETE",
-  //     redirect: "follow",
-  //   };
-
-  //   await fetch(
-  //     process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-  //       `wishlist/deletewishlist/${el.whishlist_id}`,
-  //     requestOptions
-  //   )
-  //     .then((response) => response.json())
-  //     .then((result) => {
-  //       console.log(result);
-  //       if (result.status === 200) {
-  //         GetStoreDetails(false);
-  //         deleted();
-  //         // setLoading(false);
-  //       }
-  //     })
-  //     .catch((error) => console.log("error", error));
-  // };
-
-  // const items = [
-  //   {
-  //     key: "1",
-  //     label: (
-  //       <>
-  //         {StoreCategory.map((label, i) => (
-  //           <p className="font-[400] tracking-wider text-lg" key={i}>
-  //             {label.title}
-  //           </p>
-  //         ))}
-  //       </>
-  //     ),
-  //     children: (
-  //       <>
-  //         <ProductListingCard
-  //           ProductCardData={StoreProducts}
-  //           handleDeleteWishlist={handleDeleteWishlist}
-  //           handleHeartClick={handleHeartClick}
-  //           categorySlug={slug}
-  //           skeletonArray={skeletonArray}
-  //           SkeletonLoad={SkeletonLoad}
-  //         />
-  //       </>
-  //     ),
-  //   },
-  // ];
-
   const { isLogin } = useContext(UserContext);
 
   const [data, setData] = useState([]);
@@ -263,11 +144,11 @@ const Store = () => {
             SkeletonLoad={SkeletonLoad}
           />
         </div>
-        <Banner bannerImage={OfferBanner} className="mx-2 xl:mx-0" />
+        {/* <Banner bannerImage={OfferBanner} className="mx-2 xl:mx-0" /> */}
         <MainPageFeatures />
-        <Catlog />
-        <RecentlyVisited />
-        <CategoryFooter />
+        {/* <Catlog /> */}
+        {/* <RecentlyVisited /> */}
+        <CategoryFooter Category={data} />
       </Container>
     </>
   );

@@ -35,6 +35,7 @@ import BlogListing from "./Container/Pages/Blog/BlogListing";
 import BlogDetailing from "./Container/Pages/Blog/BlogDetailing";
 import PaymentVerification from "./Container/Pages/CheckOut/PaymentVerification";
 import GetQuote from "./Container/Pages/GetQuote";
+import InteriorServices from "./Container/Pages/InteriorServices";
 
 function AppRoutes() {
   const [isLogin, setIsLogin] = useState(
@@ -122,6 +123,14 @@ function AppRoutes() {
                     element={
                       <React.Suspense>
                         <OurCatlogue />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/arrange-free-home+interior+services"
+                    element={
+                      <React.Suspense>
+                        <InteriorServices />
                       </React.Suspense>
                     }
                   />

@@ -241,6 +241,45 @@ const Home = () => {
       <RecentlyVisited />
       <CategoryFooter Category={data} />
       {isLogin === true ? <RecentlyVisited2 ProductsPerView={10} /> : false}
+      <section className="bg-gray-50">
+        <div className="mx-auto max-w-screen-xl px-4 py-12 lg:flex lg:h-1/2 lg:items-center">
+          <div className="mx-auto max-w-xl text-center">
+            <h1 className="text-3xl font-extrabold sm:text-5xl">
+              Explore our app!
+              <strong className="font-extrabold text-red-700 sm:block">
+                Download now!
+              </strong>
+            </h1>
+            <p className="mt-4 sm:text-xl/relaxed">
+              Discover our mobile app for the best home interior experience!
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <div className="flex justify-center items-center gap-5">
+                <img
+                  src="/images/social/appStore.jpeg"
+                  alt=""
+                  className="h-[50px] w-[150px] object-contain cursor-pointer transition-all ease-in-out duration-700 hover:scale-105"
+                  onClick={() =>
+                    window.open(
+                      "https://apps.apple.com/in/app/dorfee/id6462861358"
+                    )
+                  }
+                />
+                <img
+                  src="/images/social/googlePlay.jpeg"
+                  alt=""
+                  onClick={() =>
+                    window.open(
+                      "https://play.google.com/store/apps/details?id=com.arrange_free"
+                    )
+                  }
+                  className="h-[50px] w-[150px] object-contain cursor-pointer transition-all ease-in-out duration-700 hover:scale-105"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </Container>
   );
 };
