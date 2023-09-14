@@ -53,6 +53,13 @@ const Footer = ({ isLogin, setIsLogin, setLoginModal }) => {
                     </p>
                   </Link>
                 </li>
+                <li className="flex items-baseline">
+                  <Link to="/Sales-Service-Task-Force">
+                    <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">
+                      Sales Service Task Force
+                    </p>
+                  </Link>
+                </li>
                 {/* <li className="flex items-baseline">
                   <Link to="/blog">
                   <p className="text-gray-100 inline-block w-full hover:text-[#FFE342]">

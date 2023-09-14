@@ -35,12 +35,13 @@ const Home = () => {
     };
 
     fetch(
-      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "admin/getHomeZoneAppliances",
+      // process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "admin/getHomeZoneAppliances",
+      "/admin/getHomeZoneAppliances",
       requestOptions
     )
       .then((response) => response.json())
       .then((result) => {
-        // console.log(result);
+        // console.log('result',result);
         if (result.status === 200) {
           setData(result.data);
           setSkeletonLoad(false);
@@ -101,7 +102,8 @@ const Home = () => {
     };
 
     await fetch(
-      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "general/getBestDeal",
+      // process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "general/getBestDeal",
+      "/general/getBestDeal",
       requestOptions
     )
       .then((response) => response.json())

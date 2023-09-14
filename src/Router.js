@@ -36,6 +36,7 @@ import BlogDetailing from "./Container/Pages/Blog/BlogDetailing";
 import PaymentVerification from "./Container/Pages/CheckOut/PaymentVerification";
 import GetQuote from "./Container/Pages/GetQuote";
 import InteriorServices from "./Container/Pages/InteriorServices";
+import SalesServiceTaskForce from "./Container/Pages/SalesServiceTaskForce";
 
 function AppRoutes() {
   const [isLogin, setIsLogin] = useState(
@@ -275,6 +276,14 @@ function AppRoutes() {
                     element={
                       <React.Suspense>
                         <ContactUs />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/Sales-Service-Task-Force"
+                    element={
+                      <React.Suspense>
+                        <SalesServiceTaskForce />
                       </React.Suspense>
                     }
                   />

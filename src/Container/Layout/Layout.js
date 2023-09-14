@@ -36,8 +36,9 @@ const Layout = ({ children }) => {
       };
 
       await fetch(
-        process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-          `admin/getHomeZoneAppliances`,
+        // process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+        //   `admin/getHomeZoneAppliances`,
+          `/admin/getHomeZoneAppliances`,
         requestOptions
       )
         .then((response) => response.json())
