@@ -255,7 +255,7 @@ function IntriorServices() {
           position: "relative",
         }}
       >
-        <img src="./banner.jpg" className="w-full object-cover" />
+        <img src="./IMG_4975.png" className="w-full object-cover" />
         <Link
           to="/"
           className="absolute top-0 h-[50px] w-[60px] lg:h-[153.5px] lg:w-[280px] md:h-[130px] md:w-[180px] "
@@ -523,6 +523,133 @@ function IntriorServices() {
         <hr className="mx-7" />
       </div>
       <div className="mt-8">
+        <div className="text-center text-4xl font-semibold">Interior Designs Complete Premium Packages</div>
+      </div>
+      <div className="container mx-auto py-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+          {/* Card 1 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-110">
+            <p className="text-xl font-semibold">1 BHK</p>
+            <p className="text-gray-500 mt-2">Starting From</p>
+            <p className="text-2xl font-bold text-teal-600 mt-2">₹3,00,000</p>
+          </div>
+
+          {/* Card 2 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-110">
+            <p className="text-xl font-semibold">2 BHK</p>
+            <p className="text-gray-500 mt-2">Starting From</p>
+            <p className="text-2xl font-bold text-teal-600 mt-2">₹5,50,000</p>
+          </div>
+
+          {/* Card 3 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-110">
+            <p className="text-xl font-semibold">3 BHK</p>
+            <p className="text-gray-500 mt-2">Starting From</p>
+            <p className="text-2xl font-bold text-teal-600 mt-2">₹9,50,000</p>
+          </div>
+
+          {/* Card 4 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-110">
+            <p className="text-xl font-semibold">4 BHK</p>
+            <p className="text-gray-500 mt-2">Starting From</p>
+            <p className="text-2xl font-bold text-teal-600 mt-2">₹12,00,000</p>
+          </div>
+
+          {/* Card 5 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-110">
+            <p className="text-xl font-semibold">5 BHK</p>
+            <p className="text-gray-500 mt-2">Starting From</p>
+            <p className="text-2xl font-bold text-teal-600 mt-2">₹15,00,000</p>
+
+          </div>
+        </div>
+      </div>
+      <div className="flex justify-center mt-6">
+        <iframe
+          width="560"
+          height="315"
+          src="https://www.youtube.com/embed/Wrsmz8GnX30"
+          title="YouTube video player"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="rounded-lg shadow-lg"
+        ></iframe>
+      </div>
+      <div className="mt-8">
+        <div className="text-center text-4xl font-semibold">Free 3D Design & Instant Quote</div>
+      </div>
+      <div className="mt-8">
+        <div className="text-center text-4xl font-semibold">Interior Design Process</div>
+      </div>
+      <div className="mt-5 w-full h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px]">
+        <img
+          src="./LANDING-PAGE.jpg"
+          className="object-contain w-full h-full "
+          alt="Interior Design Process"
+        />
+      </div>
+
+      <div className="container mx-auto py-10">
+        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
+          {/* Card 1 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-105">
+            <p className="text-2xl font-semibold text-blue-600">Discovery</p>
+            <p className="text-gray-600 mt-4 text-lg">
+              This initial phase of the project includes preliminary studies of the site or property. We will find out more about you and your design ambitions for the project along with your timescales & budgets. We’ll work with you to build a detailed brief and identify your design preferences.
+            </p>
+          </div>
+
+          {/* Card 2 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-105">
+            <p className="text-2xl font-semibold text-blue-600">Design</p>
+            <p className="text-gray-600 mt-4 text-lg">
+              We take pride in our designs which we provide as per the client requirement. We’ll create renders and early 3D models describing the volumetric aspects of the design. From modern to classic, rustic, French country, farmhouse, minimalist, shabby chic, and mid-century modern, you’ll want to consider all the different types of interior design to find the right aesthetic for your house and office.
+            </p>
+          </div>
+
+          {/* Card 3 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-105">
+            <p className="text-2xl font-semibold text-blue-600">Execute</p>
+            <p className="text-gray-600 mt-4 text-lg">
+              Arrange Free interiors team expertise in execution of the desired results. We work to ensure your home is completed as per the timeline with every attention to detailing.
+            </p>
+          </div>
+
+          {/* Card 4 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-105">
+            <p className="text-2xl font-semibold text-blue-600">Delivery</p>
+            <p className="text-gray-600 mt-4 text-lg">
+              It’s our commitment to exceed your expectations. From start to finish, Arrange Free interior team has an eye on all finer details. The treat to one’s senses, that is the final atmosphere. Every aspect of the home is deeply scrutinised for its fine finishing. The pride of moving into a luxury of our dream is unforgettable.
+            </p>
+          </div>
+
+          {/* Card 5 */}
+          <div className="p-6 bg-white shadow-lg rounded-lg text-center transition-transform duration-300 hover:scale-105">
+            <p className="text-2xl font-semibold text-blue-600">Well, There's Nothing Like It</p>
+            <p className="text-gray-600 mt-4 text-lg">
+              Most importantly, we will be there to support you even after the handover of the project.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-8">
+        <div className="text-center text-3xl font-semibold">Pay 50% and get 50% on EMI base all the Products and Interior services</div>
+      </div>
+      <div className="m-8">
+        <div className="flex justify-center">
+          <button
+            onClick={() => window.open("https://arrangefree.com/backend/public/uploads/Arrange_free.pdf", "_blank")}
+            className="bg-[#FFE342] text-[#000] font-bold font-sans text-sm md:text-base py-2 px-6 rounded-lg hover:text-[#027100] transition duration-300"
+          >
+            Arrange Free Brochures
+          </button>
+        </div>
+      </div>
+
+
+      {/* <div className="mt-8">
         <div className="text-center text-4xl font-semibold">Why Choose Us</div>
       </div>
       <div className="xl:mx-10 lg:mx-10 sm:mx-1">
@@ -742,7 +869,7 @@ function IntriorServices() {
             </div>
           </Swiper>
         </div>
-      </div>
+      </div> */}
       <div className="relative" id="scrollTarget">
         <img
           src="https://images.pexels.com/photos/3747463/pexels-photo-3747463.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=750&amp;w=1260"

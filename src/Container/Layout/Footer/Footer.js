@@ -243,15 +243,15 @@ const Footer = ({ isLogin, setIsLogin, setLoginModal }) => {
                 arrangefree
               </span>
             </Link>
-            , All rights reserved.
+            , All rights reserved. 
           </h2>
         </div>
-        <div className="mx-auto max-w-screen-2xl px-3 sm:px-10 flex justify-center pb-16 md:pb-2">
+        {/* <div className="mx-auto max-w-screen-2xl px-3 sm:px-10 flex justify-center pb-16 md:pb-2">
           <p className="text-sm">
             This website is operated by{" "}
             <span className="text-[#FFE342]">Haps Pro India pvt ltd.</span>
           </p>
-        </div>
+        </div> */}
       </div>
     </div>
   );

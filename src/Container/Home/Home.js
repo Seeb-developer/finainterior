@@ -16,6 +16,7 @@ import SectDescription from "../../Components/Heading/SectDescription";
 import { CartContext } from "../../Context/CartContext";
 import { message } from "antd";
 import { LoginContext } from "../../Context/LoginContext";
+import { useNavigate } from "react-router-dom";
 
 const Home = () => {
   const { isLogin } = useContext(UserContext);
@@ -26,7 +27,7 @@ const Home = () => {
   const { wishlistCount, setWishlistCount } = useContext(CartContext);
   const [messageApi, contextHolder] = message.useMessage();
   const { setLoginModal } = useContext(LoginContext);
-
+  const navigate = useNavigate()
   const getAllCategory = () => {
     setSkeletonLoad(true);
     var requestOptions = {
@@ -35,8 +36,8 @@ const Home = () => {
     };
 
     fetch(
-      // process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "admin/getHomeZoneAppliances",
-      "/admin/getHomeZoneAppliances",
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "admin/getHomeZoneAppliances",
+      // "/admin/getHomeZoneAppliances",
       requestOptions
     )
       .then((response) => response.json())
@@ -102,8 +103,8 @@ const Home = () => {
     };
 
     await fetch(
-      // process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "general/getBestDeal",
-      "/general/getBestDeal",
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "general/getBestDeal",
+      // "/general/getBestDeal",
       requestOptions
     )
       .then((response) => response.json())
@@ -192,7 +193,7 @@ const Home = () => {
 
     await fetch(
       process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-        `wishlist/deletewishlist/${el.whishlist_id}`,
+      `wishlist/deletewishlist/${el.whishlist_id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -212,7 +213,64 @@ const Home = () => {
     <Container className="mt-2 md:mt-2 lg:mt-0 error-message">
       {contextHolder}
       <LandingCarousal />
-      <div className="my-10">
+      <section className="text-left sm:text-center m-4 sm:mt-4 bg-gradient-to-r from-blue-500 to-teal-400 py-10 rounded-xl sm:rounded-full shadow-lg text-white hover:shadow-xl transition duration-500 transform hover:scale-105 hover:bg-gradient-to-r hover:from-teal-500 hover:to-blue-400 sm:px-6 px-4 mb-6 sm:mb-8">
+        <h2 className="text-3xl sm:text-4xl font-bold mb-4 transition duration-300 transform hover:translate-x-2 hover:scale-110">
+          Transform Your Space with Expert Interior Design.
+        </h2>
+        <p className="text-base sm:text-lg mb-6 sm:px-0 transition duration-300 ease-in-out hover:text-gray-200">
+          Elevate your home or office with personalized interior design solutions. From concept to completion, we create spaces that inspire. Contact us today!
+        </p>
+        <div className="flex justify-start sm:justify-center">
+          <button onClick={() => navigate('/arrange-free-home+interior+services')} className="px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-200 transition duration-300 ease-in-out transform hover:scale-110 w-full sm:w-auto">
+            Get Started Now
+          </button>
+        </div>
+      </section>
+      <section className="text-left sm:text-center m-4 sm:mt-4 bg-gradient-to-r from-blue-500 to-teal-400 py-10 rounded-xl sm:rounded-full shadow-lg text-white hover:shadow-xl transition duration-500 transform hover:scale-105 hover:bg-gradient-to-r hover:from-teal-500 hover:to-blue-400 sm:px-6 px-4 mb-6 sm:mb-8">
+        <h2 className="text-3xl sm:text-4xl font-bold mb-4 transition duration-300 transform hover:translate-x-2 hover:scale-110">
+          Discover Elegance with Professional Interior Design.
+        </h2>
+        <p className="text-base sm:text-lg mb-6 sm:px-0 transition duration-300 ease-in-out hover:text-gray-200">
+          Looking for a brochure-worthy transformation? Our team brings creativity and precision to every project, ensuring stunning results for your home or office. Let's make your vision a reality!
+        </p>
+        <div className="flex justify-start sm:justify-center">
+          <button  onClick={() => window.open("https://arrangefree.com/backend/public/uploads/Arrange_free.pdf", "_blank")} className="px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-200 transition duration-300 ease-in-out transform hover:scale-110 w-full sm:w-auto">
+            Explore Brochures
+          </button>
+        </div>
+      </section>
+
+      <section className="text-left sm:text-center m-4 sm:mt-4 bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 py-10 rounded-xl sm:rounded-full shadow-lg text-white hover:shadow-xl transition duration-500 transform hover:scale-105 hover:bg-gradient-to-r hover:from-pink-500 hover:to-red-400 sm:px-6 px-4 mb-6 sm:mb-8">
+        <h2 className="text-3xl sm:text-4xl font-bold mb-4 transition duration-300 transform hover:translate-x-2 hover:scale-110">
+          Custom Furniture Tailored to Your Style
+        </h2>
+        <p className="text-base sm:text-lg mb-6 sm:px-0 transition duration-300 ease-in-out hover:text-gray-200">
+          Discover handcrafted furniture designed to fit your space and reflect your personality. From concept to creation, we bring your vision to life. Get started today!
+        </p>
+        <div className="flex justify-start sm:justify-center">
+          <button onClick={() => navigate('/contact-us')} className="px-6 py-3 bg-white text-purple-600 font-semibold rounded-lg hover:bg-gray-200 transition duration-300 ease-in-out transform hover:scale-110 w-full sm:w-auto">
+            Get Started Now
+          </button>
+        </div>
+      </section>
+
+      <section className="text-left sm:text-center m-4 sm:mt-4 bg-gradient-to-r from-blue-500 via-green-500 to-teal-500 py-10 rounded-xl sm:rounded-full shadow-lg text-white hover:shadow-xl transition duration-500 transform hover:scale-105 hover:bg-gradient-to-r hover:from-green-500 hover:to-teal-400 sm:px-6 px-4 mb-6 sm:mb-8">
+        <h2 className="text-3xl sm:text-4xl font-bold mb-4 transition duration-300 transform hover:translate-x-2 hover:scale-110">
+          Categories
+        </h2>
+        <p className="text-base sm:text-lg mb-6 sm:px-0 transition duration-300 ease-in-out hover:text-gray-200">
+          Browse our wide range of services, including interior design, custom furniture, space planning, color consultation, and more. Find the perfect solution for your space!
+        </p>
+        <div className="flex justify-start sm:justify-center">
+          <button onClick={() => navigate('/arrange-free-categories')} className="px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-200 transition duration-300 ease-in-out transform hover:scale-110 w-full sm:w-auto">
+            Explore Our Categories
+          </button>
+        </div>
+      </section>
+
+
+
+      {/* <div className="my-10">
         <h1 className="text-xl md:text-2xl text-center text-gray-800 tracking-wider">
           Step Inside a World of Home Interiors{" "}
           <span className="text-xl md:text-2xl font-extrabold text-[#027100]">
@@ -226,8 +284,10 @@ const Home = () => {
           skeletonArray={skeletonArray}
           className="grid grid-cols-3 md:grid-cols-5 xl:grid-cols-8 gap-x-[10px] md:gap-x-[50px] gap-y-1 md:gap-y-4 cursor-pointer"
         />
-      </div>
-      <Banner bannerImage={OfferBanner} className="mx-2 xl:mx-0" />
+      </div> */}
+      <a href="/arrange-free-home+interior+services" className="block">
+        <Banner bannerImage={OfferBanner} className="mx-2 xl:mx-0" />
+      </a>
       <MainPageFeatures />
       <Catlog />
       {/* <MainPageTestimonials /> */}

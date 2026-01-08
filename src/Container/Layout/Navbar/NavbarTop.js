@@ -37,15 +37,18 @@ const NavbarTop = ({
     var requestOptions = {
       method: "GET",
       redirect: "follow",
+      /* headers: new Headers({
+        'Authorization': 'basic babbabbdffsdjf',
+      }), */
     };
-
     fetch(
       process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "admin/getHomeZoneAppliances",
-      requestOptions
+      // "/admin/getHomeZoneAppliances",
+      requestOptions,
     )
       .then((response) => response.json())
       .then((result) => {
-        // console.log(result);
+        console.log('homezone appliances', result);
         setData(result.data);
       })
       .catch((error) => console.log("error", error));
@@ -229,7 +232,7 @@ const NavbarTop = ({
           <div className="hidden md:hidden lg:block col-start-3 col-span-3">
             <form
               className="w-full relative"
-              // onSubmit={GoToSearchPage}
+            // onSubmit={GoToSearchPage}
             >
               <div>
                 <label
@@ -295,9 +298,8 @@ const NavbarTop = ({
                                 Navigate(`/sub-category/${el.slug}`);
                                 setSearchMenu(false);
                               }}
-                              className={`${
-                                selectedIndex === i ? "bg-gray-200" : ""
-                              } flex items-center justify-between`}
+                              className={`${selectedIndex === i ? "bg-gray-200" : ""
+                                } flex items-center justify-between`}
                               key={i}
                             >
                               <div className="flex items-center gap-2 md:gap-4 rounded-md p-2 hover:bg-gray-200 transition-all ease-in-out duration-500 cursor-pointer w-full">
@@ -465,6 +467,16 @@ const NavbarTop = ({
           {/* Right Links */}
           <div className="hidden md:block lg:block xl:block col col-start-7">
             <div className="flex justify-end gap-5 ml-2 items-center">
+              <div className="">
+                <div className="flex justify-center">
+                  <button
+                    onClick={() => window.open("https://arrangefree.com/backend/public/uploads/Arrange_free.pdf", "_blank")}
+                    className="bg-[#FFE342] text-[#000] font-bold font-sans text-sm md:text-base py-2 px-6 rounded-lg hover:text-[#027100] transition duration-300"
+                  >
+                    Arrange Free Brochures
+                  </button>
+                </div>
+              </div>
               <Link
                 to="/arrange-free-home+interior+services"
                 className="flex flex-col items-center relative"
@@ -582,7 +594,28 @@ const NavbarTop = ({
           </div>
           {/* Hamburger Menu */}
           <div className="block md:block lg:hidden xl:hidden">
-            <div className="flex justify-end">
+            <div className="flex justify-end items-center">
+              {/* Interior Services Link */}
+              {/* <div className="flex flex-col items-center relative mr-2">
+                <div className="flex justify-center">
+                <p className="text-xs font-semibold text-[#000] tracking-widest">
+                  Brochures
+                  </p>
+                </div>
+              </div>
+              <Link
+                to="/arrange-free-home+interior+services"
+                className="flex flex-col items-center relative mr-2"
+              >
+                <HiOutlineWrenchScrewdriver
+                  size={25}
+                  className="text-[#027100]"
+                />
+                <p className="text-xs font-semibold text-[#000] tracking-widest">
+                  Interior Services
+                </p>
+              </Link> */}
+              {/* Hamburger Menu Button */}
               <button onClick={showDrawer}>
                 <GiHamburgerMenu size={25} />
               </button>

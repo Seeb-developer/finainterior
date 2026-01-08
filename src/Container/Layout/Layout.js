@@ -36,9 +36,9 @@ const Layout = ({ children }) => {
       };
 
       await fetch(
-        // process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-        //   `admin/getHomeZoneAppliances`,
-          `/admin/getHomeZoneAppliances`,
+        process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+          `admin/getHomeZoneAppliances`,
+          // `/admin/getHomeZoneAppliances`,
         requestOptions
       )
         .then((response) => response.json())
@@ -199,9 +199,9 @@ const Layout = ({ children }) => {
           </button>
         </div>
       )}
-      {window.location.href.includes("interior") ? (
+      {/* {window.location.href.includes("interior") ? (
         false
-      ) : (
+      ) : ( */}
         <NavbarTop
           isLogin={isLogin}
           setIsLogin={setIsLogin}
@@ -210,21 +210,21 @@ const Layout = ({ children }) => {
           setLoginModal={setLoginModal}
           loginModal={loginModal}
         />
-      )}
-      {isVendorStore || window.location.href.includes("interior") ? (
+      {/* // )} */}
+      {/* {isVendorStore || window.location.href.includes("interior") ? (
         false
-      ) : (
+      ) : ( */}
         <Container>
           <CategoryBar data={data} loading={loading} />
         </Container>
-      )}
+      {/* // )} */}
       <hr />
       <div className="sticky top-0 z-[100]">
         {categoryAppear && (
           <div className="appearing-animate">
-            {window.location.href.includes("interior") ? (
+            {/* {window.location.href.includes("interior") ? (
               false
-            ) : (
+            ) : ( */}
               <NavbarTop
                 isLogin={isLogin}
                 setIsLogin={setIsLogin}
@@ -233,17 +233,17 @@ const Layout = ({ children }) => {
                 setLoginModal={setLoginModal}
                 loginModal={loginModal}
               />
-            )}
-            {isVendorStore || window.location.href.includes("interior") ? (
+            {/* // )} */}
+            {/* {isVendorStore || window.location.href.includes("interior") ? (
               false
-            ) : (
+            ) : ( */}
               <>
                 <Container>
                   <CategoryBar data={data} loading={loading} />
                 </Container>
                 <hr />
               </>
-            )}
+            {/* )} */}
           </div>
         )}
         <div className="block md:block lg:hidden appearing-animate">

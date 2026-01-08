@@ -89,8 +89,10 @@ function GetQuote() {
       };
 
       await fetch(
-        "https://hapspro.com/main-backend/customer/contact-us/query",
-        requestOptions
+        process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "customer/contact-us/query",
+        requestOptions,
+        // "https://hapspro.com/main-backend/customer/contact-us/query",
+        // requestOptions
       )
         .then((response) => response.json())
         .then((result) => {

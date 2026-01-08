@@ -32,7 +32,7 @@ const BlogDetailing = () => {
     };
 
     await fetch(
-      `https://backend.decorajee.com/blog/single-blog/${slug}`,
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + `blog/single-blog/${slug}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -96,12 +96,12 @@ const BlogDetailing = () => {
                 <img
                   src={
                     BlogDetails.blog_image !== null
-                      ? "https://backend.decorajee.com/" +
-                        BlogDetails.blog_image
+                      ? process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+                      BlogDetails.blog_image
                       : false
                   }
                   className="max-w-full max-h-full sm:max-w-full sm:max-h-full md:max-w-[800px] md:max-h-[331px] lg:max-w-[1320px] lg:max-h-[552px] hover:scale-100 ease-in-out duration-500 hover:overflow-hidden object-cover absolute left-[50%] top-[50%] transform translate-x-[-50%] translate-y-[-50%]"
-                  // style={{ height: "28em" }}
+                // style={{ height: "28em" }}
                 />
               </div>
             </div>
@@ -121,7 +121,7 @@ const BlogDetailing = () => {
                       <div className="card my-5">
                         <img
                           src={
-                            "https://backend.decorajee.com/" + el.banner_image
+                            process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.banner_image
                           }
                           alt="image"
                         />
@@ -166,7 +166,7 @@ const BlogDetailing = () => {
                         <div className="relative">
                           <img
                             src={
-                              "https://backend.decorajee.com/" + el.banner_image
+                              process.env.REACT_APP_HAPS_MEDIA_BASE_URL + el.banner_image
                             }
                             className="w-full h-full sm:w-full sm:h-full md:w-[820px] md:h-[541px] object-contain bg-gray-100 rounded-md"
                           />

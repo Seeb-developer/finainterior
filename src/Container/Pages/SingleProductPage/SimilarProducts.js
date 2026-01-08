@@ -139,7 +139,7 @@ const TopSellingCard = ({ slug }) => {
     )
       .then((response) => response.json())
       .then((result) => {
-        console.log(result);
+        console.log("similar",result);
         if (result.status === 200) {
           setSimilarProductData(result.data);
           setSkeletonLoad(false);

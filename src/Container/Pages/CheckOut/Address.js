@@ -49,7 +49,8 @@ const Address = () => {
     };
 
     fetch(
-      `https://backend.dorfee.in/customer/getCustomerById/${localStorage.getItem(
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
+      `customer/getCustomerById/${localStorage.getItem(
         "CID"
       )}`,
       requestOptions

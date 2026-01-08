@@ -27,7 +27,7 @@ const BlogListing = () => {
     };
 
     await fetch(
-      "https://backend.decorajee.com/blog/get-all-blogs",
+      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + "blog/get-all-blogs",
       requestOptions
     )
       .then((response) => response.json())
@@ -85,15 +85,16 @@ const BlogListing = () => {
                 }}
               />
               <img
-                src="/green-logo.png"
-                className="absolute left-0 top-0 w-full h-full rounded z-0 object-contain"
+                src="/IMG_4975.png"
+                className="absolute left-0 top-0 w-full h-full rounded z-0 object-cover"
               />
               <div className="p-4 absolute bottom-0 left-0 z-20">
-                <span className="px-4 py-1 bg-black text-gray-200 inline-flex items-center justify-center mb-2">
+                {/* <span className="px-4 py-1 bg-black text-gray-200 inline-flex items-center justify-center mb-2">
                   Blogs
-                </span>
+                </span> */}
                 <h2 className="text-4xl font-semibold text-gray-100 leading-tight">
-                  Latest on Arrange Free.
+                  {/* Latest on Arrange Free. */}
+                  Wellcome to Arrange Free Interior Blogs!
                 </h2>
               </div>
             </Link>
@@ -154,10 +155,9 @@ const BlogListing = () => {
                       <div
                         className="h-48 lg:w-48 flex-none bg-cover text-center overflow-hidden opacity-75"
                         style={{
-                          backgroundImage: `url("${
-                            "https://backend.decorajee.com/" +
+                          backgroundImage: `url("${process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
                             el.blog_image
-                          }")`,
+                            }")`,
                         }}
                         title=""
                       ></div>

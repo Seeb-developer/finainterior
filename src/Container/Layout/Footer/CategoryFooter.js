@@ -31,43 +31,34 @@ const CategoryFooter = ({ Category }) => {
   return (
     <div className="my-10">
       <h1 className="text-4xl font-bold text-center">Our Products</h1>
-      {Category &&
-        Category.map((el, i) => {
-          return (
-            <div key={i}>
-              <Link
-                to={`/sub-category/${el.slug}`}
-                className="text-xl md:text-2xl font-extrabold text-gray-800 hover:underline"
-              >
-                # {el.title}
-              </Link>
-              <div className="grid grid-cols-3 md:grid-cols-5 xl:grid-cols-8 gap-x-[10px] md:gap-x-[50px] gap-y-1 md:gap-y-4 cursor-pointer my-4">
-                {el.category.map((subCat) => {
-                  return (
-                    <Link
-                      to={`/category/${subCat.slug}`}
-                      className=""
-                      key={subCat.id}
-                    >
-                      <img
-                        src={
-                          process.env.REACT_APP_HAPS_MEDIA_BASE_URL +
-                          subCat.image
-                        }
-                        alt="Not Avialable"
-                        className={`rounded-xl transition-transform duration-700 hover:scale-105 w-[110px] h-[110px] md:w-[140px] md:h-[140px] object-contain`}
-                      />
-                      <p className="font-bold text-center pt-0 md:pt-1 text-xs md:text-md lg:text-md xl:text-md">
-                        {subCat.title === null ? "" : subCat.title}
-                        Sofa
-                      </p>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+      <div className="grid grid-cols-3 md:grid-cols-5 xl:grid-cols-8 gap-x-4 md:gap-x-6 gap-y-4 my-4">
+        {Category &&
+          Category.map((el) => el.category) // Extract all subcategories
+            .flat() // Flatten them into a single array
+            .map((subCat) => {
+              return (
+                <Link
+                  to={`/category/${subCat.slug}`}
+                  key={subCat.id}
+                  className="flex flex-col items-center justify-center"
+                >
+                  <img
+                    src={
+                      process.env.REACT_APP_HAPS_MEDIA_BASE_URL + subCat.image
+                    }
+                    alt={subCat.title || 'Not Available'}
+                    className="rounded-xl transition-transform duration-700 hover:scale-105 w-[110px] h-[110px] md:w-[140px] md:h-[140px] object-contain"
+                  />
+                  <p className="font-bold text-center pt-2 text-xs md:text-md lg:text-md xl:text-md">
+                    {subCat.title || "No Title"}
+                  </p>
+                </Link>
+              );
+            })
+        }
+      </div>
+
+
     </div>
   );
 };

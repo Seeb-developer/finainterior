@@ -14,7 +14,7 @@ const Catlog = () => {
           COLLECTION
         </span>
         <p className="font-semibold p-1">
-        Explore our carefully curated modern furniture collection designed to elevate your living spaces. Discover a blend of sleek designs, premium materials, and timeless craftsmanship that perfectly balances aesthetics and functionality.
+          Explore our carefully curated modern furniture collection designed to elevate your living spaces. Discover a blend of sleek designs, premium materials, and timeless craftsmanship that perfectly balances aesthetics and functionality.
         </p>
         <div className="flex mt-5">
           <Link to="/arrange-free-catlogue" className="p-2 bg-white text-[#000] font-bold font-sans text-sm md:text-base tracking-widest rounded-full transition-all ease-in-out duration-300 hover:text-black hover:bg-white border-2 border-[#FFE342] uppercase w-auto px-5 shadow-md">
@@ -23,9 +23,11 @@ const Catlog = () => {
         </div>
       </div>
       {/* Second Flex */}
-      <div className="w-full md:w-full lg:w-1/2">
-        <img src="/catlog.jpg" alt="" className="rounded-r-xl" />
-      </div>
+      <a href="/arrange-free-home+interior+services" className="block">
+        <div className="w-full md:w-full lg:w-1/2">
+          <img src="/catlog.jpg" alt="" className="rounded-r-xl" />
+        </div>
+      </a>
     </div>
   );
 };

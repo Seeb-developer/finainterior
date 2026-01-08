@@ -37,6 +37,7 @@ import PaymentVerification from "./Container/Pages/CheckOut/PaymentVerification"
 import GetQuote from "./Container/Pages/GetQuote";
 import InteriorServices from "./Container/Pages/InteriorServices";
 import SalesServiceTaskForce from "./Container/Pages/SalesServiceTaskForce";
+import MainCategories from "./Container/Home/Catlog/MainCategories";
 
 function AppRoutes() {
   const [isLogin, setIsLogin] = useState(
@@ -124,6 +125,14 @@ function AppRoutes() {
                     element={
                       <React.Suspense>
                         <OurCatlogue />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="/arrange-free-categories"
+                    element={
+                      <React.Suspense>
+                        <MainCategories />
                       </React.Suspense>
                     }
                   />

@@ -1,18 +1,21 @@
 const { createProxyMiddleware } = require("http-proxy-middleware");
 module.exports = function (app) {
   app.use(
-    "/admin",
+    "{.*(?<!getBestDeal)$}",
     createProxyMiddleware({
       target: process.env.REACT_APP_HAPS_API_BASE_URL,
       changeOrigin: true,
-      //   onProxyRes: responseInterceptor(
-      //     async (responseBuffer, proxyRes, req, res) => {
-      //         console.log(res);
-      //     //   const response = responseBuffer.json(); // convert buffer to string
-      //     //   response.new_key = "Modified KEY";
-      //     //   return response; // manipulate response and return the result
-      //     }
-      //   ),
+      headers: {
+        token: "1234567890",
+      },
+      /* onProxyRes: responseInterceptor(
+        async (responseBuffer, proxyRes, req, res) => {
+            console.log(res);
+          const response = responseBuffer.json(); // convert buffer to string
+          response.new_key = "Modified KEY";
+          return response; // manipulate response and return the result
+        }
+      ), */
     })
   );
 };

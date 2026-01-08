@@ -6,7 +6,7 @@ const DetailTabs = ({ productDetails }) => {
 
   const items = [];
 
-  if (productDetails && productDetails[0].properties) {
+  if (productDetails && productDetails[0]?.properties) {
     items.push({
       key: "1",
       label: (
@@ -21,7 +21,7 @@ const DetailTabs = ({ productDetails }) => {
       ),
       children:
         productDetails &&
-        productDetails[0].properties.split("\n").map((text, i) => (
+        productDetails[0]?.properties.split("\n").map((text, i) => (
           <p
             className="text-justify font-medium text-gray-700 text-sm py-1"
             key={i}
@@ -50,7 +50,7 @@ const DetailTabs = ({ productDetails }) => {
       ),
       children:
         productDetails &&
-        productDetails[0].features.split("\n").map((text, i) => (
+        productDetails[0]?.features.split("\n").map((text, i) => (
           <p
             className="text-justify py-1 font-semibold text-gray-700 tracking-wider"
             key={i}
@@ -73,7 +73,7 @@ const DetailTabs = ({ productDetails }) => {
       ),
       children:
         productDetails &&
-        productDetails[0].care_n_instructions.split("\n").map((text, i) => (
+        productDetails[0]?.care_n_instructions.split("\n").map((text, i) => (
           <p
             className="text-justify py-1 font-semibold text-gray-700 tracking-wider"
             key={i}
@@ -96,7 +96,7 @@ const DetailTabs = ({ productDetails }) => {
       ),
       children:
         productDetails &&
-        productDetails[0].warranty_details.split("\n").map((text, i) => (
+        productDetails[0]?.warranty_details.split("\n").map((text, i) => (
           <p
             className="text-justify py-1 font-semibold text-gray-700 tracking-wider"
             key={i}
@@ -119,7 +119,7 @@ const DetailTabs = ({ productDetails }) => {
       ),
       children:
         productDetails &&
-        productDetails[0].quality_promise.split("\n").map((text, i) => (
+        productDetails[0]?.quality_promise.split("\n").map((text, i) => (
           <p
             className="text-justify py-1 font-semibold text-gray-700 tracking-wider"
             key={i}
